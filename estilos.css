@@ -363,7 +363,22 @@ body.modal-open{overflow:hidden}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
-@media print{ .skip-link,.crumbs,.piece-nav,.nav-home{display:none!important} }
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
 /* ===== JDC-BASE v1 · FIN ===== */
 
 /* ===== Estilos propios del sitio ===== */
