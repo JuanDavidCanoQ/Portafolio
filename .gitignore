@@ -1,0 +1,13 @@
+# Lista blanca: se ignora todo salvo los archivos listados. Un archivo nuevo se agrega aqui a proposito.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/vercel.json
+!/404.html
+!/index.html
+!/contenido.js
+!/app.js
+!/estilos.css
+!/og-image.png
+!/foto-juan-david.jpg
