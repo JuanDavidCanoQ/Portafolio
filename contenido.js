@@ -203,7 +203,7 @@ const CONTENIDO = {
           items:[
             { es:"Criterios y pesos editables, con redistribución automática de los pesos.", en:"Editable criteria and weights, with automatic weight redistribution." },
             { es:"Puntaje y ranking en vivo, con conclusiones generadas automáticamente.", en:"Live scoring and ranking, with automatically generated conclusions." },
-            { es:"Prueba de robustez del resultado: avisa cuando la ventaja del primer lugar es estrecha o cuando tiene un punto débil, y sugiere mover los pesos para ver si el resultado se sostiene.", en:"Robustness check: it flags when the leader's advantage is narrow or when it has a weak spot, and suggests shifting the weights to see whether the result holds." },
+            { es:"Prueba de robustez: calcula desde qué peso cambiaría el ganador y simula 2.000 variaciones de pesos y calificaciones. El resultado sale como robusto, sensible o frágil.", en:"Robustness check: finds the weight at which the winner would change and runs 2,000 simulated variations of weights and scores. The result is labeled robust, sensitive or fragile." },
             { es:"Escenarios predefinidos para empezar rápido; exporta a PNG y Excel; español e inglés.", en:"Preset scenarios for a quick start; PNG and Excel export; Spanish and English." }
           ] },
         { titulo:{ es:"Herramientas", en:"Tools" },
