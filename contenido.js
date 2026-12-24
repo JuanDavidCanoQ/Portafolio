@@ -6,7 +6,7 @@
 
    Regla: cada pieza de contenido se escribe UNA vez, con sus versiones es/en.
 
-   Tarjetas (casos, herramientas, investigación, iniciativas): etiqueta de hasta
+   Tarjetas (herramientas, investigación, iniciativas): etiqueta de hasta
    30 caracteres, título de hasta 55 (2 líneas) y resumen de hasta 110 (3 líneas).
    ========================================================================== */
 
@@ -24,74 +24,66 @@ const CONTENIDO = {
 
   /* -------------------------------------------------------------- TEXTOS */
   t: {
-    brand_sub:      { es:"Portafolio profesional",  en:"Professional portfolio" },
-    nav_inicio:     { es:"Inicio",                  en:"Home" },
-    nav_casos:      { es:"Casos de negocio",         en:"Business cases" },
-    nav_soluciones: { es:"Soluciones",              en:"Solutions" },
-    nav_iniciativas: { es:"Iniciativas",          en:"Initiatives" },
-    nav_investigacion: { es:"Investigación",       en:"Research" },
-    nav_sobremi:    { es:"Sobre mí",                en:"About" },
-    nav_contacto:   { es:"Contacto",                en:"Contact" },
+    nav_dest:     { es:"Destacados",       en:"Featured" },
+    nav_mas:      { es:"Más trabajos",     en:"More work" },
+    nav_hab:      { es:"Habilidades",      en:"Skills" },
+    nav_sobremi:  { es:"Sobre mí",         en:"About" },
+    nav_contacto: { es:"Contacto",         en:"Contact" },
 
-    hero_greet:       { es:"Hola, soy", en:"Hi, I'm" },
-    hero_position:    { es:"Analista de Inteligencia Comercial y Planeación de Ventas",
-                        en:"Commercial Intelligence & Sales Planning Analyst" },
-    hero_focus:       { es:"Business Intelligence · Pronóstico y econometría · Automatización con SQL, Python e IA",
-                        en:"Business Intelligence · Forecasting & Econometrics · Automation with SQL, Python & AI" },
-    hero_credentials: { es:"Economista · Negociador Internacional",
-                        en:"Economist · International Negotiator" },
-    hero_tagline:     { es:"Convierto procesos manuales de planeación y reporte comercial en <b>modelos y herramientas confiables</b>, con conocimiento del negocio y métodos cuantitativos.",
-                        en:"I turn manual sales planning and reporting processes into <b>reliable models and tools</b>, combining business knowledge with quantitative methods." },
-
-    help_kicker: { es:"¿En qué puedo aportar?", en:"Where I can contribute" },
+    hero_position:{ es:"Analista de Inteligencia Comercial y Planeación de Ventas",
+                    en:"Commercial Intelligence & Sales Planning Analyst" },
+    hero_h1:      { es:"Convierto la planeación comercial manual en <em>modelos y herramientas confiables</em>",
+                    en:"I turn manual sales planning into <em>reliable models and tools</em>" },
+    hero_ver:     { es:"Ver mi trabajo", en:"See my work" },
+    hero_pie:     { es:"Panel ejecutivo de mercadeo", en:"Executive marketing dashboard" },
+    hero_pie2:    { es:"Diseño real, con datos sintéticos.", en:"Real design, synthetic data." },
     help_text:   { es:"¿El presupuesto se arma en hojas sueltas, los reportes toman días o nadie confía del todo en las cifras? Ese es el tipo de problema que resuelvo.",
                    en:"Is the budget built in scattered spreadsheets, do reports take days, or does nobody fully trust the numbers? That's the kind of problem I solve." },
     link_email:  { es:"Escríbeme", en:"Email me" },
 
-    stack_kicker:       { es:"Stack y métodos",   en:"Stack & methods" },
-
-    highlights_kicker:    { es:"Lo que he construido", en:"What I've built" },
-    highlights_caso_label:{ es:"Caso destacado", en:"Featured case" },
-    highlights_tool_label:{ es:"Solución destacada", en:"Featured solution" },
-    highlights_ini_label: { es:"Iniciativa destacada", en:"Featured initiative" },
-    ini_seeall:           { es:"Ver iniciativas →", en:"See initiatives →" },
-    pill_demo:            { es:"Demo", en:"Demo" },
     btn_more:             { es:"Detalles", en:"Details" },
     btn_close:            { es:"Cerrar", en:"Close" },
-    casos_seeall:         { es:"Ver casos de negocio →", en:"See business cases →" },
-    tools_seeall:    { es:"Ver todas en Soluciones →", en:"See all in Solutions →" },
     btn_view_project: { es:"Abrir herramienta", en:"Open tool" },      /* se usa en la misma página (interactiva:true) */
     btn_view_solution:{ es:"Ver solución", en:"View solution" },        /* página de presentación */
     btn_view_case:    { es:"Ver caso", en:"View case" },
-    pill_live:       { es:"En uso", en:"In use" },
-    pill_soon:       { es:"Próximamente", en:"Coming soon" },
-    pill_published:  { es:"Publicado", en:"Published" },
-
-    cv_kicker:    { es:"Documentos", en:"Documents" },
-    cv_desc:      { es:"Disponible a solicitud: el botón abre un correo listo para completar con tus datos.",
-                    en:"Available on request: the button opens a ready-to-fill email for your details (resume in Spanish)." },
     cv_btn:       { es:"Solicitar hoja de vida", en:"Request resume" },
     cv_mail_subject: { es:"Solicitud de hoja de vida — portafolio", en:"Resume request — portfolio" },
     cv_mail_body:    { es:"Hola Juan David:\n\nVi tu portafolio y me gustaría recibir tu hoja de vida.\n\nNombre:\nEmpresa:\nCargo:\nMotivo de la solicitud:\nCorreo o teléfono de contacto:\n\nGracias.",
                        en:"Hi Juan David,\n\nI saw your portfolio and would like to receive your resume.\n\nName:\nCompany:\nRole:\nReason for the request:\nContact email or phone:\n\nThank you." },
 
-    sec_casos:      { es:"Casos de negocio", en:"Business cases" },
-    sec_soluciones: { es:"Soluciones", en:"Solutions" },
-    sec_iniciativas: { es:"Proyectos e iniciativas", en:"Projects & initiatives" },
-    iniciativas_note: { es:"Proyectos propios y en equipo fuera de mi empleo, con su estado real.",
-                        en:"Personal and team projects outside my job, shown with their real status." },
+    sec_dest:     { es:"Trabajo destacado", en:"Featured work" },
+    dest_nota:    { es:"Los dos primeros son trabajo real en una empresa, mostrado con datos sintéticos y sin su nombre. El tercero es un estudio propio con datos públicos.",
+                    en:"The first two are real company work, shown with synthetic data and without the company's name. The third is my own study, based on public data." },
+    sec_mas:      { es:"Más trabajos", en:"More work" },
+    sec_hab:      { es:"Qué sé hacer y dónde verlo", en:"What I can do and where to see it" },
+    sec_about:    { es:"Sobre mí", en:"About me" },
+    kpi_nota:     { es:"Estas cifras son de mi trabajo real, redondeadas. Las que aparecen en las capturas son sintéticas.",
+                    en:"These figures come from my actual work, rounded. The ones shown in screenshots are synthetic." },
+
+    /* Sellos sobre cada imagen: de dónde salen los datos que se ven */
+    sello_sint:   { es:"Datos sintéticos", en:"Synthetic data" },
+    sello_pub:    { es:"Datos públicos",   en:"Public data" },
+    sello_sim:    { es:"Prueba simulada",  en:"Simulated test" },
+
+    l_problema:   { es:"Problema",  en:"Problem" },
+    l_pregunta:   { es:"Pregunta",  en:"Question" },
+    l_hice:       { es:"Qué hice",  en:"What I did" },
+    l_resultado:  { es:"Resultado", en:"Result" },
+    filtro:              { es:"Filtrar por tipo", en:"Filter by type" },
+    f_todo:              { es:"Todo",             en:"All" },
+    f_herramientas:      { es:"Herramientas",     en:"Tools" },
+    f_investigacion:     { es:"Investigación",    en:"Research" },
+    f_iniciativas:       { es:"Iniciativas",      en:"Initiatives" },
+    h_hab:        { es:"Habilidad",    en:"Skill" },
+    h_donde:      { es:"Dónde se ve",  en:"Where to see it" },
+    k_trayectoria:{ es:"Trayectoria",  en:"Experience" },
+    k_formacion:  { es:"Formación",    en:"Education" },
+    k_metodo:     { es:"Cómo trabajo", en:"How I work" },
     btn_view_demo:    { es:"Ver demo", en:"View demo" },
     btn_view_report:  { es:"Leer informe", en:"Read report" },
-    sec_investigacion: { es:"Investigación", en:"Research" },
-    investigacion_note: { es:"Informes propios sobre el entorno de negocio y regulatorio en Colombia.",
-                           en:"Original reports on Colombia's business and regulatory environment." },
-    casos_note:     { es:"Trabajo real, presentado con datos sintéticos y sin nombres de la empresa para proteger información confidencial.",
-                      en:"Real work, shown with synthetic data and without company names to protect confidential information." },
-    sec_about:    { es:"Sobre mí", en:"About me" },
 
     btn_soon:         { es:"Próximamente",   en:"Coming soon" },
 
-    impact_kicker: { es:"Esto se traduce en", en:"This translates into" },
     footer_kicker: { es:"¿Hablamos?", en:"Let's talk" },
     footer_text:   { es:"Conversemos sobre planeación comercial, Business Intelligence o automatización.",
                      en:"Happy to talk about sales planning, Business Intelligence or automation." },
@@ -108,67 +100,101 @@ const CONTENIDO = {
   },
 
   /* ------------------------------------------------------------ MÉTRICAS
-     Para agregar una: copia un objeto. Para quitarla: bórralo.
-     icono: clave de ICONOS en app.js · color: token CSS sin "--"          */
+     Solo cifras marcadas «Sí» en Perfil-Profesional/04_Logros-y-cifras.md  */
   metricas: [
-    { icono:"caja", color:"orange-fill",
-      valor:{ es:"~18.000", en:"~18,000" },
+    { valor:{ es:"~18.000", en:"~18,000" },
       label:{ es:"Productos cubiertos por el presupuesto anual de ventas que diseño",
               en:"Products covered by the annual sales budget I design" } },
-    { icono:"barras", color:"cyan",
-      valor:{ es:"600+ cálculos", en:"600+ calculations" },
-      label:{ es:"En el tablero ejecutivo de Power BI de 16 páginas que construí",
-              en:"In the 16-page executive Power BI dashboard I built" } },
-    { icono:"tendencia", color:"mint",
-      valor:{ es:"2 días → 5 h", en:"2 days → 5 h" },
+    { valor:{ es:"4 → 2 días", en:"4 → 2 days" },
+      label:{ es:"Para el informe mensual de importaciones, con un motor en Python que revisa las cifras",
+              en:"For the monthly imports report, with a Python engine that checks the figures" } },
+    { valor:{ es:"2 días → 5 h", en:"2 days → 5 h" },
       label:{ es:"Para preparar los reportes de ventas, tras unificar los datos en una sola base",
               en:"To prepare sales reports, after unifying the data in a single database" } }
   ],
 
-  /* ---------------------------------------------------------------- STACK */
-  stack: [
-    { icono:"barras", color:"gold",        nombre:"Power BI" },
-    { icono:"dax",    color:"orange-fill", nombre:"DAX" },
-    { icono:"db",     color:"cyan",        nombre:"SQL" },
-    { icono:"codigo", color:"grad-a",      nombre:"Python" },
-    { icono:"excel",  color:"mint",        nombre:"Excel" },
-    { icono:"ia",     color:"violet",      nombre:{ es:"IA", en:"AI" } }
+  /* ---------------------------------------------------- TRABAJO DESTACADO
+     Dos a cuatro piezas. a: problema o pregunta · b: qué hice · c: resultado
+     (una o dos frases cada una) · imagen: clave de IMAGENES en app.js
+     sello: sello_sint | sello_pub | sello_sim                              */
+  destacados: [
+    { color:"orange-fill", imagen:"presupuesto", sello:"sello_sint",
+      tipo:{ es:"Caso de negocio · Planeación de ventas", en:"Business case · Sales planning" },
+      titulo:{ es:"Modelo de presupuesto anual y aplicación de ajuste", en:"Annual budget model and adjustment app" },
+      estado:{ tono:"uso", es:"En uso", en:"In use" },
+      a:{ rotulo:"l_problema", es:"Armar el presupuesto en Excel podía tomar hasta un mes del tiempo de los gerentes.",
+          en:"Building the budget in Excel could take up to a month of the managers' time." },
+      b:{ es:"Un modelo en Python que lo calcula por referencia y mes, y una aplicación web para ajustarlo por pasos.",
+          en:"A Python model that computes it by SKU and month, and a web app to adjust it step by step." },
+      c:{ es:"Permite reducir ese trabajo a una o dos semanas. Es un estimado: falta completar un ciclo anual.",
+          en:"It can cut that work to one or two weeks. This is an estimate: it has yet to complete a full annual cycle." },
+      chips:["Python", "JavaScript", { es:"Elasticidad precio", en:"Price elasticity" }],
+      url:"https://modelo-presupuesto.vercel.app/", boton:"btn_view_case" },
+    { color:"orange-fill", imagen:"panel_inicio", sello:"sello_sint",
+      tipo:{ es:"Caso de negocio · Business Intelligence", en:"Business case · Business Intelligence" },
+      titulo:{ es:"Panel ejecutivo de mercadeo", en:"Executive marketing dashboard" },
+      estado:{ tono:"uso", es:"En uso", en:"In use" },
+      a:{ rotulo:"l_problema", es:"El tablero mostraba cifras, pero no respondía preguntas, y sus textos quedaban desactualizados.",
+          en:"The dashboard showed figures but answered no questions, and its text went out of date." },
+      b:{ es:"Un informe de Power BI de 16 páginas, cada una con una pregunta, y su versión web para el equipo y la gerencia.",
+          en:"A 16-page Power BI report, one question per page, and its web version for the team and management." },
+      c:{ es:"Los textos cambian solos con los datos, y la web coincide con el modelo: 0 diferencias en 687 combinaciones de año y filtro.",
+          en:"Text updates itself with the data, and the web version matches the model: 0 differences across 687 year-and-filter combinations." },
+      chips:["Power BI", "DAX", "Python"],
+      url:"https://caso-panel-ejecutivo.vercel.app/", boton:"btn_view_case" },
+    { color:"gold", imagen:"grafico_pronostico", sello:"sello_pub",
+      tipo:{ es:"Investigación · Pronóstico", en:"Research · Forecasting" },
+      titulo:{ es:"Pronóstico de ventas minoristas con datos del DANE", en:"Retail sales forecasting with DANE data" },
+      estado:{ tono:"ok", es:"Publicado", en:"Published" },
+      a:{ rotulo:"l_pregunta", es:"¿Los modelos superan a repetir el año anterior?", en:"Do models beat repeating last year?" },
+      b:{ es:"Comparé cinco métodos en tres horizontes, siempre con datos que el modelo no había visto.",
+          en:"I compared five methods over three horizons, always on data the model had not seen." },
+      c:{ es:"Sí a uno y tres meses. A doce meses ninguno gana de forma significativa: conviene presupuestar con rangos.",
+          en:"Yes at one and three months. At twelve months none wins significantly: it is better to budget with ranges." },
+      chips:["SARIMA", { es:"Validación fuera de muestra", en:"Out-of-sample testing" }],
+      url:"https://investigacion-pronostico-comercio.vercel.app/", boton:"btn_view_report" }
   ],
 
-  /* Líneas de detalle bajo los íconos del stack */
-  stack_detalle: [
-    { label:{ es:"IA y agentes", en:"AI & agents" },
-      texto:{ es:"Claude, Claude Code, ChatGPT, modelo de decisión JEV",
-              en:"Claude, Claude Code, ChatGPT, JEV decision model" } },
-    { label:{ es:"Otras herramientas", en:"Other tools" },
-      texto:{ es:"Power Query, n8n, HTML, conexión de SAP a Power BI",
-              en:"Power Query, n8n, HTML, SAP-to-Power BI connection" } },
-    { label:{ es:"Métodos", en:"Methods" },
-      texto:{ es:"Series de tiempo (Holt-Winters), elasticidad precio, variables instrumentales",
-              en:"Time series (Holt-Winters), price elasticity, instrumental variables" } }
+  /* Gráfico del tercer destacado: error medio (MAPE) sin pandemia, del informe 04 */
+  grafico_pronostico: {
+    nota:{ es:"Error medio, sin contar la pandemia. Datos del DANE.", en:"Average error, excluding the pandemic. DANE data." },
+    grupos:[
+      { titulo:{ es:"Error a un mes", en:"One-month error" }, barras:[
+        { nombre:{ es:"Modelos", en:"Models" }, min:2.2, max:2.6, texto:{ es:"2,2 a 2,6 %", en:"2.2 to 2.6%" }, color:"gold" },
+        { nombre:{ es:"Repetir el año anterior", en:"Repeating last year" }, min:6.2, max:6.2, texto:{ es:"6,2 %", en:"6.2%" }, color:"text-faint" } ] },
+      { titulo:{ es:"Error a doce meses", en:"Twelve-month error" }, barras:[
+        { nombre:{ es:"Todos los métodos", en:"All methods" }, min:6.2, max:6.7, texto:{ es:"6,2 a 6,7 %", en:"6.2 to 6.7%" }, color:"gold" } ] }
+    ]
+  },
+
+  /* ---------------------------------------------------------- HABILIDADES
+     Cada una con la pieza donde se comprueba. url es opcional.             */
+  habilidades: [
+    { nombre:"Power BI, DAX, Power Query", pruebas:[
+      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo de 19 tablas y 633 medidas", en:"19-table model and 633 measures" } } ] },
+    { nombre:"Python", pruebas:[
+      { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"modelo de cálculo", en:"calculation model" } },
+      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"generador web y pruebas", en:"web generator and tests" } } ] },
+    { nombre:"SQL", pruebas:[
+      { texto:{ es:"Reportes de ventas", en:"Sales reports" }, nota:{ es:"datos unificados en una sola base; de 2 días a 5 horas", en:"data unified in a single database; from 2 days to 5 hours" } },
+      { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
+    { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
+      { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } } ] },
+    { nombre:{ es:"Econometría", en:"Econometrics" }, pruebas:[
+      { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"elasticidad precio con variables instrumentales", en:"price elasticity with instrumental variables" } } ] },
+    { nombre:{ es:"Inteligencia de mercado", en:"Market intelligence" }, pruebas:[
+      { url:"https://investigacion-descuento-duro.vercel.app/", texto:{ es:"Descuento duro", en:"Hard discount" } },
+      { url:"https://investigacion-asuntos-regulatorios.vercel.app/", texto:{ es:"Asuntos regulatorios", en:"Regulatory affairs" } },
+      { url:"https://investigacion-facturacion-electronica.vercel.app/", texto:{ es:"Factura electrónica", en:"E-invoicing" } } ] },
+    { nombre:{ es:"IA y agentes", en:"AI and agents" }, pruebas:[
+      { url:"https://vobo-jev.vercel.app/", texto:"VoBo", nota:{ es:"control para agentes", en:"control layer for agents" } },
+      { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"construida con Claude Code", en:"built with Claude Code" } } ] }
   ],
 
   /* --------------------------------------------------------- HERRAMIENTAS
      estado: "live" | "soon"                                               */
   herramientas: [
-    { preview:"presupuesto",
-      etiqueta:{ es:"Planeación de ventas",
-                 en:"Sales planning" },
-      titulo:{ es:"Modelo de presupuesto anual y aplicación de ajuste",
-               en:"Annual budget model and adjustment app" },
-      desc:{ es:"Calcula el presupuesto de ventas por referencia y mes; los gerentes lo ajustan por pasos. Datos sintéticos.",
-             en:"Computes the sales budget by SKU and month; managers adjust it step by step. Synthetic data." },
-      url:"https://modelo-presupuesto.vercel.app/",
-      estado:"live",
-      detalle:[
-        { titulo:{ es:"Qué es", en:"What it is" },
-          items:[ { es:"Sistema de presupuesto de ventas desarrollado en mi empleo actual: un modelo en Python y una aplicación web de ajuste que hoy usan los gerentes de producto.", en:"A sales budgeting system built in my current role: a Python model and a web adjustment app now used by the product managers." } ] },
-        { titulo:{ es:"Qué muestra la página", en:"What the page shows" },
-          items:[ { es:"El flujo del modelo, cinco gráficos del método y ocho capturas de la aplicación, todo con datos sintéticos.", en:"The model's flow, five method charts and eight app screenshots, all with synthetic data." } ] },
-        { titulo:{ es:"Confidencialidad", en:"Confidentiality" },
-          items:[ { es:"No nombra a la empresa ni usa su información; el código no se publica.", en:"It does not name the company or use its information; the code is not published." } ] }
-      ] },
-    { preview:"app",
+    { imagen:"app", sello:"sello_sint",
       etiqueta:{ es:"Finanzas personales",
                  en:"Personal finance" },
       titulo:{ es:"App de finanzas personales",
@@ -185,7 +211,7 @@ const CONTENIDO = {
         { titulo:{ es:"Estado", en:"Status" },
           items:[ { es:"En desarrollo. Todavía no tiene usuarios externos.", en:"In development. It has no external users yet." } ] }
       ] },
-    { preview:"matriz", interactiva:true,
+    { imagen:"matriz", sello:"sello_sint", interactiva:true,
       etiqueta:{ es:"Toma de decisiones",
                  en:"Decision making" },
       titulo:{ es:"Matriz de ponderación",
@@ -215,49 +241,12 @@ const CONTENIDO = {
             { es:"Publicada.", en:"Published." }
           ] }
       ] }
-    /* Próximas herramientas: agregar aquí con estado:"soon" y url:null
-    ,{ nombre:"Sales Forecasting", url:null, estado:"soon",
-       desc:{ es:"...", en:"..." } }
-    */
-  ],
-
-  /* -------------------------------------------------------- CASOS DE NEGOCIO */
-  casos: [
-    { num:"01", color:"orange-fill", preview:"dashboard",
-      etiqueta:{ es:"Business Intelligence",
-                 en:"Business Intelligence" },
-      titulo:{ es:"Panel ejecutivo de mercadeo",
-               en:"Executive marketing dashboard" },
-      desc:{ es:"Informe de Power BI para un área de mercadeo y su réplica web de uso interno, verificada contra el modelo.",
-             en:"A Power BI report for a marketing team and its internal web replica, verified against the model." },
-      /* El idioma y el tema viajan solos en el enlace (jdc-nav agrega ?lang y ?theme). */
-      cta:{ url:"https://caso-panel-ejecutivo.vercel.app/" },
-      detalle:[
-        { titulo:{ es:"Qué es", en:"What it is" },
-          items:[
-            { es:"Rediseño del panel de análisis comercial de un área de mercadeo, con dos entregables sobre el mismo modelo de datos.", en:"A redesign of a marketing team's commercial analysis dashboard, with two deliverables built on the same data model." }
-          ] },
-        { titulo:{ es:"Qué construí", en:"What I built" },
-          items:[
-            { es:"Informe de Power BI de 16 páginas: conexiones en Power Query, modelo semántico de 19 tablas y 31 relaciones, y 633 medidas DAX.", en:"A 16-page Power BI report: Power Query connections, a semantic model with 19 tables and 31 relationships, and 633 DAX measures." },
-            { es:"Tablero web interactivo de uso interno del equipo y la gerencia, que replica el informe en el navegador, generado con Python a partir del informe.", en:"An interactive web dashboard for internal use by the team and management that replicates the report in the browser, generated with Python from the report." },
-            { es:"Verificación automática: cada texto de la web se compara con el valor del modelo, en las 16 vistas y con filtros aplicados. Resultado: 0 diferencias.", en:"Automated check: every number on the web page is compared with the model's value, across the 16 views and with filters applied. Result: 0 differences." }
-          ] },
-        { titulo:{ es:"Herramientas", en:"Tools" },
-          items:[
-            { es:"Power BI (PBIP/PBIR) · DAX · Power Query · SAP BW · Python · Playwright · Claude + MCP · HTML/CSS/JS", en:"Power BI (PBIP/PBIR) · DAX · Power Query · SAP BW · Python · Playwright · Claude + MCP · HTML/CSS/JS" }
-          ] },
-        { titulo:{ es:"Estado", en:"Status" },
-          items:[
-            { es:"Publicado. Las capturas se tomaron sobre una copia del modelo con datos sintéticos; las cifras de construcción (páginas, tablas, relaciones, medidas, pruebas) son reales.", en:"Published. Screenshots were taken on a copy of the model loaded with synthetic data; the build figures (pages, tables, relationships, measures, tests) are real." }
-          ] }
-      ] }
-    /* Próximo caso: agregar aquí con la misma estructura */
   ],
 
   /* ------------------------------------------------------------ INVESTIGACIÓN */
   investigacion: [
-    { num:"01", color:"gold",
+    { sello:"sello_pub",
+      clave:{ valor:{ es:"+32 millones", en:"32M+" }, texto:{ es:"de documentos electrónicos recibe la DIAN cada día", en:"electronic documents reach DIAN every day" } },
       etiqueta:{ es:"Mercado · datos a ago 2026",
                  en:"Market · data as of Aug 2026" },
       titulo:{ es:"Analítica sobre la factura electrónica en Colombia",
@@ -280,7 +269,8 @@ const CONTENIDO = {
             { es:"Página-resumen en español e inglés y PDF completo en español (10 páginas), con nota de vigencia de noviembre de 2026.", en:"Summary page in Spanish and English and full PDF in Spanish (10 pages), with a November 2026 update note." }
           ] }
       ] },
-    { num:"02", color:"gold",
+    { sello:"sello_pub",
+      clave:{ valor:{ es:"168.917", en:"168,917" }, texto:{ es:"autorizaciones sanitarias vigentes", en:"active health authorizations" } },
       etiqueta:{ es:"Mercado · datos a ago 2026",
                  en:"Market · data as of Aug 2026" },
       titulo:{ es:"Asuntos regulatorios y cumplimiento de producto",
@@ -303,7 +293,8 @@ const CONTENIDO = {
             { es:"Página-resumen en español e inglés y PDF completo en español (11 páginas), con nota de vigencia de noviembre de 2026.", en:"Summary page in Spanish and English and full PDF in Spanish (11 pages), with a November 2026 update note." }
           ] }
       ] },
-    { num:"03", color:"gold",
+    { sello:"sello_pub",
+      clave:{ valor:{ es:"+1,7 a 2,0 pts", en:"+1.7 to 2.0 pts" }, texto:{ es:"ganó el margen bruto de D1 y Ara, de 2023 a 2025", en:"gross margin gain at D1 and Ara, 2023 to 2025" } },
       etiqueta:{ es:"Mercado · datos a nov 2026",
                  en:"Market · data as of Nov 2026" },
       titulo:{ es:"Descuento duro y planeación comercial de los proveedores",
@@ -325,35 +316,13 @@ const CONTENIDO = {
           items:[
             { es:"Página-resumen en español e inglés y PDF completo en español (8 páginas).", en:"Summary page in Spanish and English and full PDF in Spanish (8 pages)." }
           ] }
-      ] },
-    { num:"04", color:"gold",
-      etiqueta:{ es:"Estudio · datos a sep 2026",
-                 en:"Study · data as of Sep 2026" },
-      titulo:{ es:"Pronóstico de ventas minoristas con datos del DANE",
-               en:"Retail sales forecasting with DANE data" },
-      desc:{ es:"¿Los modelos superan a repetir el año anterior? Sí a 1 y 3 meses; a 12 meses, no de forma significativa.",
-             en:"Do models beat repeating last year? Yes at 1 and 3 months; at 12 months, not significantly." },
-      cta:{ url:"https://investigacion-pronostico-comercio.vercel.app/" },
-      detalle:[
-        { titulo:{ es:"Qué es", en:"What it is" },
-          items:[
-            { es:"Documento de trabajo N.º 04 de los Cuadernos de Investigación Sectorial: estudio empírico de series de tiempo con la Encuesta Mensual de Comercio del DANE (enero de 2013 a septiembre de 2026).", en:"Working paper No. 04 of the Sector Research Papers series: an empirical time-series study using DANE's Monthly Trade Survey (January 2013 to September 2026)." }
-          ] },
-        { titulo:{ es:"Qué concluye", en:"Key conclusions" },
-          items:[
-            { es:"A uno y tres meses, los modelos reducen el error a cerca de un tercio del ingenuo estacional; a doce meses, ninguno lo supera de forma significativa.", en:"At one and three months, models cut the error to about a third of the seasonal naive; at twelve months, none beats it significantly." },
-            { es:"Del calendario, solo los días sin IVA mueven el agregado (+5,6 % por día; +32,7 % en electrodomésticos).", en:"Of calendar effects, only VAT-free days move the aggregate (+5.6% per day; +32.7% for household appliances)." }
-          ] },
-        { titulo:{ es:"Formato", en:"Format" },
-          items:[
-            { es:"Página-resumen en español e inglés y PDF completo en español (6 páginas).", en:"Summary page in Spanish and English and full PDF in Spanish (6 pages)." }
-          ] }
       ] }
   ],
 
   /* ------------------------------------------------ PROYECTOS E INICIATIVAS */
   iniciativas: [
-    { preview:"vobo",
+    { sello:"sello_sim",
+      clave:{ valor:"34 → 3", texto:{ es:"acciones peligrosas sin detectar, de 74", en:"dangerous actions missed, out of 74" } },
       etiqueta:{ es:"Hackathon 30X · oct 2026",
                  en:"30X Hackathon · Oct 2026" },
       titulo:{ es:"VoBo: control para agentes de IA",
@@ -382,7 +351,7 @@ const CONTENIDO = {
             { es:"Hackathon 30X (HackRadar), 16 al 18 de octubre de 2026.", en:"30X Hackathon (HackRadar), October 16–18, 2026." }
           ] }
       ] },
-    { preview:"norvia",
+    { imagen:"norvia",
       etiqueta:{ es:"Cofundador · 2026",
                  en:"Co-founder · 2026" },
       titulo:{ es:"Norvia: registros sanitarios INVIMA",
@@ -410,33 +379,24 @@ const CONTENIDO = {
 
   /* --------------------------------------------------------------- PERFIL */
   perfil: {
-    kicker:   { es:"Actualmente", en:"Currently" },
-    cargo:    { es:"Analista de Mercadeo", en:"Marketing Analyst" },
-    empresa:  { es:"Empresa del sector de acabados para la construcción · Cali, Colombia",
-                en:"Construction finishing-materials company · Cali, Colombia" },
-    texto:    { es:"Más de tres años en retail especializado. Empecé como Asistente de Precios y desde 2024, como Analista de Mercadeo, construyo los modelos, tableros y automatizaciones que se resumen en esta página, para las decisiones de la gerencia y la presidencia. En paralelo hago consultoría independiente en BI: modelos de datos y tableros de ventas, margen e inventario para empresas. Antes hice mi práctica de trade marketing en DIRECTV Latinoamérica. Mi forma de trabajar: una fuente única de verdad por proyecto, hechos separados de supuestos y procesos documentados para que se puedan repetir.",
-                en:"Over three years in specialty retail. I started as a Pricing Assistant and, since 2024, as Marketing Analyst, I build the models, dashboards and automations summarized on this page, supporting decisions by senior management. I also do independent BI consulting: data models and sales, margin and inventory dashboards for companies. Before that, I did my trade marketing internship at DIRECTV Latin America. How I work: a single source of truth per project, facts kept apart from assumptions, and documented processes that can be repeated." },
-    formacion:{ es:"Economía y Negocios Internacionales, Universidad Icesi (2023) · Diplomado en Programación y Codificación, Javeriana y Samsung (2020)",
-                en:"Economics and International Business, Universidad Icesi (2023) · Diploma in Programming and Coding, Javeriana University & Samsung (2020)" }
-  },
-
-  /* -------------------------------------------------- FRANJA DE IMPACTO
-     Reducida a frase corta (sin párrafo): vive dentro de Inicio, no como
-     sección propia. La prueba detallada de estos puntos vive en Casos de
-     negocio, con hechos concretos — esta franja es solo el resumen.       */
-  /* Cada frase está emparejada por color e ícono con la métrica que la
-     origina (métrica 1 naranja -> frase 1 naranja, etc.) para
-     que se lea como "esta cifra se traduce en esto", no como adjetivos
-     sueltos.                                                            */
-  impacto: [
-    { icono:"caja", color:"orange-fill",
-      frase:{ es:"Presupuestos que consideran la venta perdida por agotados",
-              en:"Budgets that account for sales lost to stockouts" } },
-    { icono:"barras", color:"cyan",
-      frase:{ es:"Ventas, márgenes y compras en un solo tablero",
-              en:"Sales, margins and purchasing in one dashboard" } },
-    { icono:"tendencia", color:"mint",
-      frase:{ es:"Informes con controles que validan las cifras",
-              en:"Reports with checks that validate the numbers" } }
-  ]
+    trayectoria: [
+      { cuando:{ es:"2024 a hoy", en:"2024 to date" }, que:{ es:"Analista de Mercadeo", en:"Marketing Analyst" },
+        texto:{ es:"Empresa del sector de acabados para la construcción, Cali. Modelos, tableros y automatizaciones para la gerencia y la presidencia.",
+                en:"Construction finishing-materials company, Cali. Models, dashboards and automations for senior management." } },
+      { cuando:{ es:"Antes", en:"Before" }, que:{ es:"Asistente de Precios", en:"Pricing Assistant" },
+        texto:{ es:"En la misma empresa. En total, más de tres años en retail especializado.", en:"At the same company. Over three years in specialty retail in total." } },
+      { cuando:{ es:"En paralelo", en:"In parallel" }, que:{ es:"Consultoría independiente en BI", en:"Independent BI consulting" },
+        texto:{ es:"Modelos de datos y tableros de ventas, margen e inventario para empresas.", en:"Data models and sales, margin and inventory dashboards for companies." } },
+      { cuando:{ es:"Práctica", en:"Internship" }, que:{ es:"Trade marketing, DIRECTV Latinoamérica", en:"Trade marketing, DIRECTV Latin America" } }
+    ],
+    formacion: [
+      { es:"Economía y Negocios Internacionales, Universidad Icesi (2023)", en:"Economics and International Business, Universidad Icesi (2023)" },
+      { es:"Diplomado en Programación y Codificación, Javeriana y Samsung (2020)", en:"Diploma in Programming and Coding, Javeriana University & Samsung (2020)" }
+    ],
+    metodo: [
+      { es:"Una fuente única de verdad por proyecto.", en:"A single source of truth per project." },
+      { es:"Hechos separados de supuestos.", en:"Facts kept apart from assumptions." },
+      { es:"Procesos documentados, para que se puedan repetir.", en:"Documented processes, so they can be repeated." }
+    ]
+  }
 };

@@ -17,6 +17,7 @@ Sitio personal: casos de negocio, herramientas propias, iniciativas e investigac
 | `contenido.js` | Textos y datos del sitio (ES/EN) |
 | `app.js` | Renderizado, idioma, tema y animaciones |
 | `estilos.css` | Sistema de diseño |
+| `imagenes/` | Capturas de los trabajos, con datos sintéticos |
 
 ## Confidencialidad
 Los casos de negocio se basan en trabajo real y se publican anonimizados: sin nombres de empresas, marcas ni personas, y con cifras de negocio ficticias.

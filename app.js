@@ -28,107 +28,21 @@ const svg = inner =>
         stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 
 const ICONOS = {
-  maletin:  svg('<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M2.5 12.5h19"/>'),
-  dolar:    svg('<path d="M12 2.5v19"/><path d="M16.5 6.5a4 4 0 00-4-2.5h-1a3.5 3.5 0 000 7h1a3.5 3.5 0 010 7h-1a4 4 0 01-4-2.5"/>'),
-  tienda:   svg('<path d="M3.5 9.5V20h17V9.5"/><path d="M2.5 9.5l1.8-5.2A1.5 1.5 0 015.7 3.3h12.6a1.5 1.5 0 011.4 1L21.5 9.5"/><path d="M9.5 20v-5.5h5V20"/>'),
-  caja:     svg('<path d="M20.5 7.5L12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>'),
-  grafico:  svg('<path d="M3 3v18h18"/><path d="M7 15l3.5-4 3 2.5L20 7"/>'),
-  diana:    svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'),
-  tendencia:svg('<path d="M3 17l5.5-5.5 3.5 3L21 5.5"/><path d="M15.5 5.5H21v5.5"/>'),
-  moneda:   svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.8a2.6 2.6 0 00-2.5-1.5h-.6a2.1 2.1 0 000 4.2h1.2a2.1 2.1 0 010 4.2H11a2.6 2.6 0 01-2.5-1.5"/>'),
-  equipo:   svg('<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0112.4 0"/><path d="M16.2 5.1a3.4 3.4 0 010 5.8M17.6 20a6.2 6.2 0 00-1.6-4.2"/>'),
-  excel:    svg('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'),
-  barras:   svg('<path d="M3 21h18"/><rect x="5" y="12" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="12" rx="1"/><rect x="15.5" y="3" width="3.5" height="16" rx="1"/>'),
-  dax:      svg('<path d="M4 20c2 0 2.6-1 3.1-4l1.8-9C9.4 4 10 3 12 3"/><path d="M5 10h6"/><path d="M14 11l6 7M20 11l-6 7"/>'),
-  codigo:   svg('<path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"/><path d="M13.5 4.5l-3 15"/>'),
-  ia:       svg('<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>'),
-  sap:      svg('<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h6"/>'),
-  db:       svg('<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>'),
   sobre:    svg('<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 6.5L21 6"/>'),
-  pin:      svg('<path d="M20 10.5c0 6-8 11.5-8 11.5S4 16.5 4 10.5a8 8 0 1116 0z"/><circle cx="12" cy="10.5" r="2.8"/>'),
-  doc:      svg('<path d="M14 2.5H7a2 2 0 00-2 2v15a2 2 0 002 2h10a2 2 0 002-2V7.5z"/><path d="M14 2.5v5h5"/>')
+  pin:      svg('<path d="M20 10.5c0 6-8 11.5-8 11.5S4 16.5 4 10.5a8 8 0 1116 0z"/><circle cx="12" cy="10.5" r="2.8"/>')
 };
 
-/* ------------------------------------------------- PREVISUALIZACIONES SVG */
-const PREVIEWS = {
-  app: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="70" y="14" width="80" height="150" rx="12" fill="var(--panel)" stroke="var(--line-strong)"/>
-    <rect x="78" y="26" width="64" height="38" rx="6" fill="var(--cyan)" opacity=".9"/>
-    <rect x="84" y="33" width="34" height="6" rx="3" fill="var(--panel)"/>
-    <rect x="84" y="52" width="52" height="4" rx="2" fill="var(--panel)" opacity=".5"/>
-    <rect x="84" y="52" width="32" height="4" rx="2" fill="var(--panel)"/>
-    <rect x="78" y="72" width="29" height="20" rx="5" fill="var(--panel-2)"/><rect x="83" y="80" width="17" height="4" rx="2" fill="var(--mint)"/>
-    <rect x="113" y="72" width="29" height="20" rx="5" fill="var(--panel-2)"/><rect x="118" y="80" width="17" height="4" rx="2" fill="var(--orange-fill)"/>
-    <circle cx="92" cy="116" r="11" fill="none" stroke="var(--grad-a)" stroke-width="6"/>
-    <path d="M92 105a11 11 0 0 1 10.500 14" fill="none" stroke="var(--orange-fill)" stroke-width="6"/>
-    <rect x="112" y="107" width="28" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/><rect x="112" y="116" width="22" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/><rect x="112" y="125" width="25" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/>
-  </svg>`,
-  matriz: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="0" y="0" width="220" height="18" fill="var(--panel)"/>
-    <rect x="12" y="30" width="70" height="6" rx="3" fill="var(--text-faint)" opacity=".6"/>
-    <rect x="12" y="46" width="196" height="6" rx="3" fill="var(--panel)"/>
-    <rect x="12" y="46" width="120" height="6" rx="3" fill="var(--grad-a)"/>
-    <circle cx="132" cy="49" r="5" fill="var(--grad-a)"/>
-    <rect x="12" y="70" width="196" height="9" rx="4.5" fill="var(--panel)"/>
-    <rect x="12" y="70" width="150" height="9" rx="4.5" fill="var(--mint)"/>
-    <rect x="12" y="87" width="196" height="9" rx="4.5" fill="var(--panel)"/>
-    <rect x="12" y="87" width="118" height="9" rx="4.5" fill="var(--orange-fill)"/>
-    <rect x="12" y="104" width="196" height="9" rx="4.5" fill="var(--panel)"/>
-    <rect x="12" y="104" width="92" height="9" rx="4.5" fill="var(--orange-fill)"/>
-    <rect x="12" y="121" width="196" height="9" rx="4.5" fill="var(--panel)"/>
-    <rect x="12" y="121" width="64" height="9" rx="4.5" fill="var(--orange-fill)"/>
-  </svg>`,
-
-  presupuesto: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="18" y="20" width="62" height="16" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-    <rect x="18" y="20" width="4" height="16" rx="2" fill="var(--cyan)"/>
-    <rect x="18" y="66" width="62" height="16" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-    <rect x="18" y="66" width="4" height="16" rx="2" fill="var(--cyan)"/>
-    <rect x="18" y="112" width="62" height="16" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-    <rect x="18" y="112" width="4" height="16" rx="2" fill="var(--cyan)"/>
-    <path d="M80 28h8q4 0 4 4v20q0 4 4 4h8M80 74h24M80 120h8q4 0 4-4v-20q0-4 4-4h8" fill="none" stroke="var(--line-strong)" stroke-width="1.6"/>
-    <rect x="104" y="40" width="98" height="70" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-    <rect x="114" y="88" width="10" height="14" rx="2" fill="var(--cyan)" opacity=".55"/>
-    <rect x="129" y="78" width="10" height="24" rx="2" fill="var(--cyan)" opacity=".7"/>
-    <rect x="144" y="70" width="10" height="32" rx="2" fill="var(--cyan)" opacity=".85"/>
-    <rect x="159" y="62" width="10" height="40" rx="2" fill="var(--cyan)"/>
-    <path d="M114 58h78" stroke="var(--mint)" stroke-width="1.6" opacity=".8"/>
-    <rect x="114" y="48" width="40" height="5" rx="2.5" fill="var(--text-faint)" opacity=".55"/>
-  </svg>`,
-
-  informe: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="58" y="26" width="84" height="108" rx="6" fill="var(--panel)" opacity=".55"/>
-    <rect x="68" y="16" width="84" height="108" rx="6" fill="var(--panel)"/>
-    <rect x="68" y="16" width="84" height="5" rx="2" fill="var(--gold)"/>
-    <rect x="78" y="32" width="50" height="6" rx="3" fill="var(--text)" opacity=".75"/>
-    <rect x="78" y="44" width="64" height="4" rx="2" fill="var(--text-faint)" opacity=".5"/>
-    <rect x="78" y="53" width="58" height="4" rx="2" fill="var(--text-faint)" opacity=".5"/>
-    <rect x="80" y="88" width="10" height="22" rx="2" fill="var(--gold)" opacity=".55"/>
-    <rect x="95" y="78" width="10" height="32" rx="2" fill="var(--gold)" opacity=".75"/>
-    <rect x="110" y="70" width="10" height="40" rx="2" fill="var(--gold)"/>
-    <rect x="125" y="82" width="10" height="28" rx="2" fill="var(--gold)" opacity=".65"/>
-    <path d="M78 112h66" stroke="var(--line-strong)" stroke-width="1.5"/>
-  </svg>`,
-
-  vobo: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="14" y="58" width="56" height="34" rx="8" fill="var(--panel)"/>
-    <rect x="24" y="70" width="36" height="5" rx="2.5" fill="var(--text-faint)" opacity=".6"/>
-    <rect x="24" y="79" width="24" height="5" rx="2.5" fill="var(--text-faint)" opacity=".4"/>
-    <path d="M70 75h26" stroke="var(--rose)" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="96" y="55" width="40" height="40" rx="10" fill="var(--panel)" stroke="var(--rose)" stroke-width="2"/>
-    <path d="M108 75l6 6 11-12" fill="none" stroke="var(--rose)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M136 75c14 0 14-38 30-38M136 75h30M136 75c14 0 14 38 30 38" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
-    <rect x="166" y="28" width="40" height="18" rx="9" fill="var(--mint)" opacity=".85"/>
-    <rect x="166" y="66" width="40" height="18" rx="9" fill="var(--gold)" opacity=".85"/>
-    <rect x="166" y="104" width="40" height="18" rx="9" fill="var(--red)" opacity=".85"/>
-  </svg>`,
-
-  norvia: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+/* --------------------------------------------------------------- IMÁGENES
+   Capturas en imagenes/. Con versión oscura y clara: el tema decide cuál se ve, y la oculta no se descarga (loading="lazy"). */
+const foto = (nombre, ancho, alto, alt = "", extra = "") => ["oscuro", "claro"].map(m =>
+  `<img class="solo-${m}" src="imagenes/${nombre}_${m}.webp" width="${ancho}" height="${alto}" alt="${esc(alt)}" loading="lazy" ${extra}>`).join("");
+const IMAGENES = {
+  presupuesto:  () => '<img class="luz" src="imagenes/presupuesto.webp" width="1100" height="688" alt="" loading="lazy">',
+  panel_inicio: () => foto("panel_inicio", 1100, 688),
+  matriz:       () => foto("matriz", 640, 400),
+  app:          () => `<div class="telefonos"><span>${foto("app_inicio", 300, 649)}</span><span>${foto("app_presupuesto", 300, 649)}</span></div>`,
+  grafico_pronostico: () => graficoPronostico(),
+  norvia: () => `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
     <rect width="220" height="150" fill="var(--panel-2)"/>
     <rect x="22" y="22" width="76" height="106" rx="8" fill="var(--panel)"/>
     <rect x="34" y="38" width="44" height="6" rx="3" fill="var(--rose)"/>
@@ -142,29 +56,6 @@ const PREVIEWS = {
     <circle cx="146" cy="96" r="9" fill="var(--panel)" stroke="var(--grad-a)" stroke-width="2"/>
     <circle cx="188" cy="112" r="9" fill="var(--panel)" stroke="var(--grad-a)" stroke-width="2"/>
     <path d="M98 75L131 46M98 75l77-10M98 75l39 19M98 75l81 35" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="3 4"/>
-  </svg>`,
-
-  dashboard: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-    <rect width="220" height="150" fill="var(--panel-2)"/>
-    <rect x="10" y="10" width="62" height="30" rx="6" fill="var(--panel)"/>
-    <rect x="78" y="10" width="62" height="30" rx="6" fill="var(--panel)"/>
-    <rect x="146" y="10" width="62" height="30" rx="6" fill="var(--panel)"/>
-    <rect x="18" y="20" width="30" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/>
-    <rect x="18" y="29" width="42" height="6" rx="3" fill="var(--mint)"/>
-    <rect x="86" y="20" width="30" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/>
-    <rect x="86" y="29" width="34" height="6" rx="3" fill="var(--cyan)"/>
-    <rect x="154" y="20" width="30" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/>
-    <rect x="154" y="29" width="38" height="6" rx="3" fill="var(--grad-a)"/>
-    <rect x="10" y="48" width="198" height="44" rx="6" fill="var(--panel)"/>
-    <polyline points="20,84 48,72 76,76 104,60 132,64 160,52 198,58" fill="none"
-      stroke="var(--mint)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="10" y="100" width="96" height="40" rx="6" fill="var(--panel)"/>
-    <circle cx="58" cy="120" r="13" fill="none" stroke="var(--cyan)" stroke-width="6"/>
-    <circle cx="58" cy="120" r="13" fill="none" stroke="var(--orange-fill)" stroke-width="6" stroke-dasharray="26 60"/>
-    <rect x="112" y="100" width="96" height="40" rx="6" fill="var(--panel)"/>
-    <rect x="120" y="108" width="50" height="5" rx="2.5" fill="var(--grad-a)"/>
-    <rect x="120" y="118" width="70" height="5" rx="2.5" fill="var(--cyan)"/>
-    <rect x="120" y="128" width="38" height="5" rx="2.5" fill="var(--mint)"/>
   </svg>`
 };
 
@@ -175,112 +66,26 @@ const correoContacto = () => `mailto:${S.email}?subject=${encodeURIComponent(t("
 
 function renderHero(){
   return `
-  <div class="panel reveal hero-left" style="--accent:var(--grad-a);">
-    <div class="avatar-wrap">
-      <div class="avatar-slot"><img src="${S.foto}" alt="${esc(S.nombre)}" width="140" height="140"></div>
-      <span class="avatar-dot"></span>
-    </div>
-    <div class="hero-text">
-      <span class="hero-greet">${esc(t("hero_greet"))}</span>
-      <h1 class="hero-name">${esc(S.nombre)}</h1>
-      <p class="hero-position">${esc(t("hero_position"))}</p>
-      <p class="hero-focus">${esc(t("hero_focus"))}</p>
-      <p class="hero-credentials">${esc(t("hero_credentials"))}</p>
-      <p class="hero-tagline">${t("hero_tagline")}</p>
+  <div class="portada-txt">
+    <div class="portada-id"><img src="${S.foto}" alt="" width="64" height="64"><div><b>${esc(S.nombre)}</b><span>${esc(t("hero_position"))}</span></div></div>
+    <h1>${t("hero_h1")}</h1>
+    <p class="lead">${esc(t("help_text"))}</p>
+    <div class="ctas">
+      <a class="btn primary" href="#destacados">${esc(t("hero_ver"))}</a>
+      <a class="btn" href="${correoContacto()}">${esc(t("link_email"))}</a>
+      <a class="btn" href="${S.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
-
-  <div class="panel reveal help-card" style="--accent:var(--grad-b);">
-    <div class="help-top">
-      <div class="icon-circle" style="--accent:var(--grad-a);color:var(--grad-a-text);">${ICONOS.grafico}</div>
-      <div>
-        <span class="rot">${esc(t("help_kicker"))}</span>
-        <p class="help-text">${esc(t("help_text"))}</p>
-      </div>
-    </div>
-    <div class="help-divider"></div>
-    <div class="help-links">
-      <a href="${S.linkedin}" target="_blank" rel="noopener noreferrer" class="help-link"><span class="ico" aria-hidden="true">in</span>LinkedIn</a>
-      <a href="${correoContacto()}" class="help-link"><span class="ico">${ICONOS.sobre}</span>${esc(t("link_email"))}</a>
-    </div>
-  </div>`;
+  <a class="cap portada-cap" href="${CONTENIDO.destacados[1].url}" data-int>
+    <span class="marco">${foto("panel_categorias", 1200, 675, t("hero_pie"), 'fetchpriority="high"')}${sello("sello_sint")}</span>
+    <span class="pie"><b>${esc(t("hero_pie"))}</b>${esc(t("hero_pie2"))}</span>
+  </a>`;
 }
 
-function renderMetricas(){
-  const col = "c-" + Math.max(3, Math.floor(12 / Math.max(1, CONTENIDO.metricas.length)));   /* 4 métricas → c-3 · 3 → c-4 */
-  return CONTENIDO.metricas.map(m => `
-    <div class="panel reveal metric-card ${col}" style="--accent:var(--${m.color});">
-      <div class="icon-circle" style="--accent:var(--${m.color});color:var(--${m.color});">${ICONOS[m.icono]||""}</div>
-      <div class="metric-body">
-        <span class="metric-value">${esc(T(m.valor))}</span>
-        <span class="metric-label">${esc(T(m.label))}</span>
-      </div>
-    </div>`).join("");
-}
+const renderMetricas = () => CONTENIDO.metricas.map(m => `<div class="kpi"><b>${esc(T(m.valor))}</b><span>${esc(T(m.label))}</span></div>`).join("");
 
-function renderStack(){
-  const items = CONTENIDO.stack.map(s => `
-    <div class="stack-item">
-      <div class="stack-logo" style="color:var(--${s.color});">${ICONOS[s.icono]||""}</div>
-      <span class="stack-name">${esc(T(s.nombre))}</span>
-    </div>`).join("");
-  return `
-  <div class="panel reveal c-12" style="--accent:var(--grad-a);">
-    <h2 class="rot" style="--accent:var(--grad-a);--accent-text:var(--grad-a-text);">${esc(t("stack_kicker"))}</h2>
-    <div class="stack-wrap">
-      <div class="stack-grid">${items}</div>
-      <div class="stack-details">${(CONTENIDO.stack_detalle||[]).map(d => `
-        <div class="stack-line">
-          <div class="stack-others-label">${esc(T(d.label))}</div>
-          <div class="stack-others">${esc(T(d.texto))}</div>
-        </div>`).join("")}
-      </div>
-    </div>
-  </div>`;
-}
-
-/* Tres piezas destacadas (una por sección: caso, herramienta, iniciativa),
-   cada una con su estado y su enlace a la sección completa.             */
-function renderHighlights(){
-  const c = CONTENIDO.casos[0];
-  const h = CONTENIDO.herramientas[0];
-  const v = (CONTENIDO.iniciativas||[])[0];
-  const items = [
-    { label:t("highlights_caso_label"), live:!!(c.cta && c.cta.url), pillOn:t("pill_published"), tono:"ok",
-      cat:T(c.etiqueta), name:T(c.titulo), color:"--orange-fill", href:"#casos", seeall:t("casos_seeall") },
-    { label:t("highlights_tool_label"), live:h.estado === "live", pillOn:t("pill_live"), tono:"uso",
-      cat:T(h.etiqueta), name:T(h.titulo), color:"--cyan", href:"#soluciones", seeall:t("tools_seeall") }
-  ];
-  if(v) items.push({ label:t("highlights_ini_label"), live:!!v.url, pillOn:t("pill_demo"), tono:"dev",
-      cat:T(v.etiqueta), name:T(v.titulo), color:"--rose", href:"#iniciativas", seeall:t("ini_seeall") });
-
-  return `
-  <div class="panel reveal c-8" style="--accent:var(--orange-fill);">
-    <h2 class="rot" style="--accent:var(--orange-fill);--accent-text:var(--orange-fill-text);">${esc(t("highlights_kicker"))}</h2>
-    ${items.map((it, i) => `
-    ${i ? '<div class="highlight-divider"></div>' : ""}
-    <div class="highlight-item">
-      <div class="highlight-item-top">
-        <span class="rot">${esc(it.label)}</span>
-        <span class="estado ${it.live ? it.tono : ""}">${esc(it.live ? it.pillOn : t("pill_soon"))}</span>
-      </div>
-      <h3 class="highlight-title">${esc(it.name)}<span class="highlight-type" style="color:var(${it.color}-text);"> · ${esc(it.cat)}</span></h3>
-      <a href="${it.href}" class="sec-link">${esc(it.seeall)}</a>
-    </div>`).join("")}
-  </div>`;
-}
-
-function renderDocumentos(){
-  return `
-  <div class="panel reveal cv-card c-4" style="--accent:var(--gold);">
-    <h2 class="rot" style="--accent:var(--gold);--accent-text:var(--gold-text);">${esc(t("cv_kicker"))}</h2>
-    <div class="cv-doc"><span class="cv-doc-icon" style="color:var(--gold-text);">${ICONOS.doc}</span><span class="cv-doc-name">PDF</span></div>
-    <p class="cv-desc">${esc(t("cv_desc"))}</p>
-    <div class="cv-btns">
-      <a href="mailto:${S.email}?subject=${encodeURIComponent(t("cv_mail_subject"))}&body=${encodeURIComponent(t("cv_mail_body"))}" class="btn primary">${esc(t("cv_btn"))}</a>
-    </div>
-  </div>`;
-}
+/* Sello sobre cada imagen o cifra: dice de dónde salen los datos */
+const sello = clave => clave ? `<span class="sello">${esc(t(clave))}</span>` : "";
 
 /* Piezas del portafolio: misma pestaña, con idioma y tema (data-int). Otros sitios: pestaña nueva; jdc-nav agrega ↗ y el aviso. */
 const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|investigacion-[a-z-]+)\.vercel\.app/;
@@ -288,20 +93,21 @@ const destino = url => DOMINIOS.test(url) ? "data-int" : 'target="_blank" rel="n
 
 /* Tarjeta única de todas las rejillas: etiqueta, título (2 líneas), resumen (3 líneas) y acciones abajo.
    Los límites de texto están en contenido.js.                                                       */
-function caseCardHTML({ num, accentVar, preview, etiqueta, titulo, desc, ctaUrl, ctaLabel, soonLabel, detalleKey }){
+function caseCardHTML({ accentVar, pieza, ctaUrl, ctaLabel, detalleKey }){
+  const titulo = T(pieza.titulo);
   const link = ctaUrl
     ? `<a href="${ctaUrl}" ${destino(ctaUrl)} class="case-link">${esc(ctaLabel)}<span class="sr-only">: ${esc(titulo)}</span>${DOMINIOS.test(ctaUrl) ? ' <span aria-hidden="true">→</span>' : ""}</a>`
-    : `<span class="case-link case-link-soon">${esc(soonLabel || t("btn_soon"))}</span>`;
+    : `<span class="case-link case-link-soon">${esc(T(pieza.estado) || t("btn_soon"))}</span>`;
+  const vista = pieza.clave
+    ? `<div class="clave"><b>${esc(T(pieza.clave.valor))}</b><span>${esc(T(pieza.clave.texto))}</span></div>`
+    : IMAGENES[pieza.imagen]();
   return `
-  <article class="panel reveal case-card c-3" style="--accent:var(${accentVar});--accent-text:var(${accentVar}-text);">
-    <div class="case-thumb" aria-hidden="true">
-      <span class="case-num">${esc(num)}</span>
-      ${PREVIEWS[preview] || ""}
-    </div>
+  <article class="panel case-card c-3" style="--accent:var(${accentVar});--accent-text:var(${accentVar}-text);">
+    <div class="case-thumb"${pieza.clave ? "" : ' aria-hidden="true"'}>${vista}${sello(pieza.sello)}</div>
     <div class="case-body">
-      <span class="case-type">${esc(etiqueta)}</span>
+      <span class="case-type">${esc(T(pieza.etiqueta))}</span>
       <h3 class="case-title">${esc(titulo)}</h3>
-      <p class="case-desc">${esc(desc)}</p>
+      <p class="case-desc">${esc(T(pieza.desc))}</p>
       <div class="case-actions">
         ${detalleKey ? `<button type="button" class="case-more" data-detalle="${detalleKey}">${esc(t("btn_more"))}<span class="sr-only">: ${esc(titulo)}</span></button>` : ""}
         ${link}
@@ -310,87 +116,84 @@ function caseCardHTML({ num, accentVar, preview, etiqueta, titulo, desc, ctaUrl,
   </article>`;
 }
 
-function renderCasos(){
-  return CONTENIDO.casos.map(p => caseCardHTML({
-    num: p.num,
-    accentVar: `--${p.color}`,
-    preview: p.preview,
-    etiqueta: T(p.etiqueta),
-    titulo: T(p.titulo),
-    desc: T(p.desc),
-    ctaUrl: p.cta ? T(p.cta.url) : null,
-    ctaLabel: t("btn_view_case"),
-    detalleKey: p.detalle ? "casos:" + CONTENIDO.casos.indexOf(p) : null
-  })).join("");
+/* ------------------------------------------------------- TRABAJO DESTACADO */
+function renderDestacados(){
+  return CONTENIDO.destacados.map(d => `
+  <article class="panel reveal dest" style="--accent:var(--${d.color});--accent-text:var(--${d.color}-text)">
+    <div class="dest-img" aria-hidden="true">${IMAGENES[d.imagen]()}${sello(d.sello)}</div>
+    <div class="dest-body">
+      <div class="dest-top"><span class="rot">${esc(T(d.tipo))}</span><span class="estado ${d.estado.tono}">${esc(T(d.estado))}</span></div>
+      <h3>${esc(T(d.titulo))}</h3>
+      <dl>
+        <dt>${esc(t(d.a.rotulo))}</dt><dd>${esc(T(d.a))}</dd>
+        <dt>${esc(t("l_hice"))}</dt><dd>${esc(T(d.b))}</dd>
+        <dt>${esc(t("l_resultado"))}</dt><dd class="fuerte">${esc(T(d.c))}</dd>
+      </dl>
+      <div class="dest-pie">
+        <span class="chips">${d.chips.map(x => `<span class="chip">${esc(T(x))}</span>`).join("")}</span>
+        <a href="${d.url}" ${destino(d.url)} class="btn dest-cta">${esc(t(d.boton))}<span class="sr-only">: ${esc(T(d.titulo))}</span></a>
+      </div>
+    </div>
+  </article>`).join("");
 }
 
-function renderIniciativas(){
-  return (CONTENIDO.iniciativas||[]).map((p, i) => caseCardHTML({
-    num: String(i+1).padStart(2,"0"),
-    accentVar: "--rose",
-    preview: p.preview,
-    etiqueta: T(p.etiqueta),
-    titulo: T(p.titulo),
-    desc: T(p.desc),
-    ctaUrl: p.url,
-    ctaLabel: t("btn_view_demo"),
-    soonLabel: p.estado ? T(p.estado) : null,
-    detalleKey: p.detalle ? "iniciativas:" + i : null
-  })).join("");
+/* Barras en escala de 0 a 7 % de error; la punta clara marca el rango entre el mejor y el peor modelo */
+function graficoPronostico(){
+  const g = CONTENIDO.grafico_pronostico, TOPE = 7;
+  return `<div class="barras">${g.grupos.map(x => `<p class="rot">${esc(T(x.titulo))}</p>${x.barras.map(b => `
+    <div class="barra"><span>${esc(T(b.nombre))}</span><b>${esc(T(b.texto))}</b><i style="--ancho:${b.max / TOPE * 100}%;--lleno:${b.min / b.max * 100}%;--c:var(--${b.color})"></i></div>`).join("")}`).join("")}
+    <small>${esc(T(g.nota))}</small></div>`;
 }
 
+/* ------------------------------------------------------------ MÁS TRABAJOS
+   Un solo catálogo con filtro. #soluciones, #investigacion e #iniciativas son los enlaces de las migas de cada pieza. */
+const GRUPOS = [
+  { id:"soluciones",    grupo:"herramientas",  color:"--cyan", filtro:"f_herramientas" },
+  { id:"investigacion", grupo:"investigacion", color:"--gold", filtro:"f_investigacion" },
+  { id:"iniciativas",   grupo:"iniciativas",   color:"--rose", filtro:"f_iniciativas" }
+];
+const filtroDeLaDireccion = () => (GRUPOS.find(g => "#" + g.id === location.hash) || { id:"todo" }).id;
+let FILTRO = filtroDeLaDireccion();
+
+function renderFiltros(){
+  const boton = (id, texto, n) => `<button type="button" class="btn filtro" ${id === "todo" ? "" : `id="${id}"`} data-filtro="${id}" aria-pressed="${FILTRO === id}">${esc(t(texto))} <span>${n}</span></button>`;
+  return boton("todo", "f_todo", GRUPOS.reduce((s, g) => s + CONTENIDO[g.grupo].length, 0)) + GRUPOS.map(g => boton(g.id, g.filtro, CONTENIDO[g.grupo].length)).join("");
+}
+function renderMas(){
+  return GRUPOS.filter(g => FILTRO === "todo" || FILTRO === g.id).map(g => CONTENIDO[g.grupo].map((p, i) => caseCardHTML({
+    accentVar: g.color, pieza: p,
+    ctaUrl: DETALLE_CFG[g.grupo].url(p),
+    ctaLabel: t(etiquetaBoton(g.grupo, p)),
+    detalleKey: p.detalle ? g.grupo + ":" + i : null
+  })).join("")).join("");
+}
+function pintarMas(){
+  document.getElementById("filtros").innerHTML = renderFiltros();
+  document.getElementById("masGrid").innerHTML = renderMas();
+  if(window.JDC) JDC.textos();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-filtro]");
+  if(!b) return;
+  FILTRO = b.dataset.filtro;
+  pintarMas();
+  document.querySelector(`[data-filtro="${FILTRO}"]`).focus({ preventScroll:true });
+});
+window.addEventListener("hashchange", () => { const f = filtroDeLaDireccion(); if(f !== "todo" && f !== FILTRO){ FILTRO = f; pintarMas(); } });
+
+/* ------------------------------------------------- HABILIDADES Y SOBRE MÍ */
+function renderHabilidades(){
+  const prueba = p => `${p.url ? `<a href="${p.url}" ${destino(p.url)}>${esc(T(p.texto))}</a>` : `<b>${esc(T(p.texto))}</b>`}${p.nota ? ": " + esc(T(p.nota)) : ""}`;
+  return `<thead><tr><th scope="col">${esc(t("h_hab"))}</th><th scope="col">${esc(t("h_donde"))}</th></tr></thead>
+  <tbody>${CONTENIDO.habilidades.map(h => `<tr><th scope="row">${esc(T(h.nombre))}</th><td>${h.pruebas.map(prueba).join(" · ")}</td></tr>`).join("")}</tbody>`;
+}
 function renderPerfil(){
-  const p = CONTENIDO.perfil;
+  const p = CONTENIDO.perfil, lista = v => `<ul>${v.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul>`, color = "--accent:var(--violet);--accent-text:var(--violet-text)";
   return `
-  <div class="panel reveal perfil-card c-12" style="--accent:var(--violet);">
-      <p class="rot" style="--accent:var(--violet);--accent-text:var(--violet-text);">${esc(T(p.kicker))}</p>
-      <h3 class="perfil-cargo">${esc(T(p.cargo))}</h3>
-      <p class="perfil-empresa">${esc(T(p.empresa))}</p>
-      <p class="perfil-texto">${esc(T(p.texto))}</p>
-      <p class="perfil-formacion">${ICONOS.doc}${esc(T(p.formacion))}</p>
-  </div>`;
-}
-
-function renderSoluciones(){
-  return CONTENIDO.herramientas.map((h, i) => caseCardHTML({
-    num: String(i+1).padStart(2,"0"),
-    accentVar: "--cyan",
-    preview: h.preview || "matriz",
-    etiqueta: T(h.etiqueta),
-    titulo: T(h.titulo),
-    desc: T(h.desc),
-    ctaUrl: (h.estado === "live" && h.url) ? T(h.url) : null,
-    ctaLabel: t(h.interactiva ? "btn_view_project" : "btn_view_solution"),
-    detalleKey: h.detalle ? "herramientas:" + i : null
-  })).join("");
-}
-
-function renderImpactoStrip(){
-  const items = CONTENIDO.impacto.map(i => `
-    <div class="impact-chip">
-      <span class="impact-chip-icon" style="color:var(--${i.color});">${ICONOS[i.icono]||""}</span>
-      <span>${esc(T(i.frase))}</span>
-    </div>`).join("");
-  return `
-  <div class="panel reveal impact-strip" style="--impact-cols:${Math.min(3, CONTENIDO.impacto.length)};">
-    <span class="rot">${esc(t("impact_kicker"))}</span>
-    <div class="impact-items">${items}</div>
-  </div>`;
-}
-
-/* ------------------------------------------------------------ INVESTIGACIÓN */
-function renderInvestigacion(){
-  return (CONTENIDO.investigacion||[]).map((p, i) => caseCardHTML({
-    num: p.num,
-    accentVar: "--" + (p.color || "gold"),
-    preview: "informe",
-    etiqueta: T(p.etiqueta),
-    titulo: T(p.titulo),
-    desc: T(p.desc),
-    ctaUrl: p.cta ? T(p.cta.url) : null,
-    ctaLabel: t("btn_view_report"),
-    detalleKey: p.detalle ? "investigacion:" + i : null
-  })).join("");
+  <div class="panel reveal c-7" style="${color}"><h3 class="rot">${esc(t("k_trayectoria"))}</h3>
+    <ol class="linea">${p.trayectoria.map(x => `<li><span>${esc(T(x.cuando))}</span><div><b>${esc(T(x.que))}</b>${x.texto ? `<p>${esc(T(x.texto))}</p>` : ""}</div></li>`).join("")}</ol></div>
+  <div class="panel reveal c-5" style="${color}"><h3 class="rot">${esc(t("k_formacion"))}</h3>${lista(p.formacion)}
+    <h3 class="rot otro">${esc(t("k_metodo"))}</h3>${lista(p.metodo)}</div>`;
 }
 
 function renderFooter(){
@@ -403,7 +206,10 @@ function renderFooter(){
     <a href="${correoContacto()}" class="footer-item">${ICONOS.sobre}${esc(S.email)}</a>
     <span class="footer-item">${ICONOS.pin}${esc(t("footer_place"))}</span>
   </div>
-  <a href="${correoContacto()}" class="btn primary">${esc(t("link_email"))}</a>`;
+  <div class="acciones">
+    <a href="${correoContacto()}" class="btn primary">${esc(t("link_email"))}</a>
+    <a href="mailto:${S.email}?subject=${encodeURIComponent(t("cv_mail_subject"))}&amp;body=${encodeURIComponent(t("cv_mail_body"))}" class="btn">${esc(t("cv_btn"))}</a>
+  </div>`;
 }
 
 /* ------------------------------------------------------- RENDER GENERAL */
@@ -413,18 +219,16 @@ function render(){
   document.querySelector('meta[name="description"]').content = t("seo_desc");
 
   const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
-  set("heroGrid",     renderHero());
-  set("metricsGrid",  renderMetricas());
-  set("impactStrip",  renderImpactoStrip());
-  set("toolsGrid",    renderStack() + renderHighlights() + renderDocumentos());
-  set("casosGrid",         renderCasos());
-  set("solucionesGrid",    renderSoluciones());
-  set("iniciativasGrid",   renderIniciativas());
-  set("investigacionGrid", renderInvestigacion());
-  set("aboutGrid",       renderPerfil());
-  set("footerPanel",  renderFooter());
+  set("heroGrid",    renderHero());
+  set("kpis",        renderMetricas());
+  set("destGrid",    renderDestacados());
+  pintarMas();
+  set("habTabla",    renderHabilidades());
+  set("aboutGrid",   renderPerfil());
+  set("footerPanel", renderFooter());
 
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.getElementById("filtros").setAttribute("aria-label", t("filtro"));
 
   document.querySelectorAll("#langToggle button")
     .forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
@@ -435,22 +239,14 @@ function render(){
 }
 
 /* ------------------------------------------------ RECUADRO «MÁS INFORMACIÓN»
-   Un solo recuadro para casos, soluciones e iniciativas. El contenido sale
+   Un solo recuadro para herramientas, investigación e iniciativas. El contenido sale
    del campo `detalle` de cada pieza en contenido.js.                     */
 const DETALLE_CFG = {
-  casos:        { color:"--orange-fill", kicker:"sec_casos",
-                  url:p => p.cta ? T(p.cta.url) : null, label:"btn_view_case",
-                  title:p => T(p.titulo), sub:p => T(p.etiqueta) },
-  herramientas: { color:"--cyan", kicker:"sec_soluciones",
-                  url:p => (p.estado === "live" && p.url ? T(p.url) : null), label:p => p.interactiva ? "btn_view_project" : "btn_view_solution",
-                  title:p => T(p.titulo), sub:p => T(p.etiqueta) },
-  investigacion:{ color:"--gold", kicker:"sec_investigacion",
-                  url:p => p.cta ? T(p.cta.url) : null, label:"btn_view_report",
-                  title:p => T(p.titulo), sub:p => T(p.etiqueta) },
-  iniciativas:  { color:"--rose", kicker:"sec_iniciativas",
-                  url:p => p.url, label:"btn_view_demo",
-                  title:p => T(p.titulo), sub:p => T(p.etiqueta) }
+  herramientas: { color:"--cyan", kicker:"f_herramientas",  url:p => p.estado === "live" && p.url ? T(p.url) : null },
+  investigacion:{ color:"--gold", kicker:"f_investigacion", url:p => p.cta ? T(p.cta.url) : null },
+  iniciativas:  { color:"--rose", kicker:"f_iniciativas",   url:p => p.url }
 };
+const etiquetaBoton = (grupo, p) => grupo === "investigacion" ? "btn_view_report" : grupo === "iniciativas" ? "btn_view_demo" : p.interactiva ? "btn_view_project" : "btn_view_solution";
 let detalleOrigen = null;
 
 function openDetalle(key, origen){
@@ -465,15 +261,15 @@ function openDetalle(key, origen){
   box.innerHTML = `
     <button type="button" class="modal-close" id="detalleClose" aria-label="${esc(t("btn_close"))}">✕</button>
     <span class="rot">${esc(t(cfg.kicker))}</span>
-    <h3 class="modal-title" id="detalleTitulo">${esc(cfg.title(p))}</h3>
-    <p class="modal-sub">${esc(cfg.sub(p))}</p>
+    <h3 class="modal-title" id="detalleTitulo">${esc(T(p.titulo))}</h3>
+    <p class="modal-sub">${esc(T(p.etiqueta))}</p>
     ${p.detalle.map(b => `
       <div class="modal-block">
         <h4 class="rot">${esc(T(b.titulo))}</h4>
         <ul>${b.items.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul>
       </div>`).join("")}
     <div class="modal-foot">
-      ${url ? `<a href="${url}" ${destino(url)} class="btn primary">${esc(t(typeof cfg.label === "function" ? cfg.label(p) : cfg.label))}</a>` : ""}
+      ${url ? `<a href="${url}" ${destino(url)} class="btn primary">${esc(t(etiquetaBoton(grupo, p)))}</a>` : ""}
       <button type="button" class="btn" id="detalleCerrar">${esc(t("btn_close"))}</button>
     </div>`;
   if(window.JDC) JDC.textos();   /* flecha ↗ y aviso en los enlaces a otros sitios */

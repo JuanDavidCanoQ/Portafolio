@@ -51,11 +51,9 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
     </a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="#inicio" data-t="nav_inicio">Inicio</a>
-        <a href="#casos" data-t="nav_casos">Casos de negocio</a>
-        <a href="#soluciones" data-t="nav_soluciones">Soluciones</a>
-        <a href="#iniciativas" data-t="nav_iniciativas">Iniciativas</a>
-        <a href="#investigacion" data-t="nav_investigacion">Investigación</a>
+        <a href="#destacados" data-t="nav_dest">Destacados</a>
+        <a href="#trabajos" data-t="nav_mas">Más trabajos</a>
+        <a href="#habilidades" data-t="nav_hab">Habilidades</a>
         <a href="#sobremi" data-t="nav_sobremi">Sobre mí</a>
         <a href="#contacto" data-t="nav_contacto">Contacto</a>
       </div>
@@ -74,57 +72,41 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <main class="wrap" id="inicio">
   <noscript><p>Este sitio necesita JavaScript para mostrar el contenido. · This site needs JavaScript to show its content.</p></noscript>
 
-  <!-- Presentación y contacto -->
-  <div class="hero-grid" id="heroGrid"></div>
+  <!-- Presentación -->
+  <div class="hero portada" id="heroGrid"></div>
+  <div class="kpis" id="kpis" style="--kpi-cols:3;--kpi-cols-md:3"></div>
+  <p class="kpi-nota" data-t="kpi_nota"></p>
 
-  <!-- Métricas -->
-  <div class="grid" id="metricsGrid" style="margin-top:22px;"></div>
-
-  <!-- Franja de impacto (resumen corto, ya no es sección aparte) -->
-  <div id="impactStrip"></div>
-
-  <!-- Stack · Herramientas · Documentos -->
-  <div class="grid" id="toolsGrid" style="margin-top:16px;"></div>
-
-  <!-- Casos de negocio -->
+  <!-- Trabajo destacado (#casos: enlace de las migas de los casos) -->
   <div class="section-block">
-    <div class="sec-head" id="casos" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text);">
-      <span class="sec-num">01 —</span><h2 class="sec-title" data-t="sec_casos">Casos de negocio</h2>
+    <div class="sec-head" id="destacados" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text);">
+      <span class="sec-num" id="casos">01 —</span><h2 class="sec-title" data-t="sec_dest">Trabajo destacado</h2>
     </div>
-    <p class="sec-intro" data-t="casos_note">Casos reales de trabajo, con datos y nombres modificados o sintetizados para proteger información confidencial.</p>
-    <div class="grid" id="casosGrid"></div>
+    <p class="sec-intro" data-t="dest_nota"></p>
+    <div class="grid" id="destGrid"></div>
   </div>
 
-  <!-- Soluciones -->
+  <!-- Más trabajos, con filtro -->
   <div class="section-block">
-    <div class="sec-head" id="soluciones" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text);">
-      <span class="sec-num">02 —</span><h2 class="sec-title" data-t="sec_soluciones">Soluciones</h2>
+    <div class="sec-head" id="trabajos" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text);">
+      <span class="sec-num">02 —</span><h2 class="sec-title" data-t="sec_mas">Más trabajos</h2>
     </div>
-    <div class="grid" id="solucionesGrid"></div>
+    <div class="filtros" id="filtros" role="group"></div>
+    <div class="grid" id="masGrid"></div>
   </div>
 
-  <!-- Proyectos e iniciativas -->
+  <!-- Habilidades -->
   <div class="section-block">
-    <div class="sec-head" id="iniciativas" style="--sec-accent:var(--rose);--sec-text:var(--rose-text);">
-      <span class="sec-num">03 —</span><h2 class="sec-title" data-t="sec_iniciativas">Proyectos e iniciativas</h2>
+    <div class="sec-head" id="habilidades" style="--sec-accent:var(--mint);--sec-text:var(--mint-text);">
+      <span class="sec-num">03 —</span><h2 class="sec-title" data-t="sec_hab">Qué sé hacer y dónde verlo</h2>
     </div>
-    <p class="sec-intro" data-t="iniciativas_note">Proyectos propios y en equipo fuera de mi empleo, con su estado real.</p>
-    <div class="grid" id="iniciativasGrid"></div>
-  </div>
-
-  <!-- Investigación -->
-  <div class="section-block">
-    <div class="sec-head" id="investigacion" style="--sec-accent:var(--gold);--sec-text:var(--gold-text);">
-      <span class="sec-num">04 —</span><h2 class="sec-title" data-t="sec_investigacion">Investigación</h2>
-    </div>
-    <p class="sec-intro" data-t="investigacion_note">Informes propios sobre el entorno de negocio y regulatorio en Colombia.</p>
-    <div class="grid" id="investigacionGrid"></div>
+    <div class="panel reveal"><div class="tw"><table class="vg" id="habTabla"></table></div></div>
   </div>
 
   <!-- Sobre mí -->
   <div class="section-block">
     <div class="sec-head" id="sobremi" style="--sec-accent:var(--violet);--sec-text:var(--violet-text);">
-      <span class="sec-num">05 —</span><h2 class="sec-title" data-t="sec_about">Sobre mí</h2>
+      <span class="sec-num">04 —</span><h2 class="sec-title" data-t="sec_about">Sobre mí</h2>
     </div>
     <div class="grid" id="aboutGrid"></div>
   </div>
