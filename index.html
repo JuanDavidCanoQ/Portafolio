@@ -26,7 +26,7 @@
 </head>
 <body class="theme-dark" data-tipo="portada">
 <script id="jdc-pref">
-/* JDC preferencias v1.2 · va justo después de <body>: aplica idioma y tema antes de pintar */
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
 (function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -134,7 +134,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
   </div>
 
 </main>
-<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
 
 <!-- Recuadro «Más información» (lo llena app.js) -->
 <div class="modal-back" id="detalleBack" aria-hidden="true">
@@ -142,9 +142,8 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </div>
 
 <script src="contenido.js"></script>
-<script src="app.js"></script>
-<script id="jdc-nav">
-/* JDC navegación v1.2 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+<script src="app.js"></script><script id="jdc-nav">
+/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
 (function(){var D=document,B=D.body,H=D.documentElement;
 function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
@@ -166,10 +165,14 @@ if(c)history.replaceState(history.state,'',u)}catch(e){}}
 function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
 try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Brillo de la tarjeta: sigue al cursor */
+D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
+p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
 new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
 window.JDC={textos:textos};textos()})();
 /* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 </script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
 </body>
 </html>

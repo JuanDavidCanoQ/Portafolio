@@ -51,6 +51,19 @@ const ICONOS = {
 
 /* ------------------------------------------------- PREVISUALIZACIONES SVG */
 const PREVIEWS = {
+  app: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="150" fill="var(--panel-2)"/>
+    <rect x="70" y="14" width="80" height="150" rx="12" fill="var(--panel)" stroke="var(--line-strong)"/>
+    <rect x="78" y="26" width="64" height="38" rx="6" fill="var(--cyan)" opacity=".9"/>
+    <rect x="84" y="33" width="34" height="6" rx="3" fill="var(--panel)"/>
+    <rect x="84" y="52" width="52" height="4" rx="2" fill="var(--panel)" opacity=".5"/>
+    <rect x="84" y="52" width="32" height="4" rx="2" fill="var(--panel)"/>
+    <rect x="78" y="72" width="29" height="20" rx="5" fill="var(--panel-2)"/><rect x="83" y="80" width="17" height="4" rx="2" fill="var(--mint)"/>
+    <rect x="113" y="72" width="29" height="20" rx="5" fill="var(--panel-2)"/><rect x="118" y="80" width="17" height="4" rx="2" fill="var(--orange-fill)"/>
+    <circle cx="92" cy="116" r="11" fill="none" stroke="var(--grad-a)" stroke-width="6"/>
+    <path d="M92 105a11 11 0 0 1 10.500 14" fill="none" stroke="var(--orange-fill)" stroke-width="6"/>
+    <rect x="112" y="107" width="28" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/><rect x="112" y="116" width="22" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/><rect x="112" y="125" width="25" height="4" rx="2" fill="var(--text-faint)" opacity=".6"/>
+  </svg>`,
   matriz: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
     <rect width="220" height="150" fill="var(--panel-2)"/>
     <rect x="0" y="0" width="220" height="18" fill="var(--panel)"/>
@@ -181,7 +194,7 @@ function renderHero(){
     <div class="help-top">
       <div class="icon-circle" style="--accent:var(--grad-a);color:var(--grad-a-text);">${ICONOS.grafico}</div>
       <div>
-        <span class="help-kicker">${esc(t("help_kicker"))}</span>
+        <span class="rot">${esc(t("help_kicker"))}</span>
         <p class="help-text">${esc(t("help_text"))}</p>
       </div>
     </div>
@@ -213,7 +226,7 @@ function renderStack(){
     </div>`).join("");
   return `
   <div class="panel reveal c-12" style="--accent:var(--grad-a);">
-    <h2 class="card-kicker" style="--accent:var(--grad-a);--accent-text:var(--grad-a-text);">${esc(t("stack_kicker"))}</h2>
+    <h2 class="rot" style="--accent:var(--grad-a);--accent-text:var(--grad-a-text);">${esc(t("stack_kicker"))}</h2>
     <div class="stack-wrap">
       <div class="stack-grid">${items}</div>
       <div class="stack-details">${(CONTENIDO.stack_detalle||[]).map(d => `
@@ -233,23 +246,23 @@ function renderHighlights(){
   const h = CONTENIDO.herramientas[0];
   const v = (CONTENIDO.iniciativas||[])[0];
   const items = [
-    { label:t("highlights_caso_label"), live:!!(c.cta && c.cta.url), pillOn:t("pill_published"),
+    { label:t("highlights_caso_label"), live:!!(c.cta && c.cta.url), pillOn:t("pill_published"), tono:"ok",
       cat:T(c.etiqueta), name:T(c.titulo), color:"--orange-fill", href:"#casos", seeall:t("casos_seeall") },
-    { label:t("highlights_tool_label"), live:h.estado === "live", pillOn:t("pill_live"),
+    { label:t("highlights_tool_label"), live:h.estado === "live", pillOn:t("pill_live"), tono:"uso",
       cat:T(h.etiqueta), name:T(h.titulo), color:"--cyan", href:"#soluciones", seeall:t("tools_seeall") }
   ];
-  if(v) items.push({ label:t("highlights_ini_label"), live:!!v.url, pillOn:t("pill_demo"),
+  if(v) items.push({ label:t("highlights_ini_label"), live:!!v.url, pillOn:t("pill_demo"), tono:"dev",
       cat:T(v.etiqueta), name:T(v.titulo), color:"--rose", href:"#iniciativas", seeall:t("ini_seeall") });
 
   return `
   <div class="panel reveal c-8" style="--accent:var(--orange-fill);">
-    <h2 class="card-kicker" style="--accent:var(--orange-fill);--accent-text:var(--orange-fill-text);">${esc(t("highlights_kicker"))}</h2>
+    <h2 class="rot" style="--accent:var(--orange-fill);--accent-text:var(--orange-fill-text);">${esc(t("highlights_kicker"))}</h2>
     ${items.map((it, i) => `
     ${i ? '<div class="highlight-divider"></div>' : ""}
     <div class="highlight-item">
       <div class="highlight-item-top">
-        <span class="highlight-label">${esc(it.label)}</span>
-        <span class="pill${it.live ? "" : " pill-soon"}">${esc(it.live ? it.pillOn : t("pill_soon"))}</span>
+        <span class="rot">${esc(it.label)}</span>
+        <span class="estado ${it.live ? it.tono : ""}">${esc(it.live ? it.pillOn : t("pill_soon"))}</span>
       </div>
       <h3 class="highlight-title">${esc(it.name)}<span class="highlight-type" style="color:var(${it.color}-text);"> · ${esc(it.cat)}</span></h3>
       <a href="${it.href}" class="sec-link">${esc(it.seeall)}</a>
@@ -260,7 +273,7 @@ function renderHighlights(){
 function renderDocumentos(){
   return `
   <div class="panel reveal cv-card c-4" style="--accent:var(--gold);">
-    <h2 class="card-kicker" style="--accent:var(--gold);--accent-text:var(--gold-text);">${esc(t("cv_kicker"))}</h2>
+    <h2 class="rot" style="--accent:var(--gold);--accent-text:var(--gold-text);">${esc(t("cv_kicker"))}</h2>
     <div class="cv-doc"><span class="cv-doc-icon" style="color:var(--gold-text);">${ICONOS.doc}</span><span class="cv-doc-name">PDF</span></div>
     <p class="cv-desc">${esc(t("cv_desc"))}</p>
     <div class="cv-btns">
@@ -270,7 +283,7 @@ function renderDocumentos(){
 }
 
 /* Piezas del portafolio: misma pestaña, con idioma y tema (data-int). Otros sitios: pestaña nueva; jdc-nav agrega ↗ y el aviso. */
-const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|investigacion-[a-z-]+)\.vercel\.app/;
+const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|investigacion-[a-z-]+)\.vercel\.app/;
 const destino = url => DOMINIOS.test(url) ? "data-int" : 'target="_blank" rel="noopener noreferrer"';
 
 /* Tarjeta única de todas las rejillas: etiqueta, título (2 líneas), resumen (3 líneas) y acciones abajo.
@@ -330,7 +343,7 @@ function renderPerfil(){
   const p = CONTENIDO.perfil;
   return `
   <div class="panel reveal perfil-card c-12" style="--accent:var(--violet);">
-      <p class="card-kicker" style="--accent:var(--violet);--accent-text:var(--violet-text);">${esc(T(p.kicker))}</p>
+      <p class="rot" style="--accent:var(--violet);--accent-text:var(--violet-text);">${esc(T(p.kicker))}</p>
       <h3 class="perfil-cargo">${esc(T(p.cargo))}</h3>
       <p class="perfil-empresa">${esc(T(p.empresa))}</p>
       <p class="perfil-texto">${esc(T(p.texto))}</p>
@@ -347,7 +360,7 @@ function renderSoluciones(){
     titulo: T(h.titulo),
     desc: T(h.desc),
     ctaUrl: (h.estado === "live" && h.url) ? T(h.url) : null,
-    ctaLabel: t("btn_view_project"),
+    ctaLabel: t(h.interactiva ? "btn_view_project" : "btn_view_solution"),
     detalleKey: h.detalle ? "herramientas:" + i : null
   })).join("");
 }
@@ -360,7 +373,7 @@ function renderImpactoStrip(){
     </div>`).join("");
   return `
   <div class="panel reveal impact-strip" style="--impact-cols:${Math.min(3, CONTENIDO.impacto.length)};">
-    <span class="impact-kicker">${esc(t("impact_kicker"))}</span>
+    <span class="rot">${esc(t("impact_kicker"))}</span>
     <div class="impact-items">${items}</div>
   </div>`;
 }
@@ -383,7 +396,7 @@ function renderInvestigacion(){
 function renderFooter(){
   return `
   <div>
-    <h2 class="footer-kicker">${esc(t("footer_kicker"))}</h2>
+    <h2 class="rot">${esc(t("footer_kicker"))}</h2>
     <p class="footer-text">${esc(t("footer_text"))}</p>
   </div>
   <div class="footer-mid">
@@ -417,7 +430,6 @@ function render(){
     .forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
 
   closeDetalle(false);
-  initGlow();
   initReveal();
   document.body.classList.add("listo");   /* estilos.css reserva el alto hasta aquí: la página no salta */
 }
@@ -430,7 +442,7 @@ const DETALLE_CFG = {
                   url:p => p.cta ? T(p.cta.url) : null, label:"btn_view_case",
                   title:p => T(p.titulo), sub:p => T(p.etiqueta) },
   herramientas: { color:"--cyan", kicker:"sec_soluciones",
-                  url:p => (p.estado === "live" && p.url ? T(p.url) : null), label:"btn_view_project",
+                  url:p => (p.estado === "live" && p.url ? T(p.url) : null), label:p => p.interactiva ? "btn_view_project" : "btn_view_solution",
                   title:p => T(p.titulo), sub:p => T(p.etiqueta) },
   investigacion:{ color:"--gold", kicker:"sec_investigacion",
                   url:p => p.cta ? T(p.cta.url) : null, label:"btn_view_report",
@@ -452,16 +464,16 @@ function openDetalle(key, origen){
   box.style.setProperty("--accent-text", `var(${cfg.color}-text)`);
   box.innerHTML = `
     <button type="button" class="modal-close" id="detalleClose" aria-label="${esc(t("btn_close"))}">✕</button>
-    <span class="modal-kicker">${esc(t(cfg.kicker))}</span>
+    <span class="rot">${esc(t(cfg.kicker))}</span>
     <h3 class="modal-title" id="detalleTitulo">${esc(cfg.title(p))}</h3>
     <p class="modal-sub">${esc(cfg.sub(p))}</p>
     ${p.detalle.map(b => `
       <div class="modal-block">
-        <h4>${esc(T(b.titulo))}</h4>
+        <h4 class="rot">${esc(T(b.titulo))}</h4>
         <ul>${b.items.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul>
       </div>`).join("")}
     <div class="modal-foot">
-      ${url ? `<a href="${url}" ${destino(url)} class="btn primary">${esc(t(cfg.label))}</a>` : ""}
+      ${url ? `<a href="${url}" ${destino(url)} class="btn primary">${esc(t(typeof cfg.label === "function" ? cfg.label(p) : cfg.label))}</a>` : ""}
       <button type="button" class="btn" id="detalleCerrar">${esc(t("btn_close"))}</button>
     </div>`;
   if(window.JDC) JDC.textos();   /* flecha ↗ y aviso en los enlaces a otros sitios */
@@ -564,22 +576,6 @@ function initReveal(){
     });
   }, { rootMargin:"0px 0px -8% 0px", threshold:0.08 });
   items.forEach(el => revealObserver.observe(el));
-}
-
-/* ------------------------------------------------ BRILLO EN LAS TARJETAS */
-function initGlow(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".panel").forEach(p => {
-    if(p.querySelector(":scope > .panel-glow")) return;
-    const g = document.createElement("div");
-    g.className = "panel-glow";
-    p.prepend(g);
-    p.addEventListener("pointermove", e => {
-      const r = p.getBoundingClientRect();
-      p.style.setProperty("--px", ((e.clientX - r.left) / r.width) * 100 + "%");
-      p.style.setProperty("--py", ((e.clientY - r.top) / r.height) * 100 + "%");
-    }, { passive:true });
-  });
 }
 
 /* --------------------------------------------------- HALO DEL CURSOR */

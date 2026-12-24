@@ -60,7 +60,8 @@ const CONTENIDO = {
     btn_close:            { es:"Cerrar", en:"Close" },
     casos_seeall:         { es:"Ver casos de negocio →", en:"See business cases →" },
     tools_seeall:    { es:"Ver todas en Soluciones →", en:"See all in Solutions →" },
-    btn_view_project: { es:"Abrir herramienta", en:"Open tool" },
+    btn_view_project: { es:"Abrir herramienta", en:"Open tool" },      /* se usa en la misma página (interactiva:true) */
+    btn_view_solution:{ es:"Ver solución", en:"View solution" },        /* página de presentación */
     btn_view_case:    { es:"Ver caso", en:"View case" },
     pill_live:       { es:"En uso", en:"In use" },
     pill_soon:       { es:"Próximamente", en:"Coming soon" },
@@ -167,7 +168,24 @@ const CONTENIDO = {
         { titulo:{ es:"Confidencialidad", en:"Confidentiality" },
           items:[ { es:"No nombra a la empresa ni usa su información; el código no se publica.", en:"It does not name the company or use its information; the code is not published." } ] }
       ] },
-    { preview:"matriz",
+    { preview:"app",
+      etiqueta:{ es:"Finanzas personales",
+                 en:"Personal finance" },
+      titulo:{ es:"App de finanzas personales",
+               en:"Personal finance app" },
+      desc:{ es:"App Android que planea cada periodo de ingreso y ubica las compras de tarjeta cuando se pagan.",
+             en:"Android app that plans each pay period and counts card purchases when they are paid." },
+      url:"https://jdc-finanzas-personales.vercel.app/",
+      estado:"live",
+      detalle:[
+        { titulo:{ es:"Qué es", en:"What it is" },
+          items:[ { es:"Proyecto propio: definí las reglas y el diseño, y la construí con Claude Code. Usa React Native, TypeScript y Supabase.", en:"A project of my own: I defined the rules and the design, and built it with Claude Code. It uses React Native, TypeScript and Supabase." } ] },
+        { titulo:{ es:"Qué muestra la página", en:"What the page shows" },
+          items:[ { es:"Nueve pantallas con datos inventados, las reglas del dominio, la arquitectura y el modelo de datos.", en:"Nine screens with made-up data, the domain rules, the architecture and the data model." } ] },
+        { titulo:{ es:"Estado", en:"Status" },
+          items:[ { es:"En desarrollo. Todavía no tiene usuarios externos.", en:"In development. It has no external users yet." } ] }
+      ] },
+    { preview:"matriz", interactiva:true,
       etiqueta:{ es:"Toma de decisiones",
                  en:"Decision making" },
       titulo:{ es:"Matriz de ponderación",
