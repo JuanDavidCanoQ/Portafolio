@@ -569,9 +569,7 @@ function initReveal(){
         en.target.style.transitionDelay =
           Math.min(Math.max(0, sib.indexOf(en.target)) * 70, 280) + "ms";
         en.target.classList.add("visible");
-      } else {
-        en.target.style.transitionDelay = "0ms";
-        en.target.classList.remove("visible");
+        revealObserver.unobserve(en.target);   /* aparece una sola vez: lo ya visto no se vuelve a ocultar */
       }
     });
   }, { rootMargin:"0px 0px -8% 0px", threshold:0.08 });
