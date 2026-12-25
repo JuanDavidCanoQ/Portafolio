@@ -40,6 +40,9 @@ const IMAGENES = {
   presupuesto:  () => '<img class="luz" src="imagenes/presupuesto.webp" width="1100" height="688" alt="" loading="lazy">',
   panel_inicio: () => foto("panel_inicio", 1100, 688),
   matriz:       () => foto("matriz", 640, 400),
+  quiebres:     () => foto("quiebres", 640, 400),
+  simulador:    () => foto("simulador", 640, 400),
+  mando:        () => foto("mando", 640, 400),
   app:          () => `<div class="telefonos"><span>${foto("app_inicio", 300, 649)}</span><span>${foto("app_presupuesto", 300, 649)}</span></div>`,
   grafico_pronostico: () => graficoPronostico(),
   norvia: () => `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
@@ -88,7 +91,7 @@ const renderMetricas = () => CONTENIDO.metricas.map(m => `<div class="kpi"><b>${
 const sello = clave => clave ? `<span class="sello">${esc(t(clave))}</span>` : "";
 
 /* Piezas del portafolio: misma pestaña, con idioma y tema (data-int). Otros sitios: pestaña nueva; jdc-nav agrega ↗ y el aviso. */
-const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|investigacion-[a-z-]+)\.vercel\.app/;
+const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|quiebres-inventario|jdc-centro-de-mando|simulador-pronostico|investigacion-[a-z-]+)\.vercel\.app/;
 const destino = url => DOMINIOS.test(url) ? "data-int" : 'target="_blank" rel="noopener noreferrer"';
 
 /* Tarjeta única de todas las rejillas: etiqueta, título (2 líneas), resumen (3 líneas) y acciones abajo.

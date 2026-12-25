@@ -179,7 +179,8 @@ const CONTENIDO = {
       { texto:{ es:"Reportes de ventas", en:"Sales reports" }, nota:{ es:"datos unificados en una sola base; de 2 días a 5 horas", en:"data unified in a single database; from 2 days to 5 hours" } },
       { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
     { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
-      { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } } ] },
+      { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } },
+      { url:"https://simulador-pronostico.vercel.app/", texto:{ es:"Simulador", en:"Simulator" }, nota:{ es:"mide el error antes de presupuestar", en:"measures the error before budgeting" } } ] },
     { nombre:{ es:"Econometría", en:"Econometrics" }, pruebas:[
       { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"elasticidad precio con variables instrumentales", en:"price elasticity with instrumental variables" } } ] },
     { nombre:{ es:"Inteligencia de mercado", en:"Market intelligence" }, pruebas:[
@@ -188,12 +189,68 @@ const CONTENIDO = {
       { url:"https://investigacion-facturacion-electronica.vercel.app/", texto:{ es:"Factura electrónica", en:"E-invoicing" } } ] },
     { nombre:{ es:"IA y agentes", en:"AI and agents" }, pruebas:[
       { url:"https://vobo-jev.vercel.app/", texto:"VoBo", nota:{ es:"control para agentes", en:"control layer for agents" } },
+      { url:"https://jdc-centro-de-mando.vercel.app/", texto:{ es:"Centro de mando", en:"Command center" }, nota:{ es:"agentes simulados con reglas; decide una persona", en:"agents simulated with rules; a person decides" } },
       { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"construida con Claude Code", en:"built with Claude Code" } } ] }
   ],
 
   /* --------------------------------------------------------- HERRAMIENTAS
      estado: "live" | "soon"                                               */
   herramientas: [
+    { imagen:"quiebres", sello:"sello_sint", interactiva:true,
+      etiqueta:{ es:"Inventario", en:"Inventory" },
+      titulo:{ es:"Quiebres de inventario", en:"Inventory stockouts" },
+      desc:{ es:"Estima cuánto se dejó de vender cuando un producto se agotó y sugiere cuál reponer primero.", en:"Estimates how much went unsold when a product ran out and suggests what to reorder first." },
+      url:"https://quiebres-inventario.vercel.app/",
+      estado:"live",
+      detalle:[
+        { titulo:{ es:"Qué es", en:"What it is" },
+          items:[ { es:"Herramienta web que separa la caída de la demanda de la falta de producto. El ejemplo es una empresa ficticia, con datos sintéticos.", en:"A web tool that tells falling demand apart from missing stock. The example is a fictional company with synthetic data." } ] },
+        { titulo:{ es:"Qué hace", en:"What it does" },
+          items:[ { es:"Calcula la venta normal solo con los días en que hubo inventario y estima lo que faltó vender.", en:"Calculates normal sales only from days in stock and estimates what went unsold." },
+                  { es:"Muestra el inventario y la venta de cada producto, día por día.", en:"Shows inventory and sales for each product, day by day." },
+                  { es:"Sugiere cuánto pedir y qué pedidos atrasados apurar. Descarga a Excel con fórmulas.", en:"Suggests how much to order and which late orders to chase. Excel download with formulas." },
+                  { es:"Acepta datos propios, que no salen del navegador.", en:"Accepts your own data, which never leaves the browser." } ] },
+        { titulo:{ es:"Herramientas", en:"Tools" },
+          items:[ { es:"HTML, CSS y JavaScript, sin frameworks. Python para inventar los datos y revisar los cálculos.", en:"HTML, CSS and JavaScript, no frameworks. Python to make up the data and check the calculations." } ] },
+        { titulo:{ es:"Estado", en:"Status" },
+          items:[ { es:"Publicada.", en:"Published." } ] }
+      ] },
+    { imagen:"simulador", sello:"sello_sint", interactiva:true,
+      etiqueta:{ es:"Planeación de ventas", en:"Sales planning" },
+      titulo:{ es:"Simulador de pronóstico y presupuesto", en:"Forecast and budget simulator" },
+      desc:{ es:"Prueba cuatro métodos con ventas mensuales, muestra cuánto falla cada uno y arma el presupuesto del año.", en:"Tests four methods on monthly sales, shows how far off each one is and builds the annual budget." },
+      url:"https://simulador-pronostico.vercel.app/",
+      estado:"live",
+      detalle:[
+        { titulo:{ es:"Qué es", en:"What it is" },
+          items:[ { es:"Herramienta web que lleva del historial de ventas al presupuesto. Los ejemplos usan datos sintéticos.", en:"A web tool that goes from sales history to budget. The examples use synthetic data." } ] },
+        { titulo:{ es:"Qué hace", en:"What it does" },
+          items:[ { es:"Esconde 12 meses, los pronostica y mide el error de cada método.", en:"Hides 12 months, forecasts them and measures the error of each method." },
+                  { es:"Muestra el pronóstico con su rango y permite ajustarlo por meta o por mes.", en:"Shows the forecast with its range, adjustable by target or by month." },
+                  { es:"Acepta datos propios, que no salen del navegador. Descarga a Excel con fórmulas.", en:"Accepts your own data, which never leaves the browser. Excel download with formulas." } ] },
+        { titulo:{ es:"Herramientas", en:"Tools" },
+          items:[ { es:"HTML, CSS y JavaScript, sin frameworks. Python para comprobar los cálculos.", en:"HTML, CSS and JavaScript, no frameworks. Python to check the calculations." } ] },
+        { titulo:{ es:"Estado", en:"Status" },
+          items:[ { es:"Publicada.", en:"Published." } ] }
+      ] },
+    { imagen:"mando", sello:"sello_sint", interactiva:true,
+      etiqueta:{ es:"Agentes y control", en:"Agents and control" },
+      titulo:{ es:"Centro de mando con agentes", en:"Command center with agents" },
+      desc:{ es:"Cinco agentes revisan las ventas del día y se detienen si una cifra no cuadra. Una persona decide.", en:"Five agents check the day’s sales and stop if a figure does not add up. A person decides." },
+      url:"https://jdc-centro-de-mando.vercel.app/",
+      estado:"live",
+      detalle:[
+        { titulo:{ es:"Qué es", en:"What it is" },
+          items:[ { es:"Demostración de un cierre diario de ventas con agentes, en una empresa ficticia y con datos sintéticos.", en:"A demonstration of a daily sales close run by agents, in a fictional company with synthetic data." } ] },
+        { titulo:{ es:"Qué hace", en:"What it does" },
+          items:[ { es:"Los agentes limpian el archivo, lo comparan con otros reportes, actualizan el tablero y escriben el resumen.", en:"The agents clean the file, compare it with other reports, update the dashboard and write the summary." },
+                  { es:"Corrigen lo que tiene una sola respuesta posible y preguntan todo lo que cambia una cifra.", en:"They fix what has only one possible answer and ask about anything that changes a figure." },
+                  { es:"Cada cambio queda en un registro que se puede descargar.", en:"Every change is kept in a log you can download." } ] },
+        { titulo:{ es:"Alcance", en:"Scope" },
+          items:[ { es:"En la demostración los agentes son reglas programadas; no llaman a un modelo de IA.", en:"In the demonstration the agents are programmed rules; they do not call an AI model." } ] },
+        { titulo:{ es:"Estado", en:"Status" },
+          items:[ { es:"Publicada.", en:"Published." } ] }
+      ] },
     { imagen:"app", sello:"sello_sint",
       etiqueta:{ es:"Finanzas personales",
                  en:"Personal finance" },
