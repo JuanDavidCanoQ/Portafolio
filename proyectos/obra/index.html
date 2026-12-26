@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Plazo y costo de una obra | Juan David Cano" data-en="Construction time and cost | Juan David Cano">Plazo y costo de una obra | Juan David Cano</title>
+<meta name="description" content="Un cronograma da una fecha. Veinte mil simulaciones dan la probabilidad de cumplirla y muestran qué actividad y qué riesgo la mueven." data-en="A schedule gives one date. Twenty thousand simulations give the chance of meeting it and show which activity and which risk drive it.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jdc-portafolio.vercel.app/proyectos/obra/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jdc-portafolio.vercel.app/proyectos/obra/"><meta property="og:title" content="¿Cuándo termina la obra y cuánto cuesta de verdad? · Juan David Cano"><meta property="og:description" content="Un cronograma da una fecha. Veinte mil simulaciones dan la probabilidad de cumplirla y muestran qué actividad y qué riesgo la mueven.">
+<meta property="og:image" content="https://jdc-portafolio.vercel.app/proyectos/obra/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
+  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
+  --fs-h1:clamp(30px,3.6vw,40px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+
+/* --- Fondo: difuminados + halo del cursor + partículas --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
+.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
+  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
+.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
+.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
+@keyframes jdcOrbit{to{transform:rotate(360deg)}}
+.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--grad-a)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y barra de sección fija ---
+   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
+   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
+   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
+  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
+.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
+.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  position:relative;padding-left:13px}
+.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
+.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:40px 0 6px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
+.panel:hover::before{opacity:1}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
+.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
+.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
+.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Aparición al hacer scroll --- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+}
+
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:860px){
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .nav-right{gap:10px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .sec-title{font-size:var(--fs-lead)}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand-mark .orbit{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== Estilos propios de la página ===== */
+/* Imágenes de la aplicación: se ve la del idioma elegido */
+html[lang^=en] .v-es,html:not([lang^=en]) .v-en,body.theme-dark .t-claro,body:not(.theme-dark) .t-oscuro{display:none!important}
+.app-v{display:block;text-decoration:none;margin-top:34px;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-hover)}
+.app-v img{display:block;width:100%;height:auto}
+.app-t{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.app-t .btn{flex:none;white-space:nowrap}
+.app-t b{line-height:1.35;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
+.app-v:hover{border-color:var(--sec-text,var(--link))}
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+/* JDC-EXCEPCION FIN */
+
+.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}.fig:hover{transform:none}
+.gr .f{font-weight:700;fill:var(--text)}.gr .t{font-size:var(--fs-small);font-family:var(--sans)}.gr .g{font-size:var(--fs-ui);font-family:var(--sans)}.gr .hl{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.gr .z{cursor:pointer}
+.gr-w{touch-action:pan-y}.gr-tip{z-index:3;line-height:1.5;transition:opacity .12s}.gr-tip i{color:var(--text-faint);font-style:normal}
+.ley{row-gap:4px}.ley span{display:inline-flex;align-items:center}.ley i{margin-right:7px;background:var(--k)}.ley .m-d{width:20px;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}.ley .m-b{width:12px;height:12px}.ley .m-p{width:10px;height:10px;border-radius:50%}.ley .m-c{width:11px;height:11px;border-radius:50%;background:none;border:2px solid var(--k)}.ley .m-r{width:9px;height:9px;transform:rotate(45deg)}.ley .m-a{width:0;height:0;background:none;border-left:7px solid var(--k);border-block:5px solid transparent;border-radius:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.fila .ctl{margin:0}
+.ran{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}.ran input{width:210px;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}.ran input::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a);box-shadow:0 0 0 1px var(--line-strong)}.ran input::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a)}.ran output{min-width:52px;color:var(--text);font-weight:700}
+.sel{padding:9px 34px 9px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--panel-2);font-size:var(--fs-ui);font-weight:600}
+.lec{margin-top:14px;padding:12px 16px;border-radius:var(--r-md);background:var(--panel-2);font-size:var(--fs-body)}.lec b{font-size:var(--fs-h2);font-weight:800}.lec span{display:block;color:var(--text-dim)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.lado .fila{margin:0 0 16px}.lado h3{margin:20px 0 6px}.lado dl{margin:0}.lado dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}.lado dd{margin:0;font-weight:700;color:var(--text);white-space:nowrap}.lado .tot dd{font-size:var(--fs-h2);font-weight:800}.lado p{margin-top:12px;font-size:var(--fs-small);line-height:1.5}
+.fml{font:600 var(--fs-body)/1.7 var(--mono)!important;color:var(--text)!important}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}@media(max-width:600px){.fig{padding:18px 14px}.ran input{width:100%}}
+</style>
+</head>
+<body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
+<div id="prog" class="scroll-progress"></div><canvas id="bg" class="particles-bg" aria-hidden="true"></canvas>
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#resultado" data-es="Plazo y costo" data-en="Time and cost">Plazo y costo</a><a href="#avance" data-es="Avance" data-en="Progress">Avance</a><a href="#metodo" data-es="Método" data-en="Method">Método</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<main class="wrap" id="contenido" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#estadistica" data-es="Estadística aplicada" data-en="Applied statistics">Estadística aplicada</a></li><li aria-current="page" data-es="Plazo y costo de una obra" data-en="Construction time and cost">Plazo y costo de una obra</li></ol></nav>
+<header class="hero"><span class="eyebrow" data-es="Estadística · Construcción" data-en="Statistics · Construction">Estadística · Construcción</span><h1><span data-es="¿Cuándo termina la obra" data-en="When will the project finish">¿Cuándo termina la obra</span> <em data-es="y cuánto cuesta de verdad?" data-en="and what will it really cost?">y cuánto cuesta de verdad?</em></h1><p class="lead" data-es="Un cronograma da una fecha. Veinte mil simulaciones dan la probabilidad de cumplirla y muestran qué actividad y qué riesgo la mueven." data-en="A schedule gives one date. Twenty thousand simulations give the chance of meeting it and show which activity and which risk drive it.">Un cronograma da una fecha. Veinte mil simulaciones dan la probabilidad de cumplirla y muestran qué actividad y qué riesgo la mueven.</p><div class="chips"><span class="chip" data-es="Datos simulados" data-en="Simulated data">Datos simulados</span><span class="chip" data-es="Simulación de Monte Carlo" data-en="Monte Carlo simulation">Simulación de Monte Carlo</span><span class="chip" data-es="24 actividades, 6 riesgos" data-en="24 activities, 6 risks">24 actividades, 6 riesgos</span><span class="chip" data-es="Python, solo numpy" data-en="Python, numpy only">Python, solo numpy</span></div><div class="ctas"><a class="btn primary" href="#resultado" data-es="Ver el resultado" data-en="See the result">Ver el resultado</a><a class="btn" href="https://github.com/JuanDavidCanoQ/Portafolio/blob/main/proyectos/obra/modelo.py" data-es="Ver el código" data-en="View the code" target="_blank" rel="noopener noreferrer">Ver el código</a></div><div class="kpis clave" style="--kpi-cols:3;--kpi-cols-md:1"><div class="kpi"><b data-es="1,1 %" data-en="1.1%">1,1 %</b><span data-es="de probabilidad de cumplir a la vez el plazo y el costo del plan" data-en="chance of meeting both the planned deadline and the planned cost">de probabilidad de cumplir a la vez el plazo y el costo del plan</span></div><div class="kpi"><b data-es="92 → 115 semanas" data-en="92 → 115 weeks">92 → 115 semanas</b><span data-es="del plan al plazo con 80 % de confianza" data-en="from the plan to the deadline with 80% confidence">del plan al plazo con 80 % de confianza</span></div><div class="kpi"><b data-es="+10,5 %" data-en="+10.5%">+10,5 %</b><span data-es="de presupuesto adicional para esa misma confianza" data-en="extra budget for that same confidence">de presupuesto adicional para esa misma confianza</span></div></div></header>
+<section id="resultado"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">01 —</span><h2 class="sec-title" data-es="Plazo y costo, juntos" data-en="Time and cost, together">Plazo y costo, juntos</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="El plan queda en una esquina a la que casi ninguna simulación llega" data-en="The plan sits in a corner that almost no simulation reaches">El plan queda en una esquina a la que casi ninguna simulación llega</h3><p class="sub" data-es="Mueve la confianza para ver qué plazo y qué presupuesto habría que prometer." data-en="Move the confidence to see what deadline and budget you would have to promise.">Mueve la confianza para ver qué plazo y qué presupuesto habría que prometer.</p><div class="fila"><label class="ran" for="conf-r"><span data-es="Confianza" data-en="Confidence">Confianza</span><input type="range" id="conf-r" min="5" max="95" value="80" step="5"><output id="conf" for="conf-r"></output></label></div><div class="lec" id="lec" aria-live="polite"></div><div class="gr-w" data-g="nube" data-es-aria="Duración y costo de 20.000 simulaciones de la obra" data-en-aria="Duration and cost across 20,000 simulations of the project"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="avance"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">02 —</span><h2 class="sec-title" data-es="Cómo se corre la fecha" data-en="How the date slips">Cómo se corre la fecha</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="El atraso se acumula de una actividad a la siguiente" data-en="Delay builds up from one activity to the next">El atraso se acumula de una actividad a la siguiente</h3><p class="sub" data-es="La línea gris es el plan. La curva muestra en qué semanas termina de verdad cada actividad." data-en="The grey line is the plan. The curve shows the weeks in which each activity really ends.">La línea gris es el plan. La curva muestra en qué semanas termina de verdad cada actividad.</p><div class="ctl" data-ctl="orden" role="group" aria-label="Orden" data-es-aria="Orden" data-en-aria="Order"><button type="button" class="btn" data-v="obra" aria-pressed="true" data-es="En orden de obra" data-en="In project order">En orden de obra</button><button type="button" class="btn" data-v="peso" aria-pressed="false" data-es="Las que más pesan" data-en="Heaviest first">Las que más pesan</button></div><div class="gr-w" data-g="actividades" data-es-aria="Distribución de la semana de cierre de cada actividad" data-en-aria="Distribution of the finish week of each activity"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-12"><h3 data-es="El dinero también se corre en el tiempo" data-en="The money shifts in time too">El dinero también se corre en el tiempo</h3><p class="sub" data-es="Gasto acumulado. Sirve para saber cuánta caja hace falta en cada mes y no solo al final." data-en="Cumulative spend. It shows how much cash is needed each month, not only at the end.">Gasto acumulado. Sirve para saber cuánta caja hace falta en cada mes y no solo al final.</p><div class="gr-w" data-g="curva" data-es-aria="Gasto acumulado por semana, con rangos del 50 % y del 80 %" data-en-aria="Cumulative spend by week, with 50% and 80% ranges"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="riesgos"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">03 —</span><h2 class="sec-title" data-es="Qué riesgo atender" data-en="Which risk to address">Qué riesgo atender</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="No todos los riesgos mueven la entrega" data-en="Not every risk moves the handover">No todos los riesgos mueven la entrega</h3><p class="sub" data-es="Los ascensores se demoran en 30 % de los casos, pero hay holgura y la fecha no cambia. Ese esfuerzo rinde más en la licencia o en las lluvias." data-en="The elevators run late in 30% of cases, but there is slack and the date does not change. That effort pays off more on the permit or the rainy season.">Los ascensores se demoran en 30 % de los casos, pero hay holgura y la fecha no cambia. Ese esfuerzo rinde más en la licencia o en las lluvias.</p><div class="gr-w" data-g="riesgos" data-es-aria="Probabilidad y atraso de cada riesgo" data-en-aria="Probability and delay of each risk"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">04 —</span><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-4 reveal"><h3 data-es="Cada actividad" data-en="Each activity">Cada actividad</h3><p data-es="Tiene un mínimo, un valor probable y un máximo. Las de un mismo tipo comparten un factor de productividad: si una va mal, las demás tienden a ir mal." data-en="It has a minimum, a likely value and a maximum. Activities of the same kind share a productivity factor: if one goes badly, the others tend to as well.">Tiene un mínimo, un valor probable y un máximo. Las de un mismo tipo comparten un factor de productividad: si una va mal, las demás tienden a ir mal.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Cada simulación" data-en="Each simulation">Cada simulación</h3><p data-es="Sortea duraciones y riesgos, respeta las dependencias, calcula la ruta que marca el plazo y suma el costo fijo y el que depende del tiempo." data-en="It draws durations and risks, respects dependencies, finds the path that sets the deadline and adds fixed and time-related cost.">Sortea duraciones y riesgos, respeta las dependencias, calcula la ruta que marca el plazo y suma el costo fijo y el que depende del tiempo.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Límites" data-en="Limits">Límites</h3><p data-es="La obra es inventada y las probabilidades son supuestos. En un proyecto real salen de obras anteriores y se actualizan con el avance." data-en="The project is made up and the probabilities are assumptions. In a real project they come from past work and are updated as it progresses.">La obra es inventada y las probabilidades son supuestos. En un proyecto real salen de obras anteriores y se actualizan con el avance.</p></article>
+</div></section>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://jdc-portafolio.vercel.app/proyectos/permanencia/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Cuánto dura un cliente" data-en="How long customers stay">Cuánto dura un cliente</b></a><a class="next" data-int href="https://jdc-portafolio.vercel.app/proyectos/experimento/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="Cuándo parar una prueba A/B" data-en="When to stop an A/B test">Cuándo parar una prueba A/B</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<script>
+var R={"plan":{"semanas":92.0,"costo":24414},"n":20000,"tot":[90.47,92.01,93.06,93.91,94.52,95.04,95.53,95.96,96.34,96.74,97.17,97.55,97.85,98.16,98.47,98.71,98.95,99.2,99.43,99.69,99.93,100.16,100.4,100.63,100.85,101.05,101.27,101.48,101.71,101.91,102.11,102.31,102.51,102.72,102.89,103.07,103.26,103.45,103.65,103.83,104.02,104.2,104.38,104.56,104.75,104.94,105.11,105.29,105.46,105.64,105.83,106.02,106.19,106.39,106.58,106.77,106.98,107.19,107.4,107.6,107.8,107.99,108.19,108.4,108.61,108.82,109.03,109.24,109.47,109.68,109.91,110.13,110.4,110.64,110.9,111.13,111.39,111.65,111.94,112.21,112.52,112.84,113.18,113.5,113.83,114.2,114.56,114.96,115.38,115.79,116.25,116.81,117.37,118.01,118.76,119.59,120.42,121.89,124.28],"costo":[23571,23795,23941,24058,24149,24236,24314,24382,24439,24493,24551,24597,24639,24685,24727,24763,24803,24839,24881,24912,24948,24984,25019,25045,25074,25104,25135,25162,25194,25223,25253,25282,25312,25339,25364,25393,25420,25446,25471,25496,25521,25547,25572,25597,25621,25649,25674,25701,25728,25753,25780,25805,25831,25859,25883,25908,25933,25958,25984,26013,26043,26070,26100,26129,26158,26189,26217,26246,26274,26305,26337,26370,26403,26436,26467,26501,26535,26568,26604,26645,26688,26728,26769,26815,26862,26918,26973,27022,27074,27135,27205,27274,27351,27435,27540,27666,27824,28034,28361],"cumple":{"plazo":0.02,"costo":0.0859,"ambos":0.0106},"media":[106.0,25791],"actividades":[{"es":"Diseños y estudios","en":"Design and studies","ini0":0.0,"fin0":8.0,"ini":[0.0,0.0,0.0],"fin":[7.45,8.51,9.55,10.11],"crit":1.0,"imp":0.331,"dens":[0,0,0,0,0,0,0,6083,7062,4530,1829,452,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Licencia","en":"Permit","ini0":8.0,"fin0":18.0,"ini":[7.45,8.51,10.11],"fin":[17.35,21.9,25.6,27.47],"crit":1.0,"imp":0.543,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,355,1080,1660,1834,1796,1699,1743,1774,1639,1570,1350,1080,809,569,396,282,157,110,51,26,11,7,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Preliminares","en":"Site setup","ini0":18.0,"fin0":21.0,"ini":[17.35,21.9,27.47],"fin":[20.48,25.07,28.82,30.7],"crit":1.0,"imp":0.355,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25,344,983,1515,1758,1811,1660,1774,1736,1682,1555,1383,1164,823,624,445,295,184,113,66,31,15,12,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Excavación","en":"Excavation","ini0":21.0,"fin0":26.0,"ini":[20.48,25.07,30.7],"fin":[26.44,31.53,35.47,37.53],"crit":1.0,"imp":0.474,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,41,183,450,867,1182,1378,1602,1661,1735,1662,1739,1497,1439,1111,967,797,534,411,292,179,118,72,45,19,10,3,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Cimentación","en":"Foundations","ini0":26.0,"fin0":33.0,"ini":[26.44,31.53,37.53],"fin":[34.33,40.67,45.48,48.17],"crit":1.0,"imp":0.517,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,9,49,162,325,512,697,830,989,1177,1292,1436,1510,1468,1472,1298,1253,1070,938,752,651,537,420,341,271,175,128,79,58,39,28,16,8,5,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Estructura, pisos 1 a 5","en":"Structure, floors 1–5","ini0":33.0,"fin0":45.0,"ini":[34.33,40.67,48.17],"fin":[46.87,53.98,59.28,62.21],"crit":1.0,"imp":0.421,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,11,34,80,165,258,373,529,634,759,918,1102,1240,1266,1342,1327,1368,1161,1176,1021,975,822,707,623,487,390,352,262,184,126,106,77,41,32,17,16,7,4,3,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Estructura, pisos 6 a 10","en":"Structure, floors 6–10","ini0":45.0,"fin0":57.0,"ini":[46.87,53.98,62.21],"fin":[58.79,66.67,72.44,75.61],"crit":0.937,"imp":0.411,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,14,27,66,119,194,267,380,464,597,672,826,932,1084,1107,1213,1255,1179,1168,1147,1070,970,905,771,674,589,481,427,347,271,217,138,131,92,63,49,22,25,17,12,7,3,2,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Cubierta","en":"Roof","ini0":57.0,"fin0":60.0,"ini":[58.79,66.67,75.61],"fin":[61.74,69.98,76.01,79.32],"crit":0.0,"imp":0.313,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,7,18,41,82,127,195,278,377,446,561,677,740,894,1028,1061,1137,1211,1146,1115,1107,1053,938,912,840,720,602,535,429,388,317,243,206,153,124,86,59,36,39,26,13,13,7,5,1,2,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Muros, pisos 1 a 5","en":"Walls, floors 1–5","ini0":45.0,"fin0":53.0,"ini":[46.87,53.98,62.21],"fin":[55.31,62.48,67.81,70.8],"crit":0.063,"imp":0.149,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,10,21,70,130,219,331,452,554,704,821,1016,1123,1294,1261,1312,1351,1293,1206,1083,1026,883,760,647,547,461,373,298,225,150,120,84,64,38,28,17,9,8,6,2,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Muros, pisos 6 a 10","en":"Walls, floors 6–10","ini0":57.0,"fin0":65.0,"ini":[58.79,66.67,75.61],"fin":[67.21,75.17,81.01,84.18],"crit":0.922,"imp":0.215,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,30,55,86,162,252,319,414,545,633,732,887,1013,1066,1148,1187,1255,1179,1141,1087,1051,983,765,737,656,505,499,365,325,238,169,139,119,76,61,33,24,23,14,7,7,2,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Redes de agua, 1 a 5","en":"Plumbing, floors 1–5","ini0":53.0,"fin0":59.0,"ini":[55.31,62.48,70.8],"fin":[61.58,68.8,74.21,77.12],"crit":0.024,"imp":0.049,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,7,22,50,112,209,287,405,514,677,787,939,1065,1214,1254,1384,1304,1292,1212,1119,1061,885,816,698,621,451,426,327,246,186,134,88,75,45,34,17,10,14,5,3,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Redes de agua, 6 a 10","en":"Plumbing, floors 6–10","ini0":65.0,"fin0":71.0,"ini":[67.21,75.17,84.18],"fin":[73.57,81.5,87.34,90.58],"crit":0.4,"imp":0.068,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,11,24,42,80,129,236,303,369,478,593,732,840,963,1082,1092,1194,1242,1169,1168,1071,1045,1000,885,742,650,562,510,428,319,270,193,148,117,111,65,41,30,20,18,12,5,4,3,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Redes eléctricas, 1 a 5","en":"Electrical, floors 1–5","ini0":53.0,"fin0":59.0,"ini":[55.31,62.48,70.8],"fin":[61.75,68.98,74.38,77.34],"crit":0.039,"imp":0.064,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,20,53,104,185,266,370,522,650,760,936,1047,1198,1272,1267,1368,1288,1214,1093,1117,905,816,745,606,518,404,329,265,195,142,111,72,53,47,16,12,11,7,2,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Redes eléctricas, 6 a 10","en":"Electrical, floors 6–10","ini0":65.0,"fin0":71.0,"ini":[67.21,75.17,84.18],"fin":[73.72,81.65,87.57,90.72],"crit":0.522,"imp":0.091,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,16,46,71,131,202,320,361,466,568,736,809,929,1031,1117,1143,1219,1220,1162,1076,1061,962,887,803,696,591,491,417,364,279,208,169,112,102,71,53,32,19,20,17,5,2,3,3,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Ascensores","en":"Elevators","ini0":57.0,"fin0":69.0,"ini":[58.79,66.67,75.61],"fin":[72.73,81.79,88.4,92.11],"crit":0.011,"imp":0.025,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,12,29,36,78,97,141,196,270,321,450,518,623,726,827,871,984,1022,1023,981,999,1093,991,970,856,834,749,724,564,532,423,382,321,285,231,186,159,125,96,79,56,40,29,21,19,10,5,4,4,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Fachada","en":"Facade","ini0":57.0,"fin0":68.0,"ini":[58.79,66.67,75.61],"fin":[69.72,78.3,84.6,88.06],"crit":0.004,"imp":0.291,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,13,29,60,96,135,217,285,377,398,542,636,741,870,910,1050,1081,1090,1101,1089,1073,1007,990,921,803,768,625,547,511,441,322,254,239,186,161,109,102,57,58,31,17,22,8,10,3,4,4,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Ventanas","en":"Windows","ini0":68.0,"fin0":74.0,"ini":[69.72,78.3,88.06],"fin":[76.18,84.87,91.11,94.66],"crit":0.004,"imp":0.154,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,12,17,51,81,111,189,250,326,397,461,613,688,806,876,984,1010,1094,1105,1037,1072,1106,1015,923,903,801,636,598,539,468,368,321,246,218,167,135,102,89,43,45,30,24,11,9,4,6,2,4,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Interiores, 1 a 5","en":"Interiors, floors 1–5","ini0":59.0,"fin0":68.0,"ini":[62.02,69.23,77.57],"fin":[71.35,78.79,84.25,87.22],"crit":0.062,"imp":0.154,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,16,34,78,140,205,319,414,557,672,806,936,1074,1168,1296,1270,1261,1353,1153,1096,1066,866,817,703,591,456,417,317,249,205,126,115,71,59,33,19,15,9,6,3,1,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Interiores, 6 a 10","en":"Interiors, floors 6–10","ini0":71.0,"fin0":80.0,"ini":[74.05,81.97,91.02],"fin":[84.4,92.62,98.76,102.2],"crit":0.985,"imp":0.3,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,8,22,40,60,100,152,236,300,382,492,587,709,808,923,1027,1128,1147,1197,1084,1126,1063,973,956,879,756,644,619,496,427,384,305,241,190,141,113,70,55,45,43,22,18,10,5,4,5,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Carpintería","en":"Joinery","ini0":74.0,"fin0":81.0,"ini":[76.2,84.88,94.66],"fin":[83.58,92.43,98.7,102.24],"crit":0.004,"imp":0.16,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,12,14,43,71,94,171,231,265,345,430,583,628,743,839,938,974,1030,1087,1046,1053,1120,1041,963,918,811,754,620,582,493,418,352,274,227,201,162,129,93,70,54,30,37,15,10,7,9,1,2,5,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Zonas comunes","en":"Common areas","ini0":80.0,"fin0":86.0,"ini":[84.42,92.64,102.21],"fin":[90.7,99.15,105.43,108.91],"crit":0.996,"imp":0.213,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,9,17,31,61,104,128,218,252,356,444,534,657,780,843,1013,996,1084,1145,1143,1134,1009,1036,961,928,818,668,641,549,480,420,347,288,217,180,124,115,72,53,39,32,23,19,11,5,4,3,3,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Exteriores","en":"Outdoor works","ini0":68.0,"fin0":73.0,"ini":[69.72,78.3,88.06],"fin":[74.7,83.78,90.45,94.02],"crit":0.0,"imp":0.301,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,10,15,47,60,109,148,214,312,327,418,506,561,728,813,846,971,964,1054,1081,1020,1036,942,946,910,867,785,656,616,536,491,381,316,271,212,193,167,108,99,78,48,48,21,21,14,11,8,3,4,1,2,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Pruebas","en":"Testing","ini0":86.0,"fin0":89.0,"ini":[90.7,99.15,108.91],"fin":[93.66,102.32,108.78,112.24],"crit":1.0,"imp":0.295,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,10,21,35,59,104,150,195,251,357,434,545,633,738,846,960,991,1066,1095,1149,1134,1021,964,994,906,810,684,687,565,469,457,356,282,279,175,142,112,85,71,40,37,27,19,16,9,2,7,0,3,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"es":"Entrega","en":"Handover","ini0":89.0,"fin0":92.0,"ini":[93.66,102.32,112.24],"fin":[96.74,105.64,112.21,115.79],"crit":1.0,"imp":0.311,"dens":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,6,17,27,39,62,91,157,183,251,351,436,500,569,758,817,879,953,1025,1055,1095,1109,1032,992,968,898,820,750,648,591,539,474,365,337,273,240,177,128,98,71,59,44,34,24,22,15,5,4,7,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"riesgos":[{"es":"Temporada de lluvias fuerte","en":"Heavy rainy season","p":0.35,"con":4.41,"tarde":0.317},{"es":"Observaciones a la licencia","en":"Permit comments","p":0.4,"con":5.56,"tarde":0.328},{"es":"Suelo distinto al del estudio","en":"Unexpected soil","p":0.15,"con":5.29,"tarde":0.405},{"es":"Demora en el acero","en":"Steel delay","p":0.25,"con":3.3,"tarde":0.294},{"es":"Demora en los ascensores","en":"Elevator delay","p":0.3,"con":-0.21,"tarde":0.2},{"es":"Cambio de diseño en interiores","en":"Interior design change","p":0.3,"con":3.44,"tarde":0.3}],"conjunto":{"5":[97.5,24597],"10":[99.8,24922],"15":[101.2,25130],"20":[102.5,25318],"25":[103.6,25467],"30":[104.6,25606],"35":[105.5,25734],"40":[106.4,25857],"45":[107.3,25971],"50":[108.2,26100],"55":[109.1,26228],"60":[110.0,26348],"65":[111.0,26481],"70":[112.0,26618],"75":[113.3,26782],"80":[114.5,26966],"85":[116.0,27161],"90":[117.9,27416],"95":[120.5,27834]},"nube":{"x":[86.93,87.88,88.83,89.78,90.73,91.68,92.64,93.59,94.54,95.49,96.44,97.39,98.34,99.29,100.24,101.19,102.14,103.1,104.05,105.0,105.95,106.9,107.85,108.8,109.75,110.7,111.65,112.6,113.56,114.51,115.46,116.41,117.36,118.31,119.26,120.21,121.16,122.11,123.06,124.02,124.97,125.92,126.87,127.82,128.77],"y":[22890,23081,23272,23463,23653,23844,24035,24226,24417,24608,24799,24990,25181,25372,25563,25753,25944,26135,26326,26517,26708,26899,27090,27281,27472,27663,27854,28044,28235,28426,28617,28808,28999],"z":[[1,3,1,2,1,2,1,4,6,1,1,1,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,2,4,2,0,6,5,4,3,3,3,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,2,2,2,2,8,3,7,2,4,4,1,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,6,1,11,9,5,12,7,10,6,7,6,1,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,3,4,4,10,11,10,14,14,10,11,16,2,5,4,1,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0],[1,7,1,7,8,9,14,23,24,17,11,20,15,8,2,2,3,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[1,3,4,8,6,8,13,16,20,21,20,13,21,16,4,3,3,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,3,4,15,11,23,25,29,27,21,39,21,19,17,13,14,5,3,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[2,3,1,7,12,22,29,35,34,38,33,34,26,30,22,18,10,7,3,1,6,0,1,0,0,0,0,0,0,0,0,0],[5,4,5,10,18,26,36,30,36,44,35,45,26,35,35,25,11,9,11,7,5,1,0,0,0,0,0,0,0,0,0,0],[0,2,3,6,19,20,23,23,35,49,40,50,54,36,32,30,19,13,6,6,6,2,1,1,0,0,0,0,0,0,0,0],[3,1,4,9,16,19,33,42,45,52,50,68,61,43,34,28,27,16,20,7,5,7,1,2,0,1,0,0,0,0,0,0],[1,2,5,7,13,21,24,43,54,73,71,85,76,66,59,55,48,25,17,7,8,4,1,1,0,3,0,0,0,0,0,0],[1,4,3,6,7,24,28,40,63,58,61,78,81,75,65,48,45,33,27,16,5,11,7,2,0,0,0,0,0,0,0,0],[0,0,3,7,12,23,30,42,42,65,64,83,78,79,65,65,57,43,33,28,14,8,7,6,3,1,0,1,0,0,0,0],[0,2,2,6,4,14,30,36,48,55,66,81,90,88,87,74,58,33,43,30,23,16,5,8,1,0,2,0,0,1,0,0],[1,1,0,4,8,13,27,30,52,60,77,85,83,95,98,93,68,61,41,26,24,12,11,5,2,5,0,0,0,0,0,0],[0,0,3,2,13,8,13,26,37,64,72,90,75,96,93,93,86,75,49,37,22,19,19,7,6,3,5,2,1,0,0,0],[0,1,0,2,5,3,17,25,37,44,63,85,83,125,106,97,79,66,56,53,35,18,17,11,4,5,0,1,0,0,0,0],[0,0,0,1,7,10,17,25,23,49,63,79,88,93,104,105,90,83,55,62,28,25,16,20,3,4,2,3,2,0,0,0],[0,0,1,2,6,6,8,8,26,46,53,60,85,84,107,87,94,94,50,51,34,36,20,17,4,4,3,1,0,0,0,0],[0,0,1,0,2,3,8,12,21,36,50,55,59,77,84,80,79,95,75,63,45,34,19,13,10,3,5,3,3,0,0,1],[0,0,0,0,2,2,3,9,16,28,39,44,54,88,79,88,77,76,83,63,48,38,31,20,16,7,8,5,0,2,0,0],[0,0,0,0,0,2,9,4,16,21,34,48,47,74,87,86,77,82,63,58,40,39,37,24,17,8,6,2,1,1,1,2],[0,0,0,0,1,3,6,3,4,20,24,37,41,52,50,70,67,72,92,55,46,45,30,24,13,11,8,2,4,2,0,0],[0,0,0,1,0,1,2,5,8,13,18,26,43,41,52,71,68,65,73,63,52,59,26,28,12,12,4,6,3,2,0,0],[0,0,0,0,0,0,0,2,1,9,21,18,24,42,42,55,63,60,58,57,50,39,42,25,15,14,10,3,4,0,5,0],[0,0,0,0,0,1,0,2,3,8,7,12,27,22,39,35,41,57,49,52,56,39,34,29,30,5,9,10,3,4,0,0],[0,0,0,0,1,0,2,0,2,5,9,10,19,27,25,36,47,60,43,47,52,30,29,28,19,13,10,6,8,3,2,1],[0,0,0,0,0,0,0,0,1,4,8,8,16,14,26,27,45,31,43,35,44,39,38,31,11,22,12,9,6,2,3,1],[0,0,0,0,0,0,0,0,2,2,2,7,10,18,18,18,30,31,48,39,38,37,25,27,17,15,12,7,4,4,4,1],[0,0,0,0,0,0,0,0,0,2,1,3,8,10,14,22,18,16,33,32,29,26,30,18,19,15,11,11,7,3,4,1],[0,0,0,0,1,0,0,1,0,0,0,2,7,5,7,13,14,20,17,32,30,29,26,20,17,10,7,6,11,0,4,1],[0,0,0,0,0,0,0,0,2,0,1,5,1,2,8,9,10,7,28,19,24,22,16,30,20,14,11,2,4,3,3,2],[0,0,0,0,0,0,0,0,0,1,1,3,0,4,7,9,11,22,14,13,13,22,18,24,18,18,10,12,6,3,3,0],[0,0,0,0,0,0,0,0,0,0,1,1,3,2,2,5,3,5,10,14,13,15,13,11,9,12,11,5,4,6,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,2,0,5,5,13,7,17,10,13,12,3,4,8,4,4,0,1],[0,0,0,0,0,0,0,0,0,1,1,1,0,0,1,2,2,9,4,6,7,9,12,8,10,3,4,3,6,0,2,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,4,4,6,7,7,5,7,5,4,4,3,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,4,4,4,5,2,8,1,3,2,7,2,6,5,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,2,4,3,4,4,2,4,6,3,2,2,3,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,1,1,2,4,3,1,3,4,2,3,0,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,2,1,2,3,4,1,1,0,1,1,3],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1,1,1,0,3,2,0,2,3,1,0]]},"curva":{"p":[[0,165,331,496,662,814,912,1004,1097,1188,1279,1372,1466,1559,1676,1859,2092,2365,2651,2939,3350,3749,4148,4531,4892,5332,5750,6244,6714,7158,7622,8120,8615,9308,9986,10715,11497,12361,13310,14506,15610,16631,17666,18752,19657,20488,21389,22159,22749,23337,23636,23860,24040,24103,24157,24192,24201,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228,24228],[0,173,346,519,692,827,923,1016,1109,1202,1293,1388,1491,1639,1867,2146,2420,2708,3063,3445,3831,4240,4644,5074,5578,6057,6524,6993,7456,7946,8589,9268,9954,10655,11449,12347,13402,14612,15667,16686,17729,18824,19794,20731,21535,22205,22698,23207,23646,23949,24144,24366,24519,24629,24723,24763,24793,24813,24816,24827,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833,24833],[0,180,360,540,719,841,936,1030,1124,1219,1316,1424,1615,1851,2136,2396,2682,3093,3507,3940,4375,4810,5280,5757,6246,6727,7216,7773,8428,9128,9826,10539,11316,12199,13376,14510,15539,16530,17623,18774,19786,20682,21417,22041,22605,23114,23510,23884,24195,24460,24724,24911,25054,25171,25271,25329,25361,25384,25385,25388,25388,25388,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391],[0,188,375,563,742,854,949,1043,1138,1237,1376,1570,1835,2107,2390,2772,3210,3656,4086,4530,5012,5513,6000,6496,6984,7491,8159,8855,9545,10300,11158,12106,13408,14508,15527,16557,17682,18848,19892,20756,21411,22040,22625,23154,23620,23940,24320,24600,24890,25079,25296,25450,25578,25731,25807,25870,25928,25971,25977,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008,26008],[0,194,389,583,760,864,960,1058,1155,1267,1468,1736,2024,2332,2754,3186,3638,4112,4587,5041,5489,5993,6469,6986,7541,8270,9012,9705,10449,11388,12574,13821,14861,15873,16982,18247,19368,20357,21124,21878,22544,23088,23548,23936,24295,24605,24881,25139,25364,25573,25801,25872,26077,26219,26298,26380,26427,26441,26483,26539,26539,26569,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581,26581]],"hilos":[[0,371,742,939,1121,1303,1485,1833,2429,3214,4123,5095,6114,7133,8388,9865,11548,13696,16035,18291,20370,22032,23247,24300,24885,25222,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355,25355],[0,370,740,939,1139,1465,1955,2480,3225,3974,4755,5595,6434,7273,8242,9561,10939,12392,14106,16187,18068,19637,21353,23067,24327,25254,25671,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786,25786],[0,367,733,960,1159,1481,2122,3017,4038,5074,6110,7147,8693,10294,12451,14716,16819,19539,21413,22565,23547,24143,24699,25104,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336,25336],[0,323,646,920,1102,1283,1465,1703,2199,2884,3835,4806,5804,6803,7947,9295,10720,12550,14833,16881,19040,20790,22184,23390,24136,24428,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589,24589],[0,347,693,943,1134,1324,1658,2176,2725,3531,4337,5195,6082,6970,7857,9232,10728,12565,15150,17329,19601,21345,22781,23991,24661,25249,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563,25563],[0,362,723,921,1099,1277,1455,1633,1998,2643,3501,4406,5337,6272,7206,8377,9795,11424,13223,15473,17481,19442,21413,22674,23792,24375,24831,25119,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250,25250],[0,329,659,896,1079,1262,1461,1826,2298,2769,3393,4028,4663,5449,6327,7205,8137,9406,10676,12148,14408,16092,17910,20086,21356,22344,23339,24036,24551,24863,25058,25058,25058,25058,25058,25058,25058,25058,25058,25058,25058,25058,25058],[0,339,678,911,1088,1266,1443,1620,1941,2446,3000,3724,4447,5211,6039,6867,7695,8658,9940,11222,12894,15160,16998,19021,21067,22293,23264,24235,24846,25373,25686,25946,25981,25981,25981,25981,25981,25981,25981,25981,25981,25981,25981],[0,374,730,930,1135,1604,2253,2892,3530,4169,5011,5934,6858,7939,9279,10667,12325,14499,16429,18789,20679,21870,22902,23502,24033,24423,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561,24561],[0,367,727,926,1124,1536,2176,2905,3637,4441,5386,6331,7344,8783,10223,12245,14254,16179,18349,20214,21499,22598,23348,23793,24078,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134,24134],[0,346,692,921,1112,1302,1667,2152,2636,3392,4185,5115,6160,7206,8458,9767,11286,13170,15300,17178,19182,20725,21885,22958,23902,24415,24832,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052,25052],[0,403,776,956,1136,1316,1497,1749,2190,2705,3341,4212,5094,6071,7048,8025,9341,10836,12464,14989,17057,19221,21676,23293,24450,25503,26092,26658,27029,27099,27099,27099,27099,27099,27099,27099,27099,27099,27099,27099,27099,27099,27099],[0,352,705,934,1123,1312,1635,2240,2885,3527,4168,4832,5832,6832,7833,9357,10887,13068,15316,17447,19888,21633,22736,23745,24360,24939,25265,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429,25429],[0,344,688,902,1079,1255,1431,1607,1892,2383,2945,3763,4582,5388,6194,6999,7804,8979,10332,11849,13564,15637,17670,19577,21149,22652,23846,24468,24754,24875,24875,24875,24875,24875,24875,24875,24875,24875,24875,24875,24875,24875,24875],[0,342,684,932,1130,1382,1786,2274,2800,3494,4187,4913,5780,6648,7515,8572,9977,11501,13468,15588,17512,19451,21141,22814,23977,24733,25249,25561,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597,25597],[0,360,719,940,1134,1362,1818,2410,3217,4048,4943,5874,6805,7830,9304,10778,12837,15094,17131,19527,21373,22525,23662,24348,24869,25171,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385,25385],[0,321,643,903,1078,1253,1428,1603,1778,2101,2595,3132,3716,4301,4885,5496,6503,7509,8578,9871,11211,12828,14896,16894,18903,20424,21883,23046,24040,24569,25068,25403,25668,25680,25680,25680,25680,25680,25680,25680,25680,25680,25680],[0,366,731,918,1097,1277,1457,1764,2284,2876,3742,4608,5476,6343,7211,8252,9750,11391,13723,15855,18063,20253,21547,22690,23414,23975,24503,24806,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055,25055],[0,363,727,948,1139,1330,1675,2246,2898,3603,4308,5126,6118,7110,8160,9464,10805,12452,14150,16514,18616,20366,21796,23233,24453,25445,25957,26273,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378,26378],[0,367,735,951,1139,1327,1649,2172,2716,3544,4372,5346,6394,7443,8782,10256,11887,14045,16328,18617,20691,22406,23728,24669,25314,25640,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802,25802],[0,351,701,953,1141,1328,1548,2003,2560,3327,4223,5136,6064,6993,7921,9283,10720,12465,14513,16828,19030,21062,22721,23851,24857,25455,26085,26423,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634,26634],[0,332,665,934,1112,1291,1470,1648,1982,2458,2936,3586,4362,5147,6257,7367,8619,10099,11677,14087,16356,18748,21140,22201,23230,24117,24657,25189,25605,25879,25945,25945,25945,25945,25945,25945,25945,25945,25945,25945,25945,25945,25945],[0,361,723,967,1168,1448,2013,2838,3950,4924,5868,6812,7871,9344,10869,12754,15344,17490,20154,21990,23284,24486,25053,25509,25817,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824,25824],[0,368,735,925,1106,1288,1469,1793,2301,2898,3807,4715,5622,6529,7435,8591,9908,11490,13065,15237,17265,18982,20317,21762,23030,24111,24996,25456,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674,25674],[0,382,764,963,1160,1483,2010,2569,3374,4179,5089,6078,7068,8215,9742,11304,13627,15698,17739,20403,22277,23529,24658,25300,25619,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867,25867],[0,382,764,970,1153,1335,1518,1858,2520,3451,4497,5577,6661,7744,9374,11049,13449,15925,18338,21073,22839,24333,25075,25690,26030,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195,26195],[0,358,715,921,1098,1274,1450,1627,1912,2491,3316,4308,5265,6214,7163,8348,9764,11224,13478,15459,17436,19849,21520,22652,23763,24348,24886,25211,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338,25338],[0,355,710,947,1142,1388,1867,2357,2967,3792,4621,5525,6430,7335,8430,9894,11476,13405,15541,17544,19702,21260,22450,23487,24524,25135,25656,25993,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271,26271],[0,324,648,917,1114,1323,1783,2335,3138,4016,5025,6063,7126,8543,10034,11836,14088,15974,17743,19396,20941,22099,23086,23558,23857,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900,23900],[0,342,684,901,1085,1269,1550,2008,2466,2974,3562,4151,4739,5463,6353,7242,8134,9452,10828,12402,14286,16445,18226,20031,21626,22662,23478,24076,24598,24891,24995,24995,24995,24995,24995,24995,24995,24995,24995,24995,24995,24995,24995],[0,348,696,922,1107,1291,1507,1958,2513,3294,4150,5113,6131,7150,8448,9842,11422,13536,15756,18056,19969,21488,22742,23740,24206,24491,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539,24539],[0,319,637,928,1110,1292,1474,1681,2042,2557,3120,3949,4778,5713,6657,7601,8762,10097,11559,13084,15004,16987,18838,20253,22018,23743,24877,25621,25923,26103,26103,26103,26103,26103,26103,26103,26103,26103,26103,26103,26103,26103,26103],[0,349,698,924,1102,1281,1459,1638,1998,2571,3385,4428,5301,6161,7022,7883,9250,10620,12237,14381,16511,18784,20507,22155,23367,24480,24992,25305,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332,25332],[0,383,765,975,1163,1350,1593,2061,2607,3209,3859,4509,5160,6069,7097,8126,9368,10904,12440,14906,17249,19456,22248,23761,24885,26009,26690,27291,27677,27838,27838,27838,27838,27838,27838,27838,27838,27838,27838,27838,27838,27838,27838],[0,345,689,925,1108,1291,1474,1880,2464,3286,4219,5202,6193,7185,8550,10029,11874,14305,16311,18448,20263,21611,22728,23389,24015,24523,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809,24809],[0,377,713,906,1100,1497,2066,2870,3753,4602,5447,6292,7225,8560,9968,11560,13877,15878,17771,19485,20631,21630,22154,22663,23176,23572,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681,23681],[0,378,751,939,1128,1316,1728,2258,2897,3755,4608,5439,6271,7102,7934,9305,10737,12440,15088,17166,19426,21412,22763,23950,24781,25270,25575,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688,25688],[0,372,742,923,1103,1283,1463,1760,2278,2966,3919,4875,5833,6791,7840,9225,10718,12473,14754,16713,18685,20643,22177,23370,24154,24632,24918,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012,25012],[0,358,716,916,1113,1406,1850,2375,3131,3926,4762,5626,6490,7354,8635,9945,11504,13485,15469,17444,19105,20333,21563,22503,23424,24285,24618,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783,24783],[0,353,706,927,1104,1282,1459,1637,1985,2555,3306,4263,5180,6076,6972,7868,9243,10643,12230,14636,16479,18521,20647,21936,22927,23908,24823,25313,25773,26076,26270,26270,26270,26270,26270,26270,26270,26270,26270,26270,26270,26270,26270],[0,381,761,954,1143,1332,1676,2147,2630,3189,3820,4452,5084,5889,6786,7682,8578,9899,11337,13041,15405,17624,19975,22016,23505,24740,25748,26470,26867,27142,27148,27148,27148,27148,27148,27148,27148,27148,27148,27148,27148,27148,27148],[0,379,758,949,1137,1326,1695,2230,2826,3679,4533,5633,6742,7963,9509,11055,13704,16094,18706,20990,22227,23437,24104,24648,24945,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080,25080],[0,394,756,942,1127,1313,1621,2120,2657,3524,4412,5406,6415,7425,8760,10189,11876,14182,16271,18560,20531,22299,23558,24658,25125,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334,25334],[0,343,687,953,1150,1357,1768,2276,2808,3564,4320,5195,6274,7353,8643,10116,11792,14016,16150,18261,20425,22365,23952,24796,25330,25653,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767,25767],[0,349,699,924,1115,1305,1685,2147,2609,3224,3926,4629,5389,6170,6951,7732,8568,9876,11185,12823,15000,17099,19226,21126,22461,23537,24423,25010,25581,25898,26049,26049,26049,26049,26049,26049,26049,26049,26049,26049,26049,26049,26049],[0,330,660,940,1123,1306,1489,1766,2274,2802,3664,4589,5472,6351,7230,8109,9583,11086,12817,15226,17331,19925,22179,23431,24447,25004,25460,25763,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839,25839],[0,357,715,929,1111,1292,1474,1873,2420,3104,3953,4869,5953,7037,8330,9777,11288,13835,16003,18356,20559,21671,22732,23481,24025,24591,25032,25313,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391,25391],[0,359,718,924,1124,1550,2216,2902,3588,4297,5146,5995,6845,7842,9166,10491,12292,14402,16175,18352,20451,21403,22373,23296,23789,24262,24646,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814,24814],[0,363,726,921,1106,1291,1550,1993,2521,3343,4293,5261,6230,7199,8503,9906,11434,13644,15442,17434,19534,21161,22291,23420,24113,24613,24907,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104,25104],[0,381,750,931,1113,1295,1477,1864,2434,3116,3901,4695,5714,6733,7765,9168,10571,12222,14605,16490,18557,20711,22109,23224,24258,24837,25331,25641,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718,25718],[0,349,697,948,1130,1313,1495,1788,2326,2940,3801,4663,5749,6854,8029,9538,11103,12922,15142,17106,19215,21483,23050,24512,25150,25665,25977,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151,26151],[0,376,752,949,1140,1330,1801,2364,3154,4061,5087,6175,7263,8695,10172,11990,14558,16660,19167,21072,22298,23477,24292,24788,25105,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166,25166],[0,398,790,973,1155,1337,1519,1845,2413,3120,4163,5186,6189,7193,8229,9707,11186,13041,15652,17895,20457,22571,23968,25241,26098,26647,26999,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042,27042],[0,360,720,946,1135,1323,1613,2068,2596,3281,4042,4803,5786,6769,7752,8992,10321,11867,13516,15760,17626,19494,21362,22999,24133,25148,25719,26211,26522,26606,26606,26606,26606,26606,26606,26606,26606,26606,26606,26606,26606,26606,26606],[0,375,739,933,1127,1420,1914,2454,3287,4120,5059,6021,6983,8218,9624,11193,13419,15552,17794,19816,21324,22575,23526,24045,24364,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462,24462],[0,348,696,949,1129,1308,1488,1667,2012,2497,2989,3682,4485,5321,6349,7377,8423,9923,11423,13286,15771,17786,20229,22277,23470,24705,25541,26099,26475,26744,26787,26787,26787,26787,26787,26787,26787,26787,26787,26787,26787,26787,26787],[0,371,743,951,1141,1332,1737,2331,3162,4129,5169,6228,7288,8682,10123,11847,14481,16641,18712,20788,21978,23045,24017,24574,25095,25480,25738,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808,25808],[0,366,732,926,1114,1302,1655,2147,2641,3384,4154,5011,5996,6982,8073,9384,10695,12418,14883,16889,19300,21139,22256,23310,24034,24560,24964,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208,25208],[0,381,759,956,1153,1435,1909,2496,3434,4369,5260,6151,7042,8036,9377,10844,12557,14329,16651,18324,20112,22131,23591,24732,25353,25694,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726,25726],[0,389,778,985,1192,1638,2192,2875,3726,4593,5604,6615,7625,8973,10389,11945,14417,16652,18821,21104,22582,23814,25053,25646,26170,26515,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639,26639]]},"corr":0.63};
+/* Gráficos JDC para los proyectos de estadística: SVG dibujado al ancho real del recuadro, así la letra no se encoge en el celular.
+   G.def('clave', function(W){ return {h, svg, ley:[[color,texto,forma]], tabla:{cab,filas}, cur:function(x,y){…}, clic:function(x,y){…}} }) */
+var G=(function(){
+var D=document,F={},U={},quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+U.en=function(){return D.documentElement.lang.slice(0,2)==='en'};
+U.t=function(es,en){return U.en()?en:es};
+U.n=function(v,d,s){d=d||0;var x=Math.abs(v).toFixed(d),z=+x===0,a=x.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+$)/g,U.en()?',':'.');return (v<0&&!z?'−':s&&!z?'+':'')+a.join(U.en()?'.':',')};
+U.pc=function(v,d,s){return U.n(v,d,s)+(U.en()?'%':'\u00a0%')};
+U.lin=function(a,b,c,d){var f=function(x){return c+(x-a)/(b-a)*(d-c)};f.inv=function(y){return a+(y-c)/(d-c)*(b-a)};return f};
+U.c=function(k,op){return op==null?'var(--'+k+')':'color-mix(in srgb,var(--'+k+') '+Math.round(op*100)+'%,transparent)'};
+U.d=function(p){for(var s='',i=0;i<p.length;i++)s+=(i?'L':'M')+p[i][0].toFixed(1)+' '+p[i][1].toFixed(1);return s};
+U.via=function(p,c,w,x){return '<path d="'+U.d(p)+'" fill="none" stroke="'+c+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round" '+(x||'')+'/>'};
+U.area=function(a,b,c,x){return '<path d="'+U.d(a.concat(b.slice().reverse()))+'Z" fill="'+c+'" '+(x||'')+'/>'};
+U.l=function(a,b,c,d,k,w,x){return '<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+k+'" stroke-width="'+(w||1)+'" '+(x||'')+'/>'};
+U.o=function(x,y,r,c,e){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" '+(e||'')+'/>'};
+U.r=function(x,y,w,h,c,e){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(w,0).toFixed(1)+'" height="'+Math.max(h,0).toFixed(1)+'" fill="'+c+'" '+(e||'')+'/>'};
+U.rombo=function(x,y,r,e){return '<path d="M'+x.toFixed(1)+' '+(y-r).toFixed(1)+'l'+r+' '+r+'l-'+r+' '+r+'l-'+r+' -'+r+'Z" fill="var(--gold)" stroke="var(--panel)" stroke-width="1.5" '+(e||'')+'/>'};
+/* o: a = ancla, k = color, n = fuerte, h = halo del color del panel, s = tamaño */
+U.x=function(x,y,s,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(o.n?'f ':'')+(o.h||/↑$/.test(s)?'hl ':'')+(o.s||'')+'" text-anchor="'+(o.a||'start')+'"'+(o.k?' style="fill:var(--'+o.k+')"':'')+(o.g?' transform="'+o.g+'"':'')+'>'+s+'</text>'};
+U.ejeX=function(f,v,y,t,y0){return v.map(function(k){return (y0!=null?U.l(f(k),y0,f(k),y,'var(--line)',1):'')+U.x(f(k),y+18,t(k),{a:'middle'})}).join('')};
+U.ejeY=function(f,v,x0,x1,t){return v.map(function(k){return U.l(x0,f(k),x1,f(k),'var(--line)',1)+U.x(x0-8,f(k)+4,t(k),{a:'end'})}).join('')};
+/* Dato señalado: la firma visual del sistema (anillo, punto y satélite) */
+U.senal=function(x,y,s,o){o=o||{};var i=o.a==='end'?-1:1;return U.o(x,y,11,'none','stroke="var(--line-strong)" stroke-width="2"')+U.o(x,y,5,'var(--grad-a)')+U.o(x+8.4,y-8.4,2.6,'var(--grad-b)')+(s?U.x(x+(o.dx==null?18*i:o.dx),y+(o.dy==null?4:o.dy),s,{a:o.a,n:1,h:1,s:'g'}):'')};
+U.anima=function(ms,f){if(quieto){f(1);return}var a=performance.now();(function p(b){var k=Math.min(1,(b-a)/ms);f(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k<1)requestAnimationFrame(p)})(a)};
+function pinta(w){var W=Math.round(w.clientWidth);if(!W)return;var r=F[w.dataset.g](W),en=U.en();w._r=r;w._w=W;
+w.innerHTML='<svg class="gr" role="img" width="'+W+'" height="'+r.h+'" viewBox="0 0 '+W+' '+r.h+'" aria-label="'+(en?w.dataset.enAria:w.dataset.esAria)+'">'+r.svg+'<g class="cur"></g></svg><div class="gr-tip" role="status"></div>';
+cabe(w,W,r.h);var f=w.closest('.fig'),l=f.querySelector('.ley'),t=f.querySelector('.gr-tabla .tw');
+if(l)l.innerHTML=(r.ley||[]).map(function(x){return '<span><i class="m-'+(x[2]||'l')+'" style="--k:'+x[0]+'"></i>'+x[1]+'</span>'}).join('');
+if(t&&r.tabla)t.innerHTML='<table class="vg"><thead><tr>'+r.tabla.cab.map(function(c,i){return '<th scope="col"'+(i?' class="num"':'')+'>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+r.tabla.filas.map(function(q){return '<tr>'+q.map(function(c,i){return i?'<td class="num">'+c+'</td>':'<th scope="row">'+c+'</th>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+/* Ningún texto se sale del recuadro: se corre hacia adentro y, si es más largo que el recuadro, se parte en dos renglones. */
+function cabe(w,W,h){var s=w.firstChild,H=h;s.querySelectorAll('text:not([transform])').forEach(function(e){var b=e.getBBox();if(b.width>W-4||/↑$/.test(e.textContent)&&b.x+b.width>W){var p=e.textContent.split(' '),i=0,a='';while(i<p.length&&a.length<e.textContent.length/2)a+=(i?' ':'')+p[i++];var x=e.getAttribute('x');e.innerHTML='<tspan x="'+x+'">'+a+'</tspan><tspan x="'+x+'" dy="14">'+p.slice(i).join(' ')+'</tspan>';b=e.getBBox()}
+var d=b.x<0?-b.x:b.x+b.width>W?W-b.x-b.width:0;if(d){e.setAttribute('x',+e.getAttribute('x')+d);e.querySelectorAll('tspan').forEach(function(q){q.setAttribute('x',+q.getAttribute('x')+d)})}H=Math.max(H,Math.ceil(b.y+b.height))});if(H>h){s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H)}}
+function mueve(e){var w=e.currentTarget,r=w._r;if(!r)return;var s=w.firstChild,b=s.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,tip=w.lastChild,m=e.target.closest&&e.target.closest('[data-t]'),q=r.cur&&r.cur(x,y),h=m?m.dataset.t:q&&q.t;
+s.querySelector('.cur').innerHTML=q&&q.svg||'';if(!h){tip.style.opacity=0;return}
+tip.innerHTML=h;var tw=tip.offsetWidth,th=tip.offsetHeight,X=q&&q.x!=null&&!m?q.x:x,Y=q&&q.y!=null&&!m?q.y:y;X=X+14+tw>w._w?X-tw-14:X+14;tip.style.transform='translate('+Math.max(0,Math.min(X,w._w-tw))+'px,'+Math.max(0,Y-th-10)+'px)';tip.style.opacity=1}
+function sale(e){var w=e.currentTarget;w.lastChild.style.opacity=0;w.querySelector('.cur').innerHTML=''}
+U.def=function(k,f){F[k]=f};
+U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('[data-g="'+arguments[i]+'"]').forEach(pinta)};
+U.todo=function(){D.querySelectorAll('[data-g]').forEach(pinta)};
+U.pon=function(id,h){var e=D.getElementById(id);if(e)e.innerHTML=h};
+/* Botones de elegir uno: <div class="ctl" data-ctl="nombre"><button data-v="…"> */
+U.elige=function(n,f){var c=D.querySelector('[data-ctl="'+n+'"]');c.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;c.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)})};
+U.rango=function(id,f){var e=D.getElementById(id);var v=function(){e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};v();e.addEventListener('input',function(){v();f(+e.value)});return e};
+U.listo=function(antes){
+D.querySelectorAll('[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
+new ResizeObserver(function(){if(Math.round(w.clientWidth)!==w._w)pinta(w)}).observe(w)});
+var idioma;function va(){var l=D.documentElement.lang;if(l===idioma)return;idioma=l;if(antes)antes();U.todo()}va();D.addEventListener('jdc:cambio',va)};
+return U})();
+(function(){var t=G.t,n=G.n,pc=G.pc,A=R.actividades,CJ=R.conjunto,conf=80,orden='obra';
+function M(v,d){return n(v/1000,d==null?1:d)+' '+t('mil M','B')}function sem(v,d){return n(v,d||0)+' '+t('semanas','weeks')}
+/* 1. Plazo y costo a la vez */
+G.def('nube',function(W){var m=W<620,H=m?430:520,x0=m?46:62,xr=m?26:74,yt=m?34:64,x1=W-xr,y1=H-46,N=R.nube,X=G.lin(86,129,x0,x1),Y=G.lin(22800,29000,y1,yt),s='',mx=0,c=CJ[conf];N.z.forEach(function(f){f.forEach(function(v){mx=Math.max(mx,v)})});
+s+=G.ejeY(Y,[23000,24000,25000,26000,27000,28000,29000],x0,x1,function(v){return n(v/1000)})+G.ejeX(X,m?[90,105,120]:[90,95,100,105,110,115,120,125],y1,function(v){return n(v)});
+s+=G.r(x0,Y(c[1]),X(c[0])-x0,y1-Y(c[1]),G.c('mint',.13));
+N.z.forEach(function(f,i){f.forEach(function(v,j){if(v)s+=G.r(X(N.x[i])+.4,Y(N.y[j+1])+.4,X(N.x[i+1])-X(N.x[i])-.8,Y(N.y[j])-Y(N.y[j+1])-.8,G.c('grad-a',.1+.9*Math.pow(v/mx,.7)),'rx="1.5"')})});
+var mgx=N.z.map(function(f){return f.reduce(function(a,b){return a+b},0)}),mgy=N.y.slice(1).map(function(_,j){return N.z.reduce(function(a,f){return a+f[j]},0)}),ax=Math.max.apply(0,mgx),ay=Math.max.apply(0,mgy),px=[],py=[];
+mgx.forEach(function(v,i){px.push([(X(N.x[i])+X(N.x[i+1]))/2,yt-6-v/ax*(yt-14)])});mgy.forEach(function(v,j){py.push([x1+6+v/ay*(xr-14),(Y(N.y[j])+Y(N.y[j+1]))/2])});
+s+=G.area(px,[[px[0][0],yt-6],[px[px.length-1][0],yt-6]],G.c('grad-a',.3))+G.area(py,[[x1+6,py[0][1]],[x1+6,py[py.length-1][1]]],G.c('grad-a',.3));
+s+=G.via(Object.keys(CJ).map(function(k){return [X(CJ[k][0]),Y(CJ[k][1])]}),'var(--mint)',2,'stroke-dasharray="2 5"');
+s+=G.l(X(c[0]),y1,X(c[0]),Y(c[1]),'var(--mint)',2)+G.l(x0,Y(c[1]),X(c[0]),Y(c[1]),'var(--mint)',2)+G.o(X(c[0]),Y(c[1]),6,'var(--mint)','stroke="var(--panel)" stroke-width="2"');
+s+=G.x(X(c[0])+(c[0]>(m?100:116)?-12:12),Y(c[1])+(c[0]>(m?100:116)?-12:18),pc(conf)+' '+t('de confianza','confidence'),{n:1,h:1,s:'g',a:c[0]>(m?100:116)?'end':'start'});
+s+=G.senal(X(R.plan.semanas),Y(R.plan.costo),t('El plan','The plan'),{dx:-16,a:'end',dy:m?-14:4}).replace('text-anchor="end"','text-anchor="'+(m?'start':'end')+'"');
+s+=G.x((x0+x1)/2,H-6,t('Duración, semanas','Duration, weeks'),{a:'middle'})+(m?G.x(0,12,t('Costo, miles de millones','Cost, billions of pesos')):G.x(14,(yt+y1)/2,t('Costo, miles de millones de pesos','Cost, billions of pesos'),{a:'middle',g:'rotate(-90 14 '+(yt+y1)/2+')'}));
+G.pon('conf',pc(conf));G.pon('lec','<b>'+sem(c[0],0)+'</b> · <b>'+n(c[1]/1000,1)+' '+t('mil millones','billion')+'</b><span>'+t('Con ese plazo y ese presupuesto, '+n(conf)+' de cada 100 obras cumplen las dos cosas a la vez.','With that deadline and that budget, '+n(conf)+' of every 100 projects meet both at once.')+'</span>');
+return {h:H,svg:s,ley:[[G.c('grad-a',.8),t('Más intenso: más simulaciones terminan ahí','Stronger: more simulations end there'),'b'],['var(--mint)',t('Misma confianza en plazo y costo','Joint confidence in time and cost'),'d']],
+cur:function(x,y){var i=-1,j=-1;for(var a=0;a<N.x.length-1;a++)if(X(N.x[a])<=x&&x<X(N.x[a+1]))i=a;for(a=0;a<N.y.length-1;a++)if(Y(N.y[a+1])<=y&&y<Y(N.y[a]))j=a;if(i<0||j<0)return;return {t:sem((N.x[i]+N.x[i+1])/2)+' · '+n((N.y[j]+N.y[j+1])/2000,1)+' '+t('mil M','B')+'<br>'+n(N.z[i][j])+' '+t('de 20.000 simulaciones','of 20,000 simulations')}},
+tabla:{cab:[t('Confianza','Confidence'),t('Semanas','Weeks'),t('Costo, millones','Cost, millions')],filas:[20,50,70,80,90,95].map(function(k){return [pc(k),n(CJ[k][0],1),n(CJ[k][1])]})}}});
+/* 2. Cada actividad: el plan y cuándo termina de verdad */
+G.def('actividades',function(W){var m=W<620,x0=m?128:190,x1=W-(m?8:20),f=m?26:27,H=A.length*f+62,X=G.lin(0,132,x0,x1),s='',L=A.slice();if(orden==='peso')L.sort(function(a,b){return b.imp-a.imp});
+s+=G.ejeX(X,m?[0,52,104]:[0,26,52,78,104,130],H-40,function(v){return n(v)},14);s+=G.l(X(R.plan.semanas),14,X(R.plan.semanas),H-40,'var(--gold)',1.5,'stroke-dasharray="4 3"')+G.x(X(R.plan.semanas)-5,10,t('entrega del plan','planned handover'),{a:'end',k:'gold-text'});
+L.forEach(function(a,i){var y=18+i*f+f*.74,mx=Math.max.apply(0,a.dens),p=[],op=.18+.82*a.crit,c='color-mix(in srgb,var(--orange-fill) '+Math.round(100*a.crit)+'%,var(--grad-a))';a.dens.forEach(function(v,k){if(v/mx>.012)p.push([X(k+.5),y-v/mx*f*.92])});
+s+=G.x(0,y,t(a.es,a.en),{k:'text-dim',s:'t'})+G.r(X(a.ini0),y-2,X(a.fin0)-X(a.ini0),4,'var(--line-strong)','rx="2"')+G.area(p,[[p[0][0],y],[p[p.length-1][0],y]],'color-mix(in srgb,'+c+' 45%,transparent)','stroke="'+c+'" stroke-width="1.2"');
+s+=G.r(0,y-f*.8,W,f,'transparent','data-t="<b>'+t(a.es,a.en)+'</b><br>'+t('Plan: termina en la semana','Plan: ends in week')+' '+n(a.fin0)+'<br>'+t('Lo más probable: entre la','Most likely: between')+' '+n(a.fin[0])+' '+t('y la','and')+' '+n(a.fin[3])+'<br>'+t('Marca el plazo en','Drives the deadline in')+' '+pc(100*a.crit)+' '+t('de los casos','of cases')+'"')});
+s+=G.x((x0+x1)/2,H-4,t('Semana de la obra','Project week'),{a:'middle'});
+return {h:H,svg:s,ley:[['var(--line-strong)',t('Plan','Plan'),'b'],['var(--orange-fill)',t('Cuándo termina, si marca el plazo','When it ends, if it drives the deadline'),'b'],['var(--grad-a)',t('Cuándo termina, si tiene holgura','When it ends, if it has slack'),'b']],
+tabla:{cab:[t('Actividad','Activity'),t('Fin del plan','Planned end'),t('Fin mediano','Median end'),'P90',t('Marca el plazo','Drives the deadline')],filas:L.map(function(a){return [t(a.es,a.en),n(a.fin0),n(a.fin[1]),n(a.fin[3]),pc(100*a.crit)]})}}});
+/* 3. Curva S: cuánto se ha gastado en cada semana */
+G.def('curva',function(W){var m=W<620,H=m?320:400,x0=m?40:52,x1=W-14,y0=14,y1=H-46,X=G.lin(0,132,x0,x1),Y=G.lin(0,28.5,y1,y0),q=R.curva.p,K=q[0].length,I=[],s=G.ejeY(Y,[0,5,10,15,20,25],x0,x1,function(v){return n(v)})+G.ejeX(X,m?[0,52,104]:[0,26,52,78,104,130],y1,function(v){return n(v)});for(var i=0;i<K&&i*2<=132;i++)I.push(i);
+var P=function(k){return I.map(function(i){return [X(i*2),Y(q[k][i]/1000)]})};R.curva.hilos.forEach(function(h){s+=G.via(h.map(function(v,i){return [X(i*4),Y(v/1000)]}).filter(function(p){return p[0]<=x1}),G.c('grad-b',.16),1)});
+s+=G.area(P(0),P(4),G.c('grad-a',.16))+G.area(P(1),P(3),G.c('grad-a',.26))+G.via(P(2),'var(--grad-a)',2.5)+G.senal(X(R.plan.semanas),Y(R.plan.costo/1000),t('Plan: semana 92','Plan: week 92'),{a:'end',dy:-14,dx:-6});
+s+=G.x((x0+x1)/2,H-6,t('Semana de la obra','Project week'),{a:'middle'})+G.x(x0+6,y0+2,t('Gasto acumulado, miles de millones ↑','Cumulative spend, billions of pesos ↑'));
+return {h:H,svg:s,ley:[['var(--grad-a)',t('Mitad de los casos','Middle case')],[G.c('grad-a',.35),t('50 % y 80 % de los casos','50% and 80% of cases'),'b'],['var(--grad-b)',t('60 simulaciones','60 simulations')]],
+cur:function(x,y){var i=Math.round(X.inv(x)/2);if(i<0||i*2>132||y>y1+16)return;return {x:X(i*2),y:Y(q[2][i]/1000),t:'<b>'+t('Semana','Week')+' '+(i*2)+'</b><br>'+t('Mediana','Median')+': '+M(q[2][i])+'<br>80 %: '+M(q[0][i])+' '+t('a','to')+' '+M(q[4][i]),svg:G.l(X(i*2),y0,X(i*2),y1,'var(--line-strong)',1)+G.o(X(i*2),Y(q[2][i]/1000),4,'var(--grad-a)')}},
+tabla:{cab:[t('Semana','Week'),'P10',t('Mediana','Median'),'P90'],filas:[13,26,39,52,65,78,91,104,117].map(function(w){var i=Math.round(w/2);return [w,M(q[0][i]),M(q[2][i]),M(q[4][i])]})}}});
+/* 4. Riesgos: qué tan probable es y cuánto atrasa */
+G.def('riesgos',function(W){var m=W<620,L=R.riesgos.slice().sort(function(a,b){return b.p*b.con-a.p*a.con}),f=m?50:44,x0=m?10:236,x1=W-(m?64:90),H=L.length*f+48,X=G.lin(0,6,x0,x1),s=G.ejeX(X,[0,2,4,6],H-40,function(v){return n(v)},4);
+L.forEach(function(r,i){var y=i*f+(m?34:26),v=Math.max(r.con,0),e=r.p*r.con,b=Math.abs(e)<.15;s+=G.x(m?10:0,m?y-14:y+4,t(r.es,r.en),{k:'text-dim',s:'t'})+G.l(X(0),y,X(v),y,b?'var(--line-strong)':G.c('orange-fill',.6),2)+G.o(X(v),y,4+16*r.p,b?'var(--line-strong)':G.c('orange-fill',.85),'data-t="<b>'+t(r.es,r.en)+'</b><br>'+t('Ocurre en','Happens in')+' '+pc(100*r.p)+' '+t('de los casos','of cases')+'<br>'+t('Si ocurre, atrasa','If it happens, delay of')+' '+n(Math.max(r.con,0),1)+' '+t('semanas','weeks')+'"')+G.x(X(v)+12+16*r.p,y+4,b?t('no mueve la entrega','does not move the handover'):n(r.con,1),{n:!b,s:b?'':'g',a:'start'})});
+s+=G.x((x0+x1)/2,H-4,t('Semanas de atraso cuando ocurre','Weeks of delay when it happens'),{a:'middle'});
+return {h:H,svg:s,ley:[['var(--orange-fill)',t('Círculo más grande: más probable','Larger circle: more likely'),'p']],tabla:{cab:[t('Riesgo','Risk'),t('Probabilidad (supuesto)','Probability (assumed)'),t('Atraso si ocurre','Delay if it happens'),t('Atraso esperado','Expected delay')],filas:L.map(function(r){return [t(r.es,r.en),pc(100*r.p),n(r.con,1),n(r.p*r.con,1)]})}}});
+G.rango('conf-r',function(v){conf=v;G.pinta('nube')});G.elige('orden',function(v){orden=v;G.pinta('actividades')});
+G.listo()})();
+</script>
+<script id="jdc-pagina">
+/* JDC página v1.3 · idioma, tema, menú, progreso, fondo y aparición. Para páginas nuevas (las ya publicadas traen su propia versión) */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+var m=D.querySelector('meta[name="description"]');if(m&&m.dataset.en){m.dataset.es2=m.dataset.es2||m.content;m.content=l==='en'?m.dataset.en:m.dataset.es2}
+D.dispatchEvent(new Event('jdc:cambio'))}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es');
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-dark');store.set('jdc-theme',o?'dark':'light');D.dispatchEvent(new Event('jdc:cambio'))});
+var nb=$('navBurger'),nl=$('navLinks');
+if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
+nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
+var pr=$('prog');addEventListener('scroll',function(){pr.style.width=H.scrollTop/(H.scrollHeight-H.clientHeight)*100+'%'},{passive:true});
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!red)addEventListener('pointermove',function(e){B.style.setProperty('--mx',e.clientX+'px');B.style.setProperty('--my',e.clientY+'px')},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+D.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=i%6*70+'ms';io.observe(el)});
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma */
+var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
+zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
+var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
+zs.forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img');zf=b;zi.src=b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}
+var cv=$('bg'),cx=cv.getContext('2d'),P=[],W,A;
+function rs(){W=cv.width=innerWidth;A=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},function(){return{x:Math.random()*W,y:Math.random()*A,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}})}
+rs();addEventListener('resize',rs);
+(function fr(){cx.clearRect(0,0,W,A);cx.fillStyle=cx.strokeStyle=getComputedStyle(B).getPropertyValue('--grad-a').trim();
+P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>A)p.vy*=-1;cx.globalAlpha=.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill();
+for(var j=i+1;j<P.length;j++){var d=Math.hypot(p.x-P[j].x,p.y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}});
+if(!red)requestAnimationFrame(fr)})()})();
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
+var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
+t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Brillo de la tarjeta: sigue al cursor */
+D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
+p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
+/* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
+</body>
+</html>

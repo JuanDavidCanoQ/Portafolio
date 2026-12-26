@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Elasticidad de precio | Juan David Cano" data-en="Price elasticity | Juan David Cano">Elasticidad de precio | Juan David Cano</title>
+<meta name="description" content="Un producto que casi nunca cambia de precio enseña poco por su cuenta. Este modelo junta lo que enseñan los productos parecidos y dice qué tan segura es cada respuesta." data-en="A product that rarely changes price teaches little on its own. This model pools what similar products teach and says how certain each answer is.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jdc-portafolio.vercel.app/proyectos/precio/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jdc-portafolio.vercel.app/proyectos/precio/"><meta property="og:title" content="¿Cuánto se deja de vender si sube el precio? · Juan David Cano"><meta property="og:description" content="Un producto que casi nunca cambia de precio enseña poco por su cuenta. Este modelo junta lo que enseñan los productos parecidos y dice qué tan segura es cada respuesta.">
+<meta property="og:image" content="https://jdc-portafolio.vercel.app/proyectos/precio/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
+  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
+  --fs-h1:clamp(30px,3.6vw,40px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+
+/* --- Fondo: difuminados + halo del cursor + partículas --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
+.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
+  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
+.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
+.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
+@keyframes jdcOrbit{to{transform:rotate(360deg)}}
+.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--grad-a)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y barra de sección fija ---
+   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
+   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
+   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
+  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
+.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
+.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  position:relative;padding-left:13px}
+.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
+.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:40px 0 6px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
+.panel:hover::before{opacity:1}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
+.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
+.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
+.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Aparición al hacer scroll --- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+}
+
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:860px){
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .nav-right{gap:10px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .sec-title{font-size:var(--fs-lead)}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand-mark .orbit{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== Estilos propios de la página ===== */
+/* Imágenes de la aplicación: se ve la del idioma elegido */
+html[lang^=en] .v-es,html:not([lang^=en]) .v-en,body.theme-dark .t-claro,body:not(.theme-dark) .t-oscuro{display:none!important}
+.app-v{display:block;text-decoration:none;margin-top:34px;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-hover)}
+.app-v img{display:block;width:100%;height:auto}
+.app-t{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.app-t .btn{flex:none;white-space:nowrap}
+.app-t b{line-height:1.35;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
+.app-v:hover{border-color:var(--sec-text,var(--link))}
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+/* JDC-EXCEPCION FIN */
+
+.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}.fig:hover{transform:none}
+.gr .f{font-weight:700;fill:var(--text)}.gr .t{font-size:var(--fs-small);font-family:var(--sans)}.gr .g{font-size:var(--fs-ui);font-family:var(--sans)}.gr .hl{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.gr .z{cursor:pointer}
+.gr-w{touch-action:pan-y}.gr-tip{z-index:3;line-height:1.5;transition:opacity .12s}.gr-tip i{color:var(--text-faint);font-style:normal}
+.ley{row-gap:4px}.ley span{display:inline-flex;align-items:center}.ley i{margin-right:7px;background:var(--k)}.ley .m-d{width:20px;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}.ley .m-b{width:12px;height:12px}.ley .m-p{width:10px;height:10px;border-radius:50%}.ley .m-c{width:11px;height:11px;border-radius:50%;background:none;border:2px solid var(--k)}.ley .m-r{width:9px;height:9px;transform:rotate(45deg)}.ley .m-a{width:0;height:0;background:none;border-left:7px solid var(--k);border-block:5px solid transparent;border-radius:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.fila .ctl{margin:0}
+.ran{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}.ran input{width:210px;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}.ran input::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a);box-shadow:0 0 0 1px var(--line-strong)}.ran input::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a)}.ran output{min-width:52px;color:var(--text);font-weight:700}
+.sel{padding:9px 34px 9px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--panel-2);font-size:var(--fs-ui);font-weight:600}
+.lec{margin-top:14px;padding:12px 16px;border-radius:var(--r-md);background:var(--panel-2);font-size:var(--fs-body)}.lec b{font-size:var(--fs-h2);font-weight:800}.lec span{display:block;color:var(--text-dim)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.lado .fila{margin:0 0 16px}.lado h3{margin:20px 0 6px}.lado dl{margin:0}.lado dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}.lado dd{margin:0;font-weight:700;color:var(--text);white-space:nowrap}.lado .tot dd{font-size:var(--fs-h2);font-weight:800}.lado p{margin-top:12px;font-size:var(--fs-small);line-height:1.5}
+.fml{font:600 var(--fs-body)/1.7 var(--mono)!important;color:var(--text)!important}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}@media(max-width:600px){.fig{padding:18px 14px}.ran input{width:100%}}
+</style>
+</head>
+<body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
+<div id="prog" class="scroll-progress"></div><canvas id="bg" class="particles-bg" aria-hidden="true"></canvas>
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#resultado" data-es="Resultado" data-en="Result">Resultado</a><a href="#decidir" data-es="Decisión" data-en="Decision">Decisión</a><a href="#metodo" data-es="Método" data-en="Method">Método</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<main class="wrap" id="contenido" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#estadistica" data-es="Estadística aplicada" data-en="Applied statistics">Estadística aplicada</a></li><li aria-current="page" data-es="Elasticidad de precio" data-en="Price elasticity">Elasticidad de precio</li></ol></nav>
+<header class="hero"><span class="eyebrow" data-es="Estadística · Consumo masivo" data-en="Statistics · Consumer goods">Estadística · Consumo masivo</span><h1><span data-es="¿Cuánto se deja de vender" data-en="How much do you stop selling">¿Cuánto se deja de vender</span> <em data-es="si sube el precio?" data-en="if the price goes up?">si sube el precio?</em></h1><p class="lead" data-es="Un producto que casi nunca cambia de precio enseña poco por su cuenta. Este modelo junta lo que enseñan los productos parecidos y dice qué tan segura es cada respuesta." data-en="A product that rarely changes price teaches little on its own. This model pools what similar products teach and says how certain each answer is.">Un producto que casi nunca cambia de precio enseña poco por su cuenta. Este modelo junta lo que enseñan los productos parecidos y dice qué tan segura es cada respuesta.</p><div class="chips"><span class="chip" data-es="Datos simulados" data-en="Simulated data">Datos simulados</span><span class="chip" data-es="Modelo bayesiano jerárquico" data-en="Hierarchical Bayesian model">Modelo bayesiano jerárquico</span><span class="chip" data-es="24 productos, 104 semanas" data-en="24 products, 104 weeks">24 productos, 104 semanas</span><span class="chip" data-es="Python, solo numpy" data-en="Python, numpy only">Python, solo numpy</span></div><div class="ctas"><a class="btn primary" href="#resultado" data-es="Ver el resultado" data-en="See the result">Ver el resultado</a><a class="btn" href="https://github.com/JuanDavidCanoQ/Portafolio/blob/main/proyectos/precio/modelo.py" data-es="Ver el código" data-en="View the code" target="_blank" rel="noopener noreferrer">Ver el código</a></div><div class="kpis clave" style="--kpi-cols:3;--kpi-cols-md:1"><div class="kpi"><b data-es="60 de 60" data-en="60 of 60">60 de 60</b><span data-es="mercados simulados donde el modelo acierta más que calcular cada producto por separado" data-en="simulated markets where the model gets closer than calculating each product on its own">mercados simulados donde el modelo acierta más que calcular cada producto por separado</span></div><div class="kpi"><b data-es="0,80 → 0,31" data-en="0.80 → 0.31">0,80 → 0,31</b><span data-es="error mediano de la elasticidad en esos mercados" data-en="median elasticity error in those markets">error mediano de la elasticidad en esos mercados</span></div><div class="kpi"><b data-es="88,9 %" data-en="88.9%">88,9 %</b><span data-es="de los rangos del 90 % contiene el valor real" data-en="of the 90% ranges contain the true value">de los rangos del 90 % contiene el valor real</span></div></div></header>
+<section id="resultado"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">01 —</span><h2 class="sec-title" data-es="Lo que enseña la familia" data-en="What the family teaches">Lo que enseña la familia</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="Los productos con pocos cambios de precio se apoyan en su familia" data-en="Products with few price changes lean on their family">Los productos con pocos cambios de precio se apoyan en su familia</h3><p class="sub" data-es="Cambia de vista: las estimaciones inciertas se acercan al promedio de su familia y las que tienen buenos datos casi no se mueven." data-en="Switch the view: uncertain estimates move toward their family average, and those with good data barely change.">Cambia de vista: las estimaciones inciertas se acercan al promedio de su familia y las que tienen buenos datos casi no se mueven.</p><div class="fila"><div class="ctl" data-ctl="modo" role="group" aria-label="Cómo se calcula" data-es-aria="Cómo se calcula" data-en-aria="How it is calculated"><button type="button" class="btn" data-v="0" aria-pressed="false" data-es="Cada producto por su cuenta" data-en="Each product on its own">Cada producto por su cuenta</button><button type="button" class="btn" data-v="1" aria-pressed="true" data-es="Con lo que enseña su familia" data-en="With what its family teaches">Con lo que enseña su familia</button></div><button type="button" class="btn" id="verdad" aria-pressed="false" data-es="Mostrar el valor real" data-en="Show the true value">Mostrar el valor real</button></div><div class="gr-w" data-g="encoge" data-es-aria="Elasticidad estimada de 24 productos, con su rango del 90 %" data-en-aria="Estimated elasticity of 24 products with 90% ranges"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="decidir"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">02 —</span><h2 class="sec-title" data-es="Del dato a la decisión" data-en="From data to decision">Del dato a la decisión</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="Qué le pasa a la utilidad si cambias el precio" data-en="What happens to profit if you change the price">Qué le pasa a la utilidad si cambias el precio</h3><p class="sub" data-es="Elige un producto. La banda muestra lo que todavía no se sabe: si es ancha, conviene probar el precio antes de cambiarlo en todas partes." data-en="Pick a product. The band shows what is still unknown: if it is wide, test the price before changing it everywhere.">Elige un producto. La banda muestra lo que todavía no se sabe: si es ancha, conviene probar el precio antes de cambiarlo en todas partes.</p><div class="fila"><label class="ran" for="prod"><span data-es="Producto" data-en="Product">Producto</span><select class="sel" id="prod"></select></label></div><div class="gr-w" data-g="utilidad" data-es-aria="Utilidad esperada según el cambio de precio, con rangos del 50 % y del 90 %" data-en-aria="Expected profit by price change, with 50% and 90% ranges"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="prueba"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">03 —</span><h2 class="sec-title" data-es="¿Se puede confiar?" data-en="Can you trust it?">¿Se puede confiar?</h2></div>
+<p class="sec-intro" data-es="Como los datos son simulados, se conoce la respuesta correcta y se puede calificar el método." data-en="Because the data is simulated, the right answer is known and the method can be graded.">Como los datos son simulados, se conoce la respuesta correcta y se puede calificar el método.</p><div class="grid"><figure class="panel fig c-6"><h3 data-es="Acierta más en los 60 mercados" data-en="It gets closer in all 60 markets">Acierta más en los 60 mercados</h3><p class="sub" data-es="Cada punto es un mercado nuevo. Debajo de la línea, el modelo se equivoca menos." data-en="Each dot is a new market. Below the line, the model errs less.">Cada punto es un mercado nuevo. Debajo de la línea, el modelo se equivoca menos.</p><div class="gr-w" data-g="repite" data-es-aria="Error de cada método en 60 mercados simulados" data-en-aria="Error of each method in 60 simulated markets"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-6"><h3 data-es="Sus rangos cumplen lo que prometen" data-en="Its ranges deliver what they promise">Sus rangos cumplen lo que prometen</h3><p class="sub" data-es="Un rango del 80 % debe contener el valor real 80 de cada 100 veces." data-en="An 80% range should contain the true value 80 times out of 100.">Un rango del 80 % debe contener el valor real 80 de cada 100 veces.</p><div class="gr-w" data-g="calibra" data-es-aria="Cobertura real frente a la prometida" data-en-aria="Actual versus promised coverage"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">04 —</span><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-12 reveal"><p class="fml" data-es="log(unidades) = α + ε · log(precio) + temporada + promoción + ruido, con ε ~ Normal(μ de la familia, τ)" data-en="log(units) = α + ε · log(price) + season + promotion + noise, with ε ~ Normal(family μ, τ)">log(unidades) = α + ε · log(precio) + temporada + promoción + ruido, con ε ~ Normal(μ de la familia, τ)</p><p data-es="La elasticidad ε de cada producto viene de una distribución común a su familia. Esa es la parte que permite aprender de los parecidos." data-en="Each product&#x27;s elasticity ε comes from a distribution shared by its family. That is what lets it learn from similar products.">La elasticidad ε de cada producto viene de una distribución común a su familia. Esa es la parte que permite aprender de los parecidos.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Cálculo" data-en="Computation">Cálculo</h3><p data-es="Muestreo de Gibbs con 20.000 muestras, escrito solo con numpy. Las cadenas coinciden: R-hat de 1,007." data-en="Gibbs sampling with 20,000 draws, written with numpy only. The chains agree: R-hat of 1.007.">Muestreo de Gibbs con 20.000 muestras, escrito solo con numpy. Las cadenas coinciden: R-hat de 1,007.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Comparación" data-en="Comparison">Comparación</h3><p data-es="El punto de referencia es una regresión por producto, que es lo habitual en una hoja de cálculo." data-en="The benchmark is one regression per product, the usual spreadsheet approach.">El punto de referencia es una regresión por producto, que es lo habitual en una hoja de cálculo.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Límites" data-en="Limits">Límites</h3><p data-es="En datos reales el precio no cambia al azar: suele bajar cuando la venta cae. Ahí hace falta un experimento o una variable que lo corrija." data-en="In real data prices do not change at random: they often drop when sales fall. That calls for an experiment or a correcting variable.">En datos reales el precio no cambia al azar: suele bajar cuando la venta cae. Ahí hace falta un experimento o una variable que lo corrija.</p></article>
+</div></section>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://investigacion-pronostico-comercio.vercel.app/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Pronóstico de ventas minoristas" data-en="Retail sales forecasting">Pronóstico de ventas minoristas</b></a><a class="next" data-int href="https://jdc-portafolio.vercel.app/proyectos/ubicacion/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="Dónde abrir una tienda" data-en="Where to open a store">Dónde abrir una tienda</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<script>
+var R={"familias":[["Café","Coffee"],["Galletas","Cookies"],["Jugos","Juices"],["Detergente","Detergent"]],"malla":[-4.2,-4.16,-4.12,-4.08,-4.04,-4.0,-3.96,-3.92,-3.88,-3.84,-3.8,-3.76,-3.72,-3.68,-3.64,-3.6,-3.56,-3.52,-3.48,-3.44,-3.4,-3.36,-3.32,-3.28,-3.24,-3.2,-3.16,-3.12,-3.08,-3.04,-3.0,-2.96,-2.92,-2.88,-2.84,-2.8,-2.76,-2.72,-2.68,-2.64,-2.6,-2.56,-2.52,-2.48,-2.44,-2.4,-2.36,-2.32,-2.28,-2.24,-2.2,-2.16,-2.12,-2.08,-2.04,-2.0,-1.96,-1.92,-1.88,-1.84,-1.8,-1.76,-1.72,-1.68,-1.64,-1.6,-1.56,-1.52,-1.48,-1.44,-1.4,-1.36,-1.32,-1.28,-1.24,-1.2,-1.16,-1.12,-1.08,-1.04,-1.0,-0.96,-0.92,-0.88,-0.84,-0.8,-0.76,-0.72,-0.68,-0.64,-0.6,-0.56,-0.52,-0.48,-0.44,-0.4,-0.36,-0.32,-0.28,-0.24,-0.2,-0.16,-0.12,-0.08,-0.04,0.0,0.04,0.08,0.12,0.16,0.2,0.24,0.28,0.32,0.36,0.4,0.44,0.48,0.52,0.56,0.6],"productos":[{"f":0,"es":"Molido 250 g","en":"Ground 250 g","real":-1.371,"ols":-0.657,"se":0.434,"q":[-1.487,-1.234,-1.048,-0.847,-0.523],"media":-1.033,"cambios":3,"base":14770.0,"costo":7680.0,"unid":668,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.003,0.004,0.003,0.002,0.002,0.003,0.009,0.021,0.039,0.057,0.073,0.096,0.134,0.187,0.243,0.302,0.388,0.507,0.631,0.761,0.93,1.116,1.257,1.322,1.343,1.346,1.344,1.376,1.399,1.336,1.202,1.064,0.962,0.877,0.791,0.688,0.571,0.462,0.378,0.321,0.267,0.231,0.21,0.179,0.139,0.099,0.07,0.057,0.05,0.037,0.024,0.021,0.019,0.015,0.011,0.008,0.005,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-1.83,-1.7,-1.68,-1.64,-1.6,-1.58,-1.58,-1.54,-1.53,-1.53,-1.5,-1.49,-1.49,-1.46,-1.46,-1.45,-1.45,-1.44,-1.43,-1.43,-1.43,-1.43,-1.41,-1.41,-1.4,-1.4,-1.4,-1.39,-1.38,-1.36,-1.36,-1.36,-1.36,-1.36,-1.35,-1.35,-1.34,-1.34,-1.33,-1.32,-1.32,-1.31,-1.31,-1.31,-1.29,-1.29,-1.28,-1.28,-1.28,-1.27,-1.26,-1.26,-1.26,-1.25,-1.24,-1.24,-1.23,-1.22,-1.22,-1.21,-1.21,-1.21,-1.21,-1.21,-1.2,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.18,-1.18,-1.17,-1.17,-1.17,-1.16,-1.16,-1.15,-1.15,-1.14,-1.14,-1.14,-1.13,-1.13,-1.13,-1.13,-1.13,-1.13,-1.13,-1.12,-1.12,-1.1,-1.09,-1.09,-1.08,-1.08,-1.07,-1.07,-1.06,-1.06,-1.05,-1.04,-1.04,-1.03,-1.03,-1.03,-1.03,-1.02,-1.02,-1.02,-1.02,-1.02,-1.02,-1.02,-1.01,-1.01,-1.0,-1.0,-1.0,-0.99,-0.99,-0.99,-0.99,-0.98,-0.98,-0.97,-0.96,-0.96,-0.96,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.94,-0.93,-0.91,-0.9,-0.9,-0.9,-0.89,-0.89,-0.88,-0.88,-0.87,-0.86,-0.86,-0.84,-0.84,-0.83,-0.83,-0.82,-0.82,-0.81,-0.81,-0.79,-0.78,-0.77,-0.77,-0.75,-0.74,-0.72,-0.71,-0.71,-0.71,-0.7,-0.7,-0.67,-0.66,-0.66,-0.66,-0.65,-0.65,-0.64,-0.64,-0.64,-0.62,-0.62,-0.62,-0.6,-0.58,-0.55,-0.54,-0.54,-0.52,-0.5,-0.5,-0.48,-0.43,-0.43,-0.42,-0.42,-0.36,-0.36,-0.29,-0.04]},{"f":0,"es":"Molido 500 g","en":"Ground 500 g","real":-1.128,"ols":-1.302,"se":0.296,"q":[-1.619,-1.384,-1.228,-1.074,-0.855],"media":-1.231,"cambios":2,"base":7090.0,"costo":4280.0,"unid":1928,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.004,0.009,0.01,0.011,0.019,0.034,0.051,0.076,0.111,0.127,0.16,0.247,0.345,0.454,0.579,0.735,0.936,1.144,1.31,1.469,1.625,1.721,1.734,1.73,1.685,1.551,1.401,1.226,1.047,0.858,0.695,0.535,0.381,0.303,0.235,0.166,0.111,0.067,0.037,0.02,0.013,0.011,0.008,0.005,0.003,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.03,-1.87,-1.79,-1.77,-1.75,-1.74,-1.71,-1.65,-1.65,-1.61,-1.61,-1.6,-1.6,-1.58,-1.57,-1.56,-1.56,-1.55,-1.55,-1.54,-1.54,-1.53,-1.53,-1.51,-1.5,-1.48,-1.48,-1.48,-1.48,-1.46,-1.46,-1.46,-1.46,-1.45,-1.45,-1.45,-1.45,-1.44,-1.44,-1.44,-1.44,-1.44,-1.43,-1.43,-1.43,-1.42,-1.42,-1.42,-1.41,-1.41,-1.41,-1.41,-1.4,-1.4,-1.39,-1.39,-1.39,-1.39,-1.38,-1.38,-1.37,-1.37,-1.37,-1.36,-1.36,-1.36,-1.35,-1.35,-1.34,-1.34,-1.33,-1.33,-1.33,-1.33,-1.32,-1.32,-1.32,-1.31,-1.31,-1.3,-1.3,-1.29,-1.29,-1.28,-1.27,-1.27,-1.27,-1.27,-1.26,-1.26,-1.26,-1.24,-1.24,-1.23,-1.23,-1.23,-1.22,-1.22,-1.22,-1.22,-1.21,-1.21,-1.2,-1.2,-1.2,-1.19,-1.19,-1.19,-1.17,-1.16,-1.16,-1.16,-1.15,-1.15,-1.14,-1.14,-1.14,-1.13,-1.13,-1.13,-1.13,-1.12,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.09,-1.09,-1.09,-1.09,-1.09,-1.09,-1.09,-1.09,-1.08,-1.08,-1.07,-1.07,-1.06,-1.05,-1.05,-1.05,-1.04,-1.04,-1.03,-1.02,-1.02,-1.02,-1.02,-1.01,-1.0,-1.0,-1.0,-1.0,-0.99,-0.98,-0.98,-0.98,-0.97,-0.97,-0.97,-0.97,-0.95,-0.95,-0.95,-0.94,-0.94,-0.93,-0.93,-0.92,-0.92,-0.92,-0.92,-0.91,-0.9,-0.9,-0.9,-0.9,-0.88,-0.88,-0.88,-0.83,-0.83,-0.82,-0.82,-0.82,-0.79,-0.79,-0.77,-0.76,-0.72,-0.72,-0.65,-0.61,-0.47]},{"f":0,"es":"Instantáneo","en":"Instant","real":-1.153,"ols":-2.039,"se":0.996,"q":[-1.868,-1.457,-1.231,-1.022,-0.691],"media":-1.248,"cambios":3,"base":12230.0,"costo":7170.0,"unid":887,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.001,0.001,0.001,0.002,0.003,0.004,0.006,0.008,0.007,0.006,0.006,0.012,0.022,0.034,0.046,0.054,0.058,0.058,0.058,0.063,0.076,0.095,0.112,0.129,0.151,0.175,0.202,0.238,0.28,0.327,0.377,0.429,0.489,0.564,0.649,0.723,0.794,0.888,1.002,1.114,1.216,1.298,1.331,1.302,1.227,1.136,1.047,0.965,0.885,0.799,0.71,0.626,0.548,0.479,0.413,0.343,0.276,0.225,0.185,0.147,0.112,0.086,0.068,0.054,0.042,0.035,0.03,0.024,0.02,0.018,0.018,0.018,0.014,0.009,0.005,0.003,0.002,0.002,0.001,0.001,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.6,-2.44,-2.15,-2.14,-2.13,-2.09,-2.07,-2.06,-1.94,-1.89,-1.82,-1.82,-1.81,-1.78,-1.76,-1.75,-1.75,-1.73,-1.72,-1.66,-1.63,-1.62,-1.6,-1.58,-1.58,-1.57,-1.57,-1.57,-1.56,-1.55,-1.54,-1.53,-1.53,-1.52,-1.51,-1.51,-1.5,-1.5,-1.5,-1.49,-1.49,-1.48,-1.48,-1.47,-1.46,-1.45,-1.45,-1.44,-1.44,-1.44,-1.44,-1.42,-1.42,-1.41,-1.41,-1.41,-1.41,-1.4,-1.4,-1.39,-1.39,-1.39,-1.39,-1.38,-1.38,-1.37,-1.37,-1.37,-1.37,-1.36,-1.35,-1.35,-1.35,-1.35,-1.35,-1.34,-1.33,-1.32,-1.32,-1.32,-1.32,-1.31,-1.31,-1.3,-1.3,-1.3,-1.3,-1.29,-1.29,-1.29,-1.29,-1.29,-1.29,-1.29,-1.28,-1.28,-1.27,-1.26,-1.25,-1.25,-1.25,-1.25,-1.24,-1.24,-1.24,-1.22,-1.22,-1.21,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.18,-1.18,-1.18,-1.18,-1.18,-1.17,-1.16,-1.15,-1.15,-1.15,-1.14,-1.14,-1.13,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.09,-1.09,-1.09,-1.07,-1.07,-1.07,-1.07,-1.07,-1.06,-1.05,-1.05,-1.04,-1.02,-1.01,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-0.99,-0.99,-0.98,-0.98,-0.98,-0.97,-0.97,-0.97,-0.96,-0.95,-0.94,-0.94,-0.93,-0.92,-0.92,-0.91,-0.9,-0.89,-0.88,-0.88,-0.87,-0.85,-0.85,-0.84,-0.81,-0.79,-0.79,-0.77,-0.76,-0.74,-0.72,-0.72,-0.68,-0.68,-0.66,-0.61,-0.53,-0.45,-0.42,0.08]},{"f":0,"es":"Descafeinado","en":"Decaf","real":-0.573,"ols":-1.652,"se":0.941,"q":[-1.824,-1.436,-1.216,-1.004,-0.681],"media":-1.227,"cambios":5,"base":10230.0,"costo":5780.0,"unid":976,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.003,0.002,0.001,0.002,0.003,0.005,0.007,0.008,0.009,0.01,0.01,0.01,0.015,0.023,0.028,0.027,0.029,0.037,0.046,0.056,0.066,0.08,0.105,0.135,0.161,0.188,0.226,0.267,0.305,0.346,0.401,0.47,0.543,0.617,0.698,0.794,0.896,0.981,1.053,1.134,1.205,1.234,1.236,1.232,1.21,1.165,1.097,1.005,0.897,0.79,0.686,0.587,0.504,0.436,0.37,0.302,0.242,0.195,0.159,0.132,0.11,0.087,0.064,0.048,0.037,0.031,0.027,0.024,0.021,0.017,0.013,0.01,0.008,0.006,0.005,0.004,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.91,-2.74,-2.27,-2.24,-2.18,-2.12,-2.11,-1.99,-1.98,-1.98,-1.9,-1.89,-1.84,-1.79,-1.78,-1.75,-1.75,-1.75,-1.73,-1.73,-1.71,-1.7,-1.68,-1.68,-1.68,-1.65,-1.64,-1.64,-1.63,-1.62,-1.62,-1.62,-1.61,-1.61,-1.6,-1.59,-1.59,-1.57,-1.57,-1.57,-1.54,-1.54,-1.54,-1.52,-1.51,-1.49,-1.49,-1.48,-1.45,-1.45,-1.44,-1.44,-1.44,-1.43,-1.43,-1.43,-1.43,-1.43,-1.42,-1.42,-1.41,-1.4,-1.39,-1.38,-1.38,-1.37,-1.37,-1.37,-1.36,-1.35,-1.34,-1.33,-1.33,-1.32,-1.32,-1.32,-1.31,-1.31,-1.3,-1.3,-1.3,-1.3,-1.29,-1.29,-1.29,-1.28,-1.28,-1.27,-1.27,-1.27,-1.27,-1.26,-1.26,-1.26,-1.25,-1.25,-1.25,-1.25,-1.25,-1.24,-1.24,-1.24,-1.24,-1.22,-1.21,-1.21,-1.21,-1.2,-1.2,-1.2,-1.19,-1.19,-1.17,-1.17,-1.16,-1.16,-1.15,-1.15,-1.14,-1.14,-1.14,-1.14,-1.13,-1.13,-1.12,-1.11,-1.11,-1.09,-1.09,-1.09,-1.08,-1.08,-1.08,-1.07,-1.07,-1.07,-1.06,-1.06,-1.06,-1.06,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.04,-1.04,-1.03,-1.03,-1.02,-1.01,-1.0,-0.98,-0.97,-0.96,-0.96,-0.96,-0.95,-0.95,-0.95,-0.95,-0.94,-0.92,-0.9,-0.9,-0.89,-0.89,-0.86,-0.86,-0.84,-0.83,-0.83,-0.82,-0.8,-0.77,-0.76,-0.75,-0.74,-0.74,-0.73,-0.72,-0.71,-0.69,-0.69,-0.65,-0.65,-0.62,-0.61,-0.61,-0.56,-0.53,-0.52,-0.51,-0.5,-0.47,-0.46,-0.46,-0.23,-0.08]},{"f":0,"es":"Tostado oscuro","en":"Dark roast","real":-1.104,"ols":-1.282,"se":0.86,"q":[-1.77,-1.396,-1.187,-0.981,-0.638],"media":-1.19,"cambios":14,"base":11130.0,"costo":6940.0,"unid":2641,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.003,0.003,0.002,0.002,0.003,0.005,0.008,0.01,0.012,0.014,0.017,0.021,0.028,0.037,0.049,0.059,0.073,0.09,0.104,0.117,0.138,0.166,0.197,0.228,0.27,0.332,0.414,0.505,0.586,0.654,0.722,0.805,0.908,1.028,1.149,1.256,1.317,1.32,1.301,1.276,1.216,1.127,1.029,0.919,0.807,0.708,0.63,0.568,0.505,0.429,0.347,0.282,0.24,0.202,0.155,0.111,0.085,0.071,0.061,0.054,0.049,0.041,0.03,0.02,0.014,0.01,0.008,0.009,0.007,0.004,0.003,0.004,0.004,0.004,0.003,0.003,0.003,0.003,0.002,0.001,0.0,0.0,0.0],"m":[-2.39,-2.33,-2.31,-2.22,-1.97,-1.93,-1.85,-1.84,-1.81,-1.81,-1.69,-1.65,-1.65,-1.65,-1.64,-1.63,-1.63,-1.63,-1.63,-1.62,-1.62,-1.62,-1.62,-1.6,-1.56,-1.56,-1.56,-1.55,-1.55,-1.55,-1.54,-1.54,-1.54,-1.53,-1.53,-1.52,-1.48,-1.48,-1.47,-1.47,-1.47,-1.47,-1.46,-1.46,-1.46,-1.45,-1.45,-1.45,-1.45,-1.44,-1.43,-1.43,-1.43,-1.43,-1.42,-1.42,-1.41,-1.4,-1.4,-1.39,-1.39,-1.38,-1.37,-1.37,-1.36,-1.35,-1.35,-1.35,-1.34,-1.33,-1.33,-1.32,-1.32,-1.31,-1.31,-1.3,-1.3,-1.29,-1.29,-1.28,-1.26,-1.26,-1.25,-1.25,-1.25,-1.25,-1.24,-1.24,-1.22,-1.22,-1.22,-1.21,-1.21,-1.21,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.19,-1.18,-1.18,-1.17,-1.17,-1.17,-1.16,-1.15,-1.15,-1.15,-1.14,-1.14,-1.14,-1.13,-1.13,-1.12,-1.12,-1.12,-1.12,-1.11,-1.1,-1.09,-1.07,-1.07,-1.06,-1.05,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.03,-1.02,-1.02,-1.02,-1.02,-1.02,-1.01,-1.01,-1.01,-1.01,-1.0,-1.0,-0.99,-0.99,-0.98,-0.97,-0.97,-0.97,-0.96,-0.96,-0.96,-0.95,-0.93,-0.93,-0.92,-0.91,-0.9,-0.9,-0.9,-0.9,-0.88,-0.88,-0.87,-0.87,-0.86,-0.86,-0.84,-0.84,-0.83,-0.82,-0.81,-0.81,-0.81,-0.81,-0.8,-0.8,-0.79,-0.79,-0.78,-0.72,-0.72,-0.72,-0.72,-0.71,-0.65,-0.63,-0.63,-0.62,-0.62,-0.61,-0.61,-0.6,-0.6,-0.6,-0.52,-0.47,-0.11,0.03]},{"f":0,"es":"Cápsulas","en":"Capsules","real":-1.146,"ols":-1.031,"se":0.427,"q":[-1.59,-1.318,-1.145,-0.964,-0.677],"media":-1.14,"cambios":14,"base":12730.0,"costo":7090.0,"unid":1140,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.007,0.011,0.013,0.018,0.022,0.026,0.038,0.062,0.088,0.11,0.141,0.199,0.276,0.346,0.431,0.527,0.639,0.783,0.918,1.021,1.158,1.327,1.432,1.481,1.504,1.476,1.418,1.344,1.233,1.102,0.983,0.871,0.766,0.659,0.546,0.451,0.372,0.294,0.222,0.166,0.122,0.096,0.079,0.056,0.041,0.034,0.028,0.02,0.011,0.006,0.003,0.004,0.004,0.002,0.0,0.0,0.0,0.0,0.001,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-1.87,-1.87,-1.85,-1.78,-1.72,-1.7,-1.69,-1.64,-1.61,-1.61,-1.61,-1.6,-1.59,-1.58,-1.54,-1.51,-1.51,-1.5,-1.49,-1.49,-1.48,-1.47,-1.47,-1.45,-1.45,-1.44,-1.44,-1.43,-1.43,-1.42,-1.42,-1.41,-1.41,-1.4,-1.39,-1.39,-1.39,-1.38,-1.38,-1.38,-1.38,-1.37,-1.37,-1.37,-1.36,-1.36,-1.36,-1.35,-1.34,-1.34,-1.34,-1.33,-1.33,-1.33,-1.32,-1.32,-1.32,-1.32,-1.31,-1.31,-1.31,-1.3,-1.3,-1.3,-1.3,-1.29,-1.29,-1.29,-1.28,-1.28,-1.27,-1.26,-1.26,-1.26,-1.24,-1.24,-1.24,-1.23,-1.23,-1.22,-1.22,-1.22,-1.21,-1.21,-1.21,-1.2,-1.2,-1.2,-1.2,-1.2,-1.19,-1.19,-1.19,-1.18,-1.18,-1.18,-1.18,-1.17,-1.17,-1.17,-1.17,-1.16,-1.15,-1.15,-1.15,-1.15,-1.15,-1.15,-1.15,-1.14,-1.14,-1.13,-1.12,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.1,-1.09,-1.09,-1.08,-1.08,-1.06,-1.06,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.03,-1.03,-1.03,-1.03,-1.03,-1.01,-1.0,-1.0,-1.0,-1.0,-1.0,-0.99,-0.98,-0.98,-0.97,-0.97,-0.95,-0.95,-0.95,-0.94,-0.93,-0.93,-0.92,-0.92,-0.92,-0.91,-0.91,-0.9,-0.9,-0.86,-0.85,-0.85,-0.84,-0.84,-0.83,-0.83,-0.82,-0.82,-0.8,-0.8,-0.78,-0.77,-0.77,-0.75,-0.74,-0.73,-0.73,-0.72,-0.68,-0.68,-0.61,-0.58,-0.56,-0.45,-0.38,-0.38,-0.38,-0.25]},{"f":1,"es":"Vainilla","en":"Vanilla","real":-2.96,"ols":-2.623,"se":0.732,"q":[-2.942,-2.575,-2.367,-2.187,-1.913],"media":-2.39,"cambios":3,"base":2830.0,"costo":1500.0,"unid":1916,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.001,0.0,0.001,0.002,0.004,0.005,0.005,0.008,0.013,0.017,0.022,0.031,0.039,0.044,0.054,0.069,0.086,0.109,0.138,0.169,0.209,0.256,0.292,0.317,0.366,0.457,0.561,0.649,0.718,0.779,0.854,0.937,1.029,1.145,1.264,1.381,1.475,1.481,1.388,1.291,1.232,1.148,1.013,0.837,0.66,0.524,0.418,0.318,0.232,0.176,0.147,0.126,0.104,0.083,0.07,0.059,0.045,0.033,0.025,0.018,0.013,0.01,0.008,0.009,0.009,0.006,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-3.33,-3.11,-3.1,-3.09,-3.03,-3.0,-2.98,-2.92,-2.9,-2.88,-2.87,-2.87,-2.87,-2.86,-2.86,-2.85,-2.85,-2.84,-2.83,-2.81,-2.8,-2.79,-2.77,-2.76,-2.74,-2.74,-2.73,-2.72,-2.72,-2.71,-2.7,-2.7,-2.67,-2.67,-2.67,-2.66,-2.66,-2.66,-2.66,-2.66,-2.65,-2.65,-2.64,-2.62,-2.58,-2.58,-2.58,-2.56,-2.56,-2.54,-2.54,-2.53,-2.53,-2.53,-2.53,-2.53,-2.52,-2.52,-2.52,-2.52,-2.51,-2.51,-2.51,-2.5,-2.5,-2.5,-2.48,-2.47,-2.46,-2.45,-2.45,-2.45,-2.44,-2.44,-2.44,-2.44,-2.44,-2.44,-2.43,-2.42,-2.42,-2.41,-2.41,-2.4,-2.4,-2.39,-2.39,-2.38,-2.38,-2.38,-2.37,-2.37,-2.37,-2.37,-2.37,-2.36,-2.36,-2.35,-2.35,-2.34,-2.34,-2.33,-2.33,-2.31,-2.31,-2.31,-2.31,-2.3,-2.3,-2.3,-2.3,-2.29,-2.29,-2.29,-2.29,-2.28,-2.27,-2.27,-2.27,-2.27,-2.27,-2.26,-2.26,-2.25,-2.25,-2.24,-2.24,-2.24,-2.24,-2.23,-2.23,-2.23,-2.23,-2.22,-2.22,-2.22,-2.22,-2.22,-2.21,-2.21,-2.21,-2.21,-2.2,-2.19,-2.19,-2.19,-2.18,-2.18,-2.18,-2.18,-2.17,-2.16,-2.16,-2.16,-2.16,-2.15,-2.15,-2.15,-2.15,-2.14,-2.14,-2.13,-2.13,-2.13,-2.13,-2.13,-2.13,-2.13,-2.12,-2.11,-2.1,-2.1,-2.08,-2.08,-2.07,-2.07,-2.06,-2.06,-2.05,-2.05,-2.04,-2.04,-2.03,-2.03,-2.0,-2.0,-2.0,-1.98,-1.98,-1.98,-1.97,-1.97,-1.92,-1.86,-1.86,-1.79,-1.78,-1.72,-1.37,-1.33]},{"f":1,"es":"Chocolate","en":"Chocolate","real":-2.157,"ols":-2.44,"se":0.375,"q":[-2.815,-2.537,-2.365,-2.212,-1.986],"media":-2.379,"cambios":5,"base":5120.0,"costo":3330.0,"unid":2437,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.004,0.006,0.007,0.011,0.016,0.026,0.037,0.043,0.053,0.077,0.113,0.147,0.19,0.241,0.29,0.361,0.456,0.563,0.695,0.825,0.931,1.037,1.152,1.294,1.426,1.575,1.707,1.711,1.599,1.514,1.439,1.271,1.044,0.823,0.619,0.46,0.344,0.248,0.178,0.14,0.113,0.071,0.038,0.022,0.019,0.021,0.017,0.012,0.008,0.003,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-3.2,-3.14,-3.06,-3.02,-2.92,-2.9,-2.9,-2.89,-2.87,-2.85,-2.78,-2.78,-2.76,-2.74,-2.73,-2.73,-2.73,-2.72,-2.7,-2.69,-2.68,-2.67,-2.66,-2.66,-2.65,-2.63,-2.63,-2.63,-2.62,-2.62,-2.62,-2.61,-2.61,-2.6,-2.59,-2.59,-2.58,-2.58,-2.58,-2.58,-2.57,-2.57,-2.56,-2.55,-2.55,-2.55,-2.54,-2.53,-2.53,-2.53,-2.53,-2.53,-2.52,-2.52,-2.52,-2.52,-2.52,-2.51,-2.51,-2.5,-2.5,-2.49,-2.48,-2.48,-2.48,-2.48,-2.47,-2.47,-2.47,-2.46,-2.46,-2.45,-2.44,-2.44,-2.44,-2.43,-2.43,-2.43,-2.42,-2.42,-2.41,-2.4,-2.4,-2.4,-2.4,-2.39,-2.39,-2.39,-2.39,-2.38,-2.38,-2.38,-2.37,-2.37,-2.36,-2.36,-2.36,-2.36,-2.35,-2.35,-2.35,-2.35,-2.34,-2.34,-2.34,-2.33,-2.33,-2.33,-2.33,-2.33,-2.32,-2.32,-2.32,-2.31,-2.31,-2.31,-2.3,-2.3,-2.29,-2.28,-2.28,-2.28,-2.28,-2.28,-2.27,-2.26,-2.26,-2.26,-2.26,-2.26,-2.25,-2.25,-2.25,-2.25,-2.25,-2.25,-2.25,-2.24,-2.23,-2.23,-2.23,-2.23,-2.22,-2.22,-2.22,-2.22,-2.22,-2.21,-2.21,-2.21,-2.2,-2.2,-2.2,-2.2,-2.19,-2.18,-2.17,-2.17,-2.17,-2.16,-2.16,-2.16,-2.15,-2.15,-2.14,-2.13,-2.13,-2.13,-2.12,-2.12,-2.12,-2.11,-2.11,-2.11,-2.1,-2.09,-2.08,-2.08,-2.08,-2.08,-2.07,-2.06,-2.05,-2.05,-2.03,-2.03,-2.02,-2.01,-2.01,-2.0,-1.99,-1.99,-1.91,-1.91,-1.85,-1.81,-1.8,-1.8,-1.73,-1.54]},{"f":1,"es":"Avena","en":"Oat","real":-3.028,"ols":-2.505,"se":0.952,"q":[-2.943,-2.558,-2.348,-2.167,-1.856],"media":-2.37,"cambios":3,"base":5010.0,"costo":3250.0,"unid":830,"dens":[0.001,0.002,0.001,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.004,0.004,0.004,0.007,0.013,0.015,0.014,0.015,0.02,0.028,0.035,0.038,0.037,0.042,0.057,0.076,0.09,0.099,0.11,0.129,0.158,0.196,0.242,0.299,0.363,0.428,0.499,0.578,0.656,0.726,0.81,0.932,1.061,1.163,1.25,1.326,1.371,1.394,1.388,1.34,1.245,1.11,0.956,0.815,0.706,0.606,0.489,0.372,0.289,0.237,0.201,0.176,0.154,0.131,0.108,0.086,0.066,0.049,0.037,0.031,0.028,0.023,0.018,0.014,0.011,0.008,0.005,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-3.3,-3.28,-3.11,-3.11,-3.1,-3.1,-3.07,-2.98,-2.96,-2.89,-2.89,-2.86,-2.86,-2.85,-2.85,-2.83,-2.82,-2.82,-2.82,-2.82,-2.79,-2.79,-2.79,-2.78,-2.78,-2.78,-2.73,-2.73,-2.73,-2.73,-2.72,-2.72,-2.71,-2.7,-2.7,-2.7,-2.7,-2.69,-2.69,-2.69,-2.69,-2.68,-2.67,-2.67,-2.67,-2.66,-2.66,-2.64,-2.64,-2.63,-2.63,-2.62,-2.61,-2.61,-2.6,-2.6,-2.59,-2.58,-2.57,-2.56,-2.55,-2.55,-2.54,-2.53,-2.52,-2.52,-2.51,-2.51,-2.5,-2.49,-2.49,-2.49,-2.49,-2.48,-2.48,-2.48,-2.48,-2.48,-2.48,-2.46,-2.45,-2.44,-2.42,-2.42,-2.41,-2.4,-2.4,-2.4,-2.4,-2.4,-2.39,-2.39,-2.39,-2.38,-2.38,-2.38,-2.38,-2.38,-2.38,-2.38,-2.37,-2.37,-2.37,-2.37,-2.36,-2.36,-2.36,-2.36,-2.36,-2.36,-2.36,-2.35,-2.34,-2.34,-2.34,-2.34,-2.33,-2.32,-2.32,-2.32,-2.32,-2.32,-2.31,-2.3,-2.3,-2.29,-2.29,-2.27,-2.27,-2.26,-2.26,-2.26,-2.26,-2.25,-2.25,-2.25,-2.24,-2.24,-2.23,-2.23,-2.23,-2.23,-2.21,-2.21,-2.2,-2.19,-2.19,-2.19,-2.18,-2.17,-2.17,-2.17,-2.17,-2.17,-2.16,-2.16,-2.15,-2.15,-2.14,-2.13,-2.13,-2.13,-2.12,-2.1,-2.09,-2.09,-2.09,-2.08,-2.07,-2.07,-2.07,-2.07,-2.05,-2.05,-2.05,-2.04,-2.02,-2.02,-2.02,-2.01,-2.0,-2.0,-1.99,-1.98,-1.98,-1.97,-1.97,-1.95,-1.91,-1.86,-1.83,-1.81,-1.8,-1.77,-1.68,-1.68,-1.53,-1.48,-1.34,-1.28]},{"f":1,"es":"Integral","en":"Wholegrain","real":-2.456,"ols":-2.413,"se":0.26,"q":[-2.727,-2.506,-2.364,-2.232,-2.049],"media":-2.373,"cambios":9,"base":3840.0,"costo":2420.0,"unid":1567,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.004,0.009,0.008,0.009,0.014,0.018,0.027,0.054,0.084,0.112,0.173,0.235,0.333,0.461,0.621,0.804,0.989,1.149,1.338,1.583,1.803,1.863,1.926,1.962,1.834,1.689,1.496,1.255,0.955,0.722,0.512,0.309,0.212,0.15,0.106,0.075,0.052,0.029,0.015,0.004,0.001,0.002,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.87,-2.83,-2.8,-2.78,-2.76,-2.75,-2.74,-2.72,-2.71,-2.71,-2.71,-2.68,-2.68,-2.65,-2.64,-2.64,-2.64,-2.63,-2.62,-2.62,-2.61,-2.61,-2.61,-2.6,-2.6,-2.6,-2.58,-2.58,-2.58,-2.58,-2.57,-2.56,-2.56,-2.56,-2.56,-2.55,-2.55,-2.54,-2.54,-2.54,-2.54,-2.52,-2.52,-2.51,-2.51,-2.51,-2.49,-2.49,-2.49,-2.48,-2.47,-2.46,-2.46,-2.46,-2.46,-2.46,-2.45,-2.45,-2.44,-2.44,-2.44,-2.44,-2.44,-2.44,-2.44,-2.43,-2.43,-2.43,-2.42,-2.42,-2.42,-2.41,-2.41,-2.4,-2.4,-2.4,-2.39,-2.39,-2.39,-2.39,-2.39,-2.39,-2.38,-2.38,-2.38,-2.38,-2.38,-2.37,-2.37,-2.37,-2.37,-2.37,-2.36,-2.36,-2.36,-2.36,-2.35,-2.35,-2.35,-2.35,-2.35,-2.35,-2.34,-2.33,-2.33,-2.33,-2.33,-2.32,-2.32,-2.32,-2.31,-2.31,-2.3,-2.3,-2.3,-2.3,-2.3,-2.28,-2.28,-2.28,-2.28,-2.28,-2.28,-2.28,-2.27,-2.27,-2.27,-2.27,-2.26,-2.26,-2.26,-2.26,-2.25,-2.25,-2.25,-2.25,-2.25,-2.24,-2.24,-2.23,-2.23,-2.23,-2.23,-2.23,-2.23,-2.23,-2.23,-2.22,-2.22,-2.22,-2.22,-2.21,-2.21,-2.21,-2.21,-2.2,-2.19,-2.19,-2.19,-2.19,-2.18,-2.18,-2.18,-2.17,-2.17,-2.17,-2.17,-2.16,-2.16,-2.15,-2.15,-2.15,-2.15,-2.14,-2.14,-2.14,-2.14,-2.14,-2.13,-2.13,-2.13,-2.11,-2.11,-2.11,-2.1,-2.1,-2.09,-2.09,-2.08,-2.08,-2.08,-2.06,-2.05,-2.01,-1.99,-1.98,-1.97,-1.92,-1.86,-1.77]},{"f":1,"es":"Rellena","en":"Filled","real":-2.422,"ols":-3.506,"se":0.497,"q":[-3.263,-2.84,-2.577,-2.355,-2.128],"media":-2.62,"cambios":3,"base":3900.0,"costo":2280.0,"unid":1700,"dens":[0.002,0.002,0.002,0.002,0.003,0.006,0.01,0.014,0.017,0.021,0.023,0.022,0.022,0.027,0.04,0.058,0.072,0.081,0.089,0.099,0.116,0.147,0.19,0.23,0.263,0.288,0.317,0.361,0.42,0.481,0.539,0.603,0.681,0.756,0.794,0.806,0.831,0.888,0.966,1.039,1.091,1.111,1.111,1.129,1.153,1.152,1.13,1.085,1.001,0.886,0.748,0.598,0.46,0.341,0.245,0.166,0.102,0.059,0.036,0.025,0.018,0.011,0.005,0.002,0.001,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-3.67,-3.37,-3.35,-3.31,-3.28,-3.27,-3.26,-3.21,-3.18,-3.17,-3.16,-3.16,-3.16,-3.14,-3.13,-3.1,-3.1,-3.07,-3.06,-3.05,-3.03,-3.02,-2.98,-2.97,-2.96,-2.96,-2.95,-2.95,-2.95,-2.93,-2.91,-2.9,-2.9,-2.89,-2.88,-2.87,-2.87,-2.86,-2.85,-2.85,-2.84,-2.84,-2.83,-2.82,-2.82,-2.82,-2.82,-2.81,-2.81,-2.8,-2.79,-2.79,-2.78,-2.78,-2.77,-2.77,-2.77,-2.75,-2.74,-2.71,-2.7,-2.7,-2.7,-2.7,-2.69,-2.69,-2.68,-2.68,-2.67,-2.67,-2.67,-2.66,-2.66,-2.65,-2.65,-2.65,-2.64,-2.64,-2.63,-2.63,-2.62,-2.62,-2.61,-2.61,-2.61,-2.6,-2.6,-2.59,-2.59,-2.58,-2.58,-2.58,-2.57,-2.56,-2.56,-2.54,-2.54,-2.54,-2.53,-2.53,-2.52,-2.52,-2.52,-2.52,-2.51,-2.51,-2.5,-2.5,-2.5,-2.5,-2.5,-2.49,-2.48,-2.47,-2.47,-2.47,-2.47,-2.47,-2.46,-2.46,-2.46,-2.46,-2.45,-2.44,-2.44,-2.43,-2.42,-2.41,-2.4,-2.39,-2.38,-2.37,-2.37,-2.37,-2.36,-2.36,-2.36,-2.35,-2.34,-2.33,-2.32,-2.31,-2.31,-2.31,-2.31,-2.3,-2.3,-2.29,-2.29,-2.29,-2.29,-2.28,-2.28,-2.28,-2.27,-2.27,-2.26,-2.25,-2.25,-2.25,-2.25,-2.24,-2.24,-2.24,-2.22,-2.22,-2.22,-2.22,-2.21,-2.21,-2.2,-2.2,-2.2,-2.17,-2.16,-2.16,-2.15,-2.14,-2.14,-2.13,-2.13,-2.12,-2.12,-2.12,-2.12,-2.12,-2.11,-2.11,-2.1,-2.1,-2.08,-2.07,-2.07,-2.05,-2.04,-2.01,-1.98,-1.97,-1.89,-1.89]},{"f":1,"es":"Sal marina","en":"Sea salt","real":-1.946,"ols":-1.949,"se":0.2,"q":[-2.409,-2.238,-2.12,-1.993,-1.8],"media":-2.114,"cambios":5,"base":4520.0,"costo":2800.0,"unid":772,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.004,0.005,0.004,0.009,0.011,0.012,0.018,0.045,0.076,0.146,0.291,0.491,0.664,0.985,1.278,1.417,1.734,2.028,2.112,2.146,2.036,1.926,1.793,1.467,1.138,0.92,0.69,0.538,0.409,0.257,0.169,0.104,0.045,0.019,0.009,0.003,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.64,-2.64,-2.57,-2.49,-2.48,-2.47,-2.45,-2.45,-2.45,-2.44,-2.42,-2.4,-2.38,-2.38,-2.38,-2.38,-2.37,-2.37,-2.36,-2.33,-2.33,-2.32,-2.32,-2.32,-2.3,-2.3,-2.29,-2.28,-2.28,-2.28,-2.28,-2.28,-2.27,-2.27,-2.27,-2.27,-2.27,-2.27,-2.27,-2.27,-2.26,-2.26,-2.25,-2.25,-2.25,-2.25,-2.24,-2.24,-2.24,-2.23,-2.23,-2.23,-2.23,-2.22,-2.22,-2.22,-2.21,-2.21,-2.2,-2.2,-2.2,-2.19,-2.19,-2.19,-2.19,-2.19,-2.18,-2.18,-2.18,-2.18,-2.18,-2.18,-2.17,-2.17,-2.17,-2.17,-2.16,-2.16,-2.16,-2.15,-2.15,-2.15,-2.14,-2.14,-2.14,-2.13,-2.13,-2.13,-2.13,-2.12,-2.12,-2.12,-2.11,-2.11,-2.11,-2.1,-2.1,-2.1,-2.1,-2.1,-2.09,-2.09,-2.09,-2.08,-2.07,-2.07,-2.07,-2.07,-2.07,-2.07,-2.06,-2.06,-2.06,-2.05,-2.05,-2.04,-2.04,-2.04,-2.04,-2.04,-2.04,-2.04,-2.04,-2.03,-2.03,-2.03,-2.03,-2.02,-2.02,-2.02,-2.02,-2.02,-2.02,-2.02,-2.01,-2.01,-2.01,-2.01,-2.01,-2.0,-2.0,-1.99,-1.99,-1.99,-1.99,-1.99,-1.98,-1.98,-1.98,-1.98,-1.98,-1.97,-1.97,-1.96,-1.96,-1.95,-1.95,-1.94,-1.94,-1.93,-1.93,-1.93,-1.93,-1.93,-1.93,-1.92,-1.91,-1.9,-1.89,-1.89,-1.89,-1.89,-1.88,-1.87,-1.86,-1.86,-1.86,-1.86,-1.85,-1.85,-1.84,-1.84,-1.84,-1.84,-1.83,-1.83,-1.82,-1.81,-1.8,-1.8,-1.79,-1.79,-1.79,-1.75,-1.74,-1.73,-1.7,-1.66,-1.65,-1.65]},{"f":2,"es":"Naranja 1 L","en":"Orange 1 L","real":-1.576,"ols":-7.79,"se":4.16,"q":[-2.362,-1.883,-1.631,-1.386,-1.009],"media":-1.646,"cambios":2,"base":2880.0,"costo":1740.0,"unid":419,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.004,0.004,0.003,0.002,0.001,0.002,0.002,0.003,0.002,0.002,0.003,0.005,0.007,0.008,0.009,0.011,0.014,0.016,0.018,0.021,0.026,0.03,0.033,0.037,0.043,0.051,0.057,0.063,0.073,0.091,0.113,0.135,0.156,0.176,0.194,0.208,0.223,0.246,0.276,0.312,0.355,0.408,0.473,0.551,0.632,0.707,0.785,0.874,0.964,1.03,1.061,1.059,1.04,1.032,1.045,1.054,1.027,0.966,0.894,0.825,0.757,0.69,0.628,0.567,0.497,0.422,0.349,0.287,0.237,0.197,0.165,0.141,0.119,0.096,0.072,0.053,0.042,0.036,0.032,0.028,0.024,0.018,0.014,0.01,0.008,0.006,0.004,0.003,0.004,0.004,0.004,0.004,0.003,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.001,0.001,0.0,0.0,0.001,0.001,0.001],"m":[-2.87,-2.46,-2.43,-2.42,-2.41,-2.36,-2.34,-2.3,-2.26,-2.23,-2.23,-2.2,-2.19,-2.19,-2.19,-2.18,-2.16,-2.14,-2.12,-2.09,-2.05,-2.05,-2.05,-2.03,-2.01,-2.01,-2.0,-1.99,-1.99,-1.98,-1.95,-1.95,-1.94,-1.94,-1.92,-1.92,-1.91,-1.91,-1.91,-1.89,-1.88,-1.88,-1.88,-1.88,-1.86,-1.86,-1.85,-1.85,-1.84,-1.84,-1.83,-1.83,-1.83,-1.82,-1.81,-1.8,-1.8,-1.79,-1.79,-1.77,-1.77,-1.76,-1.76,-1.75,-1.75,-1.75,-1.75,-1.74,-1.74,-1.74,-1.74,-1.73,-1.72,-1.72,-1.71,-1.71,-1.71,-1.7,-1.7,-1.7,-1.69,-1.67,-1.67,-1.65,-1.65,-1.64,-1.63,-1.63,-1.62,-1.61,-1.61,-1.61,-1.61,-1.61,-1.61,-1.6,-1.6,-1.6,-1.6,-1.59,-1.58,-1.58,-1.56,-1.56,-1.55,-1.54,-1.54,-1.54,-1.53,-1.53,-1.53,-1.52,-1.52,-1.52,-1.51,-1.51,-1.5,-1.49,-1.48,-1.48,-1.47,-1.47,-1.46,-1.46,-1.45,-1.45,-1.43,-1.43,-1.43,-1.42,-1.42,-1.41,-1.41,-1.4,-1.4,-1.4,-1.39,-1.39,-1.39,-1.38,-1.38,-1.38,-1.37,-1.36,-1.36,-1.36,-1.36,-1.35,-1.35,-1.34,-1.33,-1.33,-1.33,-1.33,-1.32,-1.32,-1.32,-1.32,-1.32,-1.31,-1.29,-1.29,-1.28,-1.27,-1.25,-1.24,-1.23,-1.22,-1.22,-1.21,-1.2,-1.2,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.17,-1.16,-1.16,-1.15,-1.14,-1.14,-1.13,-1.13,-1.13,-1.13,-1.12,-1.09,-1.08,-1.03,-0.98,-0.98,-0.97,-0.95,-0.85,-0.74,-0.33,-0.33]},{"f":2,"es":"Mora 1 L","en":"Blackberry 1 L","real":-1.676,"ols":-1.474,"se":0.246,"q":[-1.894,-1.686,-1.537,-1.387,-1.174],"media":-1.536,"cambios":9,"base":2790.0,"costo":1840.0,"unid":419,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.002,0.001,0.002,0.004,0.009,0.016,0.038,0.074,0.107,0.151,0.203,0.287,0.386,0.509,0.679,0.92,1.112,1.271,1.474,1.622,1.689,1.701,1.702,1.696,1.672,1.521,1.313,1.122,0.927,0.756,0.613,0.487,0.337,0.218,0.138,0.091,0.064,0.041,0.018,0.009,0.005,0.003,0.001,0.001,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.21,-2.09,-2.06,-2.05,-2.03,-2.0,-1.95,-1.94,-1.92,-1.92,-1.9,-1.9,-1.88,-1.87,-1.87,-1.85,-1.84,-1.84,-1.83,-1.82,-1.82,-1.81,-1.81,-1.81,-1.81,-1.81,-1.8,-1.8,-1.79,-1.79,-1.78,-1.77,-1.76,-1.76,-1.75,-1.75,-1.75,-1.74,-1.74,-1.74,-1.74,-1.74,-1.73,-1.73,-1.73,-1.71,-1.71,-1.71,-1.69,-1.69,-1.68,-1.68,-1.68,-1.68,-1.68,-1.68,-1.67,-1.67,-1.67,-1.67,-1.67,-1.67,-1.66,-1.64,-1.64,-1.63,-1.63,-1.62,-1.62,-1.62,-1.62,-1.62,-1.61,-1.61,-1.6,-1.6,-1.6,-1.6,-1.6,-1.6,-1.59,-1.59,-1.59,-1.59,-1.59,-1.58,-1.57,-1.57,-1.57,-1.54,-1.54,-1.54,-1.54,-1.54,-1.54,-1.54,-1.53,-1.53,-1.53,-1.52,-1.52,-1.52,-1.51,-1.51,-1.51,-1.51,-1.51,-1.51,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.49,-1.49,-1.49,-1.49,-1.48,-1.48,-1.48,-1.47,-1.47,-1.47,-1.47,-1.47,-1.46,-1.46,-1.46,-1.46,-1.45,-1.45,-1.45,-1.45,-1.44,-1.44,-1.44,-1.44,-1.43,-1.43,-1.42,-1.42,-1.42,-1.41,-1.41,-1.41,-1.41,-1.4,-1.4,-1.4,-1.4,-1.4,-1.4,-1.4,-1.39,-1.39,-1.38,-1.38,-1.38,-1.38,-1.37,-1.37,-1.37,-1.36,-1.36,-1.36,-1.36,-1.36,-1.36,-1.35,-1.35,-1.35,-1.34,-1.34,-1.34,-1.32,-1.32,-1.32,-1.31,-1.29,-1.29,-1.28,-1.27,-1.26,-1.25,-1.25,-1.25,-1.24,-1.24,-1.23,-1.22,-1.2,-1.2,-1.18,-1.17,-1.14,-1.13,-1.13,-1.11,-1.11]},{"f":2,"es":"Mango 1 L","en":"Mango 1 L","real":-2.424,"ols":-1.868,"se":0.58,"q":[-2.231,-1.866,-1.65,-1.433,-1.128],"media":-1.658,"cambios":2,"base":6620.0,"costo":3800.0,"unid":960,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.001,0.001,0.0,0.0,0.0,0.002,0.006,0.011,0.014,0.016,0.018,0.021,0.024,0.028,0.034,0.05,0.071,0.09,0.111,0.138,0.162,0.179,0.2,0.238,0.293,0.352,0.402,0.44,0.484,0.565,0.678,0.793,0.902,1.01,1.098,1.152,1.21,1.266,1.265,1.213,1.163,1.125,1.087,1.051,0.997,0.905,0.792,0.675,0.552,0.437,0.352,0.298,0.249,0.194,0.141,0.104,0.081,0.064,0.047,0.035,0.029,0.025,0.018,0.011,0.006,0.003,0.003,0.003,0.003,0.002,0.002,0.002,0.001,0.002,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.62,-2.54,-2.53,-2.53,-2.51,-2.5,-2.49,-2.4,-2.39,-2.36,-2.3,-2.28,-2.26,-2.25,-2.22,-2.21,-2.2,-2.19,-2.18,-2.17,-2.17,-2.16,-2.11,-2.1,-2.1,-2.1,-2.1,-2.09,-2.08,-2.08,-2.06,-2.05,-2.04,-2.03,-2.01,-1.99,-1.99,-1.99,-1.99,-1.98,-1.97,-1.97,-1.96,-1.96,-1.94,-1.91,-1.89,-1.88,-1.88,-1.87,-1.87,-1.86,-1.86,-1.85,-1.85,-1.85,-1.85,-1.84,-1.84,-1.83,-1.82,-1.82,-1.82,-1.82,-1.82,-1.8,-1.8,-1.79,-1.78,-1.78,-1.77,-1.77,-1.77,-1.76,-1.76,-1.76,-1.76,-1.75,-1.75,-1.74,-1.74,-1.74,-1.74,-1.73,-1.73,-1.73,-1.73,-1.73,-1.72,-1.72,-1.71,-1.71,-1.71,-1.7,-1.7,-1.7,-1.69,-1.69,-1.69,-1.69,-1.68,-1.68,-1.67,-1.67,-1.67,-1.66,-1.66,-1.66,-1.66,-1.63,-1.63,-1.63,-1.62,-1.62,-1.61,-1.61,-1.6,-1.6,-1.6,-1.6,-1.59,-1.59,-1.58,-1.58,-1.58,-1.58,-1.57,-1.56,-1.55,-1.55,-1.54,-1.54,-1.54,-1.53,-1.53,-1.52,-1.52,-1.52,-1.51,-1.5,-1.5,-1.5,-1.5,-1.49,-1.48,-1.48,-1.46,-1.46,-1.45,-1.45,-1.45,-1.45,-1.45,-1.44,-1.44,-1.43,-1.43,-1.43,-1.43,-1.42,-1.41,-1.4,-1.4,-1.4,-1.39,-1.37,-1.37,-1.37,-1.37,-1.36,-1.36,-1.35,-1.34,-1.34,-1.34,-1.32,-1.32,-1.31,-1.3,-1.29,-1.28,-1.26,-1.26,-1.26,-1.25,-1.25,-1.21,-1.21,-1.18,-1.16,-1.16,-1.14,-1.14,-1.12,-1.09,-0.97,-0.95,-0.94,-0.93,-0.86]},{"f":2,"es":"Naranja 200 ml","en":"Orange 200 ml","real":-1.344,"ols":-2.562,"se":3.091,"q":[-2.31,-1.858,-1.614,-1.373,-0.97],"media":-1.624,"cambios":2,"base":4530.0,"costo":2640.0,"unid":2447,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.004,0.004,0.003,0.003,0.002,0.002,0.002,0.002,0.002,0.003,0.005,0.006,0.007,0.009,0.01,0.011,0.013,0.017,0.02,0.023,0.027,0.031,0.035,0.041,0.05,0.061,0.072,0.081,0.09,0.101,0.118,0.142,0.169,0.201,0.238,0.277,0.313,0.344,0.381,0.433,0.497,0.558,0.608,0.656,0.718,0.8,0.886,0.966,1.043,1.112,1.148,1.143,1.107,1.054,1.002,0.959,0.916,0.856,0.77,0.669,0.575,0.504,0.452,0.403,0.35,0.301,0.259,0.222,0.185,0.152,0.127,0.109,0.094,0.08,0.067,0.055,0.044,0.035,0.029,0.025,0.02,0.016,0.014,0.012,0.009,0.005,0.003,0.002,0.003,0.004,0.005,0.004,0.002,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0],"m":[-3.61,-2.58,-2.46,-2.38,-2.33,-2.3,-2.25,-2.24,-2.24,-2.23,-2.19,-2.18,-2.18,-2.16,-2.16,-2.12,-2.1,-2.04,-2.02,-2.01,-1.99,-1.98,-1.97,-1.97,-1.96,-1.95,-1.95,-1.95,-1.94,-1.94,-1.94,-1.93,-1.92,-1.91,-1.9,-1.89,-1.89,-1.89,-1.89,-1.88,-1.87,-1.86,-1.86,-1.85,-1.83,-1.83,-1.82,-1.82,-1.82,-1.82,-1.81,-1.81,-1.81,-1.8,-1.8,-1.79,-1.79,-1.79,-1.79,-1.78,-1.78,-1.78,-1.77,-1.76,-1.76,-1.75,-1.75,-1.75,-1.74,-1.73,-1.73,-1.73,-1.72,-1.71,-1.71,-1.7,-1.7,-1.7,-1.69,-1.68,-1.68,-1.68,-1.68,-1.67,-1.67,-1.67,-1.66,-1.66,-1.66,-1.66,-1.65,-1.65,-1.65,-1.64,-1.64,-1.64,-1.63,-1.63,-1.63,-1.63,-1.63,-1.62,-1.62,-1.61,-1.61,-1.61,-1.6,-1.6,-1.59,-1.58,-1.57,-1.56,-1.56,-1.55,-1.55,-1.55,-1.55,-1.55,-1.54,-1.54,-1.53,-1.51,-1.5,-1.5,-1.5,-1.49,-1.49,-1.48,-1.47,-1.47,-1.46,-1.46,-1.46,-1.45,-1.45,-1.44,-1.44,-1.43,-1.43,-1.43,-1.43,-1.43,-1.42,-1.41,-1.41,-1.41,-1.41,-1.4,-1.39,-1.38,-1.38,-1.37,-1.37,-1.37,-1.37,-1.36,-1.35,-1.35,-1.35,-1.35,-1.33,-1.33,-1.32,-1.3,-1.3,-1.29,-1.28,-1.28,-1.27,-1.26,-1.26,-1.25,-1.25,-1.23,-1.21,-1.2,-1.19,-1.18,-1.17,-1.11,-1.11,-1.1,-1.1,-1.1,-1.1,-1.09,-1.08,-1.08,-1.06,-1.01,-1.0,-1.0,-1.0,-0.92,-0.92,-0.88,-0.8,-0.77,-0.69,0.17]},{"f":2,"es":"Mora 200 ml","en":"Blackberry 200 ml","real":-1.696,"ols":-2.495,"se":2.547,"q":[-2.31,-1.868,-1.619,-1.374,-0.991],"media":-1.629,"cambios":2,"base":5740.0,"costo":3720.0,"unid":1751,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.001,0.001,0.002,0.002,0.002,0.002,0.002,0.003,0.004,0.005,0.006,0.008,0.01,0.012,0.012,0.013,0.015,0.018,0.022,0.025,0.027,0.027,0.027,0.031,0.041,0.055,0.07,0.079,0.085,0.095,0.116,0.148,0.179,0.203,0.223,0.248,0.287,0.34,0.395,0.446,0.498,0.559,0.627,0.696,0.762,0.833,0.916,1.0,1.069,1.107,1.114,1.102,1.075,1.033,0.982,0.932,0.889,0.841,0.776,0.695,0.611,0.536,0.476,0.422,0.367,0.307,0.248,0.202,0.169,0.144,0.121,0.102,0.085,0.069,0.056,0.046,0.039,0.032,0.026,0.02,0.016,0.014,0.013,0.013,0.013,0.013,0.012,0.009,0.006,0.004,0.002,0.001,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.72,-2.6,-2.57,-2.54,-2.51,-2.41,-2.34,-2.32,-2.3,-2.3,-2.29,-2.28,-2.22,-2.21,-2.2,-2.18,-2.17,-2.15,-2.11,-2.09,-2.08,-2.08,-2.07,-2.07,-2.05,-2.05,-2.05,-2.05,-2.03,-2.02,-2.02,-2.02,-2.0,-2.0,-1.99,-1.99,-1.98,-1.96,-1.95,-1.93,-1.93,-1.93,-1.92,-1.91,-1.91,-1.91,-1.91,-1.9,-1.89,-1.88,-1.88,-1.88,-1.87,-1.86,-1.86,-1.85,-1.84,-1.84,-1.82,-1.82,-1.81,-1.8,-1.8,-1.79,-1.79,-1.79,-1.78,-1.78,-1.78,-1.75,-1.74,-1.74,-1.74,-1.74,-1.73,-1.73,-1.72,-1.72,-1.72,-1.71,-1.71,-1.69,-1.69,-1.68,-1.68,-1.67,-1.67,-1.67,-1.66,-1.66,-1.65,-1.64,-1.64,-1.64,-1.64,-1.63,-1.63,-1.61,-1.61,-1.61,-1.61,-1.6,-1.6,-1.59,-1.59,-1.59,-1.58,-1.58,-1.58,-1.58,-1.58,-1.57,-1.56,-1.55,-1.55,-1.54,-1.53,-1.52,-1.52,-1.52,-1.52,-1.51,-1.51,-1.51,-1.49,-1.49,-1.48,-1.47,-1.47,-1.46,-1.46,-1.45,-1.44,-1.43,-1.43,-1.43,-1.43,-1.42,-1.42,-1.41,-1.41,-1.41,-1.4,-1.4,-1.39,-1.39,-1.39,-1.37,-1.37,-1.36,-1.36,-1.36,-1.35,-1.35,-1.35,-1.35,-1.33,-1.33,-1.32,-1.32,-1.31,-1.29,-1.29,-1.29,-1.27,-1.27,-1.27,-1.26,-1.25,-1.25,-1.24,-1.24,-1.23,-1.23,-1.22,-1.2,-1.19,-1.18,-1.17,-1.17,-1.16,-1.14,-1.13,-1.11,-1.09,-1.09,-1.08,-1.05,-1.03,-0.96,-0.95,-0.95,-0.9,-0.7,-0.59,-0.51,-0.5,-0.38,-0.33,-0.22]},{"f":2,"es":"Sin azúcar","en":"Sugar-free","real":-1.897,"ols":-1.622,"se":0.722,"q":[-2.207,-1.829,-1.609,-1.386,-1.044],"media":-1.613,"cambios":3,"base":5280.0,"costo":3550.0,"unid":838,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.002,0.001,0.0,0.001,0.001,0.002,0.002,0.004,0.008,0.013,0.017,0.019,0.022,0.027,0.033,0.038,0.048,0.063,0.08,0.099,0.115,0.126,0.143,0.176,0.223,0.271,0.315,0.359,0.412,0.476,0.541,0.603,0.675,0.77,0.874,0.964,1.05,1.153,1.246,1.282,1.255,1.189,1.117,1.063,1.023,0.967,0.881,0.781,0.688,0.602,0.512,0.429,0.37,0.325,0.28,0.24,0.206,0.17,0.131,0.102,0.084,0.07,0.058,0.049,0.04,0.03,0.018,0.01,0.007,0.006,0.005,0.005,0.006,0.008,0.007,0.005,0.003,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.38,-2.32,-2.3,-2.28,-2.26,-2.25,-2.24,-2.2,-2.19,-2.17,-2.15,-2.15,-2.13,-2.13,-2.11,-2.1,-2.07,-2.06,-2.06,-2.06,-2.05,-2.05,-2.04,-2.04,-2.03,-2.03,-2.02,-2.01,-2.0,-1.99,-1.99,-1.99,-1.96,-1.96,-1.93,-1.93,-1.92,-1.9,-1.9,-1.88,-1.88,-1.87,-1.86,-1.86,-1.86,-1.86,-1.84,-1.83,-1.83,-1.83,-1.82,-1.82,-1.82,-1.81,-1.81,-1.81,-1.8,-1.8,-1.79,-1.77,-1.76,-1.76,-1.75,-1.75,-1.74,-1.74,-1.74,-1.74,-1.74,-1.73,-1.73,-1.72,-1.72,-1.71,-1.71,-1.7,-1.7,-1.69,-1.69,-1.68,-1.68,-1.66,-1.66,-1.66,-1.66,-1.65,-1.65,-1.65,-1.65,-1.65,-1.65,-1.65,-1.63,-1.63,-1.62,-1.62,-1.62,-1.61,-1.6,-1.6,-1.6,-1.59,-1.59,-1.59,-1.59,-1.59,-1.58,-1.58,-1.57,-1.57,-1.57,-1.57,-1.56,-1.56,-1.56,-1.55,-1.55,-1.54,-1.54,-1.53,-1.53,-1.53,-1.52,-1.52,-1.52,-1.51,-1.51,-1.5,-1.5,-1.5,-1.5,-1.49,-1.49,-1.48,-1.47,-1.47,-1.47,-1.46,-1.46,-1.46,-1.45,-1.44,-1.44,-1.44,-1.44,-1.43,-1.43,-1.43,-1.43,-1.42,-1.42,-1.41,-1.39,-1.38,-1.37,-1.37,-1.35,-1.35,-1.35,-1.34,-1.34,-1.33,-1.33,-1.33,-1.33,-1.33,-1.31,-1.29,-1.28,-1.27,-1.26,-1.24,-1.23,-1.22,-1.21,-1.2,-1.19,-1.18,-1.16,-1.16,-1.14,-1.13,-1.12,-1.12,-1.1,-1.09,-1.08,-1.08,-1.06,-1.02,-0.95,-0.95,-0.92,-0.9,-0.89,-0.88,-0.84,-0.82,-0.76,-0.68]},{"f":3,"es":"Polvo 1 kg","en":"Powder 1 kg","real":-1.167,"ols":-1.129,"se":0.189,"q":[-1.397,-1.229,-1.117,-1.003,-0.847],"media":-1.118,"cambios":3,"base":18940.0,"costo":9890.0,"unid":2206,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.003,0.002,0.004,0.011,0.02,0.045,0.083,0.128,0.272,0.391,0.587,0.826,1.168,1.453,1.732,2.079,2.358,2.363,2.297,2.172,1.943,1.539,1.131,0.898,0.625,0.357,0.225,0.138,0.07,0.041,0.02,0.009,0.007,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-1.66,-1.52,-1.47,-1.47,-1.46,-1.45,-1.45,-1.44,-1.43,-1.42,-1.41,-1.39,-1.39,-1.38,-1.38,-1.38,-1.36,-1.35,-1.35,-1.33,-1.33,-1.33,-1.32,-1.32,-1.32,-1.31,-1.31,-1.29,-1.29,-1.29,-1.28,-1.28,-1.28,-1.28,-1.28,-1.27,-1.27,-1.27,-1.27,-1.27,-1.26,-1.26,-1.25,-1.24,-1.23,-1.23,-1.22,-1.22,-1.22,-1.21,-1.21,-1.21,-1.21,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.19,-1.19,-1.18,-1.18,-1.18,-1.18,-1.18,-1.17,-1.17,-1.17,-1.17,-1.17,-1.16,-1.16,-1.16,-1.16,-1.16,-1.16,-1.15,-1.15,-1.15,-1.15,-1.15,-1.14,-1.14,-1.14,-1.14,-1.14,-1.13,-1.13,-1.12,-1.12,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.11,-1.1,-1.09,-1.09,-1.08,-1.07,-1.07,-1.07,-1.07,-1.07,-1.06,-1.06,-1.06,-1.06,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.04,-1.03,-1.03,-1.03,-1.03,-1.03,-1.02,-1.02,-1.02,-1.01,-1.01,-1.01,-1.01,-1.01,-1.01,-1.01,-1.01,-1.0,-1.0,-1.0,-1.0,-0.99,-0.99,-0.99,-0.98,-0.98,-0.97,-0.97,-0.97,-0.96,-0.96,-0.96,-0.96,-0.96,-0.95,-0.94,-0.94,-0.93,-0.93,-0.93,-0.92,-0.92,-0.92,-0.91,-0.91,-0.91,-0.9,-0.9,-0.9,-0.9,-0.9,-0.89,-0.89,-0.89,-0.89,-0.89,-0.87,-0.86,-0.86,-0.85,-0.85,-0.85,-0.84,-0.84,-0.84,-0.83,-0.82,-0.82,-0.82,-0.82,-0.79,-0.75,-0.73,-0.71]},{"f":3,"es":"Polvo 3 kg","en":"Powder 3 kg","real":-1.936,"ols":-2.257,"se":0.804,"q":[-1.89,-1.452,-1.214,-1.017,-0.753],"media":-1.254,"cambios":3,"base":15450.0,"costo":9000.0,"unid":417,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.003,0.002,0.001,0.003,0.006,0.008,0.008,0.007,0.007,0.009,0.011,0.012,0.012,0.012,0.017,0.022,0.028,0.035,0.043,0.051,0.06,0.074,0.088,0.1,0.116,0.14,0.166,0.191,0.215,0.247,0.284,0.323,0.374,0.443,0.514,0.574,0.63,0.683,0.73,0.792,0.892,1.007,1.103,1.176,1.226,1.258,1.286,1.297,1.264,1.181,1.061,0.932,0.819,0.718,0.615,0.51,0.412,0.324,0.245,0.181,0.13,0.087,0.058,0.042,0.032,0.023,0.015,0.011,0.009,0.008,0.006,0.005,0.003,0.002,0.001,0.002,0.001,0.001,0.001,0.002,0.003,0.003,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.32,-2.12,-2.03,-2.03,-2.01,-1.97,-1.9,-1.87,-1.86,-1.82,-1.78,-1.77,-1.76,-1.73,-1.71,-1.71,-1.69,-1.69,-1.68,-1.68,-1.67,-1.67,-1.66,-1.59,-1.59,-1.56,-1.55,-1.55,-1.54,-1.54,-1.52,-1.52,-1.51,-1.51,-1.51,-1.51,-1.5,-1.49,-1.49,-1.49,-1.48,-1.48,-1.47,-1.47,-1.47,-1.46,-1.45,-1.45,-1.44,-1.43,-1.42,-1.41,-1.41,-1.4,-1.4,-1.39,-1.39,-1.39,-1.38,-1.38,-1.37,-1.37,-1.37,-1.36,-1.35,-1.35,-1.34,-1.34,-1.33,-1.33,-1.32,-1.32,-1.32,-1.32,-1.32,-1.31,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3,-1.29,-1.28,-1.28,-1.27,-1.27,-1.27,-1.26,-1.26,-1.24,-1.24,-1.23,-1.23,-1.22,-1.22,-1.22,-1.22,-1.21,-1.21,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.18,-1.17,-1.17,-1.17,-1.17,-1.16,-1.16,-1.15,-1.15,-1.15,-1.14,-1.14,-1.13,-1.13,-1.12,-1.12,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.1,-1.09,-1.08,-1.08,-1.08,-1.08,-1.08,-1.07,-1.07,-1.06,-1.06,-1.06,-1.05,-1.05,-1.04,-1.04,-1.04,-1.04,-1.04,-1.04,-1.04,-1.03,-1.03,-1.03,-1.03,-1.02,-1.02,-1.02,-1.01,-1.01,-1.0,-0.99,-0.99,-0.97,-0.96,-0.96,-0.95,-0.95,-0.94,-0.93,-0.93,-0.93,-0.91,-0.91,-0.89,-0.89,-0.89,-0.89,-0.88,-0.88,-0.88,-0.87,-0.86,-0.84,-0.82,-0.81,-0.81,-0.79,-0.79,-0.76,-0.73,-0.72,-0.72,-0.65,-0.63,-0.61,-0.6,-0.44,-0.17]},{"f":3,"es":"Líquido 1 L","en":"Liquid 1 L","real":-1.608,"ols":-1.371,"se":0.615,"q":[-1.697,-1.347,-1.144,-0.963,-0.697],"media":-1.164,"cambios":3,"base":17170.0,"costo":10550.0,"unid":1441,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.002,0.001,0.003,0.005,0.009,0.011,0.01,0.01,0.017,0.028,0.034,0.038,0.044,0.056,0.073,0.095,0.113,0.128,0.152,0.194,0.241,0.282,0.326,0.378,0.441,0.535,0.666,0.813,0.927,0.982,1.02,1.098,1.203,1.301,1.372,1.418,1.432,1.381,1.279,1.186,1.089,0.935,0.755,0.613,0.516,0.425,0.333,0.26,0.2,0.145,0.11,0.088,0.062,0.043,0.037,0.033,0.022,0.011,0.005,0.003,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.001,0.0,0.0,0.0,0.0],"m":[-2.09,-1.95,-1.93,-1.9,-1.87,-1.82,-1.82,-1.81,-1.75,-1.74,-1.74,-1.72,-1.7,-1.67,-1.67,-1.62,-1.58,-1.58,-1.58,-1.56,-1.54,-1.53,-1.53,-1.53,-1.52,-1.51,-1.49,-1.48,-1.48,-1.47,-1.46,-1.45,-1.45,-1.45,-1.44,-1.44,-1.44,-1.43,-1.42,-1.42,-1.42,-1.41,-1.39,-1.39,-1.38,-1.38,-1.38,-1.38,-1.37,-1.37,-1.36,-1.36,-1.32,-1.32,-1.3,-1.3,-1.29,-1.29,-1.29,-1.29,-1.28,-1.28,-1.27,-1.27,-1.27,-1.26,-1.26,-1.26,-1.25,-1.24,-1.24,-1.24,-1.24,-1.23,-1.23,-1.23,-1.23,-1.22,-1.21,-1.21,-1.21,-1.2,-1.2,-1.19,-1.18,-1.18,-1.18,-1.17,-1.17,-1.17,-1.16,-1.15,-1.15,-1.15,-1.15,-1.15,-1.14,-1.14,-1.14,-1.13,-1.13,-1.13,-1.13,-1.13,-1.12,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.1,-1.09,-1.09,-1.09,-1.09,-1.09,-1.08,-1.08,-1.08,-1.08,-1.07,-1.07,-1.06,-1.06,-1.06,-1.06,-1.05,-1.05,-1.04,-1.04,-1.04,-1.04,-1.04,-1.04,-1.04,-1.04,-1.03,-1.02,-1.01,-1.01,-1.01,-1.0,-0.99,-0.98,-0.96,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.95,-0.94,-0.93,-0.92,-0.91,-0.9,-0.9,-0.9,-0.89,-0.89,-0.88,-0.88,-0.87,-0.87,-0.86,-0.86,-0.86,-0.85,-0.84,-0.82,-0.82,-0.82,-0.81,-0.8,-0.79,-0.79,-0.78,-0.77,-0.76,-0.76,-0.73,-0.72,-0.71,-0.7,-0.7,-0.66,-0.61,-0.6,-0.58,-0.53,-0.49,-0.45,-0.31]},{"f":3,"es":"Líquido 3 L","en":"Liquid 3 L","real":-0.763,"ols":-0.944,"se":0.798,"q":[-1.646,-1.293,-1.093,-0.91,-0.593],"media":-1.105,"cambios":3,"base":10080.0,"costo":5640.0,"unid":1705,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.002,0.003,0.005,0.009,0.012,0.012,0.011,0.013,0.018,0.023,0.027,0.033,0.043,0.056,0.068,0.08,0.095,0.117,0.153,0.195,0.239,0.282,0.325,0.375,0.447,0.536,0.623,0.716,0.826,0.94,1.05,1.155,1.247,1.323,1.383,1.401,1.379,1.362,1.325,1.205,1.021,0.841,0.708,0.616,0.524,0.428,0.339,0.27,0.221,0.178,0.141,0.113,0.092,0.077,0.063,0.05,0.042,0.039,0.031,0.019,0.011,0.009,0.008,0.008,0.008,0.008,0.006,0.004,0.003,0.002,0.002,0.002,0.002,0.001,0.0,0.0,0.0,0.0],"m":[-2.14,-1.81,-1.75,-1.74,-1.74,-1.73,-1.72,-1.71,-1.7,-1.65,-1.65,-1.62,-1.6,-1.58,-1.56,-1.54,-1.53,-1.52,-1.49,-1.49,-1.47,-1.45,-1.44,-1.42,-1.41,-1.4,-1.4,-1.4,-1.39,-1.38,-1.38,-1.38,-1.35,-1.35,-1.35,-1.35,-1.35,-1.34,-1.34,-1.34,-1.33,-1.33,-1.32,-1.32,-1.32,-1.3,-1.3,-1.29,-1.29,-1.28,-1.28,-1.27,-1.27,-1.27,-1.26,-1.26,-1.26,-1.25,-1.25,-1.25,-1.24,-1.24,-1.24,-1.23,-1.22,-1.21,-1.21,-1.21,-1.21,-1.2,-1.2,-1.19,-1.19,-1.19,-1.19,-1.18,-1.18,-1.17,-1.16,-1.16,-1.16,-1.16,-1.15,-1.14,-1.14,-1.14,-1.14,-1.13,-1.13,-1.13,-1.12,-1.12,-1.12,-1.12,-1.11,-1.1,-1.09,-1.08,-1.08,-1.08,-1.08,-1.08,-1.07,-1.06,-1.05,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.03,-1.03,-1.03,-1.03,-1.02,-1.02,-1.02,-1.02,-1.02,-1.02,-1.02,-1.01,-1.01,-1.0,-1.0,-1.0,-0.99,-0.99,-0.98,-0.97,-0.97,-0.97,-0.97,-0.97,-0.95,-0.95,-0.95,-0.95,-0.94,-0.94,-0.94,-0.94,-0.94,-0.93,-0.93,-0.93,-0.93,-0.92,-0.92,-0.91,-0.91,-0.91,-0.91,-0.9,-0.9,-0.89,-0.89,-0.89,-0.88,-0.88,-0.87,-0.87,-0.87,-0.87,-0.86,-0.86,-0.84,-0.84,-0.84,-0.84,-0.82,-0.82,-0.81,-0.8,-0.8,-0.78,-0.78,-0.77,-0.76,-0.72,-0.72,-0.72,-0.7,-0.68,-0.68,-0.67,-0.65,-0.63,-0.62,-0.57,-0.56,-0.56,-0.5,-0.47,-0.47,-0.45,-0.39,-0.31,-0.3]},{"f":3,"es":"Ropa delicada","en":"Delicates","real":-1.087,"ols":-0.509,"se":0.268,"q":[-1.211,-1.003,-0.85,-0.678,-0.42],"media":-0.837,"cambios":3,"base":10810.0,"costo":6750.0,"unid":835,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.008,0.017,0.03,0.072,0.126,0.176,0.288,0.466,0.639,0.73,0.859,1.039,1.207,1.443,1.641,1.71,1.704,1.627,1.506,1.426,1.365,1.244,1.122,1.008,0.833,0.644,0.503,0.405,0.305,0.217,0.17,0.133,0.103,0.076,0.055,0.036,0.022,0.013,0.005,0.003,0.005,0.007,0.007,0.005,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-1.4,-1.35,-1.32,-1.29,-1.28,-1.25,-1.25,-1.24,-1.24,-1.24,-1.23,-1.22,-1.22,-1.21,-1.2,-1.2,-1.18,-1.17,-1.16,-1.15,-1.15,-1.14,-1.11,-1.11,-1.1,-1.09,-1.08,-1.08,-1.07,-1.07,-1.06,-1.06,-1.06,-1.05,-1.05,-1.05,-1.05,-1.05,-1.04,-1.04,-1.02,-1.02,-1.01,-1.01,-1.01,-1.01,-1.01,-1.01,-1.01,-1.0,-1.0,-0.99,-0.99,-0.98,-0.97,-0.97,-0.97,-0.97,-0.97,-0.96,-0.96,-0.96,-0.96,-0.96,-0.95,-0.94,-0.94,-0.94,-0.94,-0.93,-0.93,-0.93,-0.93,-0.93,-0.93,-0.93,-0.93,-0.92,-0.92,-0.92,-0.92,-0.91,-0.91,-0.91,-0.91,-0.9,-0.9,-0.9,-0.89,-0.89,-0.89,-0.89,-0.89,-0.89,-0.89,-0.89,-0.88,-0.87,-0.87,-0.86,-0.86,-0.86,-0.86,-0.85,-0.85,-0.84,-0.84,-0.84,-0.84,-0.83,-0.83,-0.83,-0.82,-0.82,-0.82,-0.82,-0.81,-0.81,-0.81,-0.8,-0.8,-0.8,-0.79,-0.79,-0.78,-0.78,-0.77,-0.77,-0.77,-0.77,-0.76,-0.76,-0.76,-0.75,-0.75,-0.75,-0.75,-0.75,-0.74,-0.74,-0.73,-0.73,-0.72,-0.72,-0.72,-0.72,-0.71,-0.71,-0.71,-0.7,-0.7,-0.69,-0.69,-0.69,-0.68,-0.68,-0.68,-0.68,-0.66,-0.65,-0.65,-0.64,-0.63,-0.63,-0.63,-0.63,-0.62,-0.62,-0.62,-0.62,-0.6,-0.59,-0.59,-0.59,-0.58,-0.58,-0.57,-0.57,-0.57,-0.57,-0.56,-0.54,-0.52,-0.5,-0.49,-0.49,-0.48,-0.47,-0.43,-0.42,-0.41,-0.4,-0.4,-0.38,-0.36,-0.33,-0.33,-0.2,-0.16,-0.08]},{"f":3,"es":"Barra","en":"Bar","real":-1.583,"ols":-1.657,"se":0.438,"q":[-1.797,-1.451,-1.24,-1.064,-0.841],"media":-1.269,"cambios":14,"base":9200.0,"costo":6140.0,"unid":2095,"dens":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.002,0.001,0.0,0.0,0.001,0.002,0.006,0.011,0.015,0.018,0.026,0.04,0.054,0.063,0.072,0.09,0.108,0.121,0.15,0.192,0.23,0.268,0.325,0.409,0.493,0.548,0.6,0.695,0.812,0.904,0.981,1.058,1.116,1.174,1.28,1.404,1.455,1.449,1.396,1.281,1.167,1.066,0.931,0.773,0.635,0.488,0.339,0.238,0.174,0.116,0.069,0.042,0.029,0.021,0.016,0.013,0.012,0.009,0.004,0.002,0.001,0.002,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[-2.4,-2.16,-2.13,-2.07,-2.01,-1.97,-1.95,-1.94,-1.92,-1.92,-1.84,-1.76,-1.75,-1.69,-1.67,-1.66,-1.66,-1.65,-1.65,-1.65,-1.64,-1.63,-1.61,-1.61,-1.6,-1.59,-1.58,-1.58,-1.57,-1.57,-1.55,-1.55,-1.54,-1.53,-1.53,-1.51,-1.49,-1.49,-1.47,-1.47,-1.46,-1.46,-1.46,-1.45,-1.45,-1.44,-1.44,-1.43,-1.43,-1.43,-1.41,-1.41,-1.41,-1.41,-1.4,-1.4,-1.4,-1.4,-1.4,-1.39,-1.39,-1.39,-1.39,-1.38,-1.38,-1.38,-1.37,-1.37,-1.36,-1.36,-1.36,-1.36,-1.35,-1.34,-1.34,-1.34,-1.34,-1.33,-1.32,-1.32,-1.32,-1.31,-1.31,-1.3,-1.29,-1.29,-1.29,-1.29,-1.28,-1.27,-1.27,-1.26,-1.26,-1.26,-1.26,-1.26,-1.26,-1.26,-1.26,-1.26,-1.25,-1.25,-1.25,-1.24,-1.24,-1.24,-1.24,-1.23,-1.23,-1.22,-1.22,-1.22,-1.22,-1.22,-1.22,-1.21,-1.21,-1.21,-1.2,-1.19,-1.19,-1.18,-1.18,-1.17,-1.16,-1.16,-1.16,-1.16,-1.15,-1.14,-1.14,-1.14,-1.13,-1.13,-1.12,-1.12,-1.12,-1.11,-1.11,-1.11,-1.1,-1.1,-1.1,-1.1,-1.08,-1.08,-1.08,-1.08,-1.07,-1.07,-1.07,-1.06,-1.06,-1.05,-1.05,-1.05,-1.05,-1.04,-1.04,-1.04,-1.03,-1.03,-1.02,-1.02,-1.02,-1.02,-1.01,-1.0,-1.0,-0.99,-0.96,-0.96,-0.96,-0.95,-0.95,-0.95,-0.94,-0.92,-0.92,-0.92,-0.91,-0.91,-0.91,-0.89,-0.87,-0.86,-0.85,-0.85,-0.84,-0.84,-0.82,-0.82,-0.81,-0.8,-0.75,-0.72,-0.69,-0.55,-0.53,-0.48]}],"mu":[[-1.577,-1.182,-0.795],[-2.708,-2.349,-2.055],[-2.09,-1.613,-1.156],[-1.488,-1.122,-0.806]],"tau":[0.05,0.258,0.515],"calidad":{"error_ols":1.383,"error_bayes":0.363,"dentro90":19,"dentro90_ols":22,"signo_malo_ols":0,"ancho_bayes":1.0,"ancho_ols":2.96,"rhat":1.0065,"efectivas":835,"muestras":20000},"repeticion":{"veces":60,"dentro_bayes":88.9,"dentro_ols":89.4,"error_bayes":0.311,"error_ols":0.802,"gana":60,"pares":[[0.447,0.328],[0.573,0.333],[0.584,0.276],[0.829,0.303],[0.806,0.206],[0.641,0.336],[1.131,0.374],[0.6,0.232],[0.508,0.322],[0.917,0.382],[1.193,0.279],[0.657,0.387],[0.561,0.267],[0.602,0.33],[0.57,0.245],[0.644,0.278],[1.01,0.338],[0.862,0.312],[0.767,0.267],[0.939,0.332],[0.659,0.416],[0.881,0.346],[0.602,0.331],[0.782,0.355],[0.576,0.334],[1.127,0.442],[1.464,0.305],[2.488,0.246],[0.906,0.304],[1.91,0.306],[0.657,0.282],[0.693,0.396],[1.205,0.302],[1.167,0.366],[1.35,0.325],[0.508,0.269],[0.557,0.348],[0.422,0.295],[0.857,0.326],[0.608,0.179],[0.856,0.294],[0.898,0.281],[1.195,0.426],[1.153,0.31],[1.588,0.258],[0.59,0.3],[0.439,0.256],[0.561,0.326],[0.505,0.354],[1.041,0.316],[0.63,0.296],[0.822,0.411],[0.961,0.242],[1.172,0.435],[0.798,0.254],[0.646,0.238],[0.857,0.205],[1.647,0.409],[0.769,0.366],[2.082,0.271]]},"calibracion":[[50,51.6],[60,61.7],[70,71.0],[80,81.1],[90,91.5],[95,95.7]]};
+/* Gráficos JDC para los proyectos de estadística: SVG dibujado al ancho real del recuadro, así la letra no se encoge en el celular.
+   G.def('clave', function(W){ return {h, svg, ley:[[color,texto,forma]], tabla:{cab,filas}, cur:function(x,y){…}, clic:function(x,y){…}} }) */
+var G=(function(){
+var D=document,F={},U={},quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+U.en=function(){return D.documentElement.lang.slice(0,2)==='en'};
+U.t=function(es,en){return U.en()?en:es};
+U.n=function(v,d,s){d=d||0;var x=Math.abs(v).toFixed(d),z=+x===0,a=x.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+$)/g,U.en()?',':'.');return (v<0&&!z?'−':s&&!z?'+':'')+a.join(U.en()?'.':',')};
+U.pc=function(v,d,s){return U.n(v,d,s)+(U.en()?'%':'\u00a0%')};
+U.lin=function(a,b,c,d){var f=function(x){return c+(x-a)/(b-a)*(d-c)};f.inv=function(y){return a+(y-c)/(d-c)*(b-a)};return f};
+U.c=function(k,op){return op==null?'var(--'+k+')':'color-mix(in srgb,var(--'+k+') '+Math.round(op*100)+'%,transparent)'};
+U.d=function(p){for(var s='',i=0;i<p.length;i++)s+=(i?'L':'M')+p[i][0].toFixed(1)+' '+p[i][1].toFixed(1);return s};
+U.via=function(p,c,w,x){return '<path d="'+U.d(p)+'" fill="none" stroke="'+c+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round" '+(x||'')+'/>'};
+U.area=function(a,b,c,x){return '<path d="'+U.d(a.concat(b.slice().reverse()))+'Z" fill="'+c+'" '+(x||'')+'/>'};
+U.l=function(a,b,c,d,k,w,x){return '<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+k+'" stroke-width="'+(w||1)+'" '+(x||'')+'/>'};
+U.o=function(x,y,r,c,e){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" '+(e||'')+'/>'};
+U.r=function(x,y,w,h,c,e){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(w,0).toFixed(1)+'" height="'+Math.max(h,0).toFixed(1)+'" fill="'+c+'" '+(e||'')+'/>'};
+U.rombo=function(x,y,r,e){return '<path d="M'+x.toFixed(1)+' '+(y-r).toFixed(1)+'l'+r+' '+r+'l-'+r+' '+r+'l-'+r+' -'+r+'Z" fill="var(--gold)" stroke="var(--panel)" stroke-width="1.5" '+(e||'')+'/>'};
+/* o: a = ancla, k = color, n = fuerte, h = halo del color del panel, s = tamaño */
+U.x=function(x,y,s,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(o.n?'f ':'')+(o.h||/↑$/.test(s)?'hl ':'')+(o.s||'')+'" text-anchor="'+(o.a||'start')+'"'+(o.k?' style="fill:var(--'+o.k+')"':'')+(o.g?' transform="'+o.g+'"':'')+'>'+s+'</text>'};
+U.ejeX=function(f,v,y,t,y0){return v.map(function(k){return (y0!=null?U.l(f(k),y0,f(k),y,'var(--line)',1):'')+U.x(f(k),y+18,t(k),{a:'middle'})}).join('')};
+U.ejeY=function(f,v,x0,x1,t){return v.map(function(k){return U.l(x0,f(k),x1,f(k),'var(--line)',1)+U.x(x0-8,f(k)+4,t(k),{a:'end'})}).join('')};
+/* Dato señalado: la firma visual del sistema (anillo, punto y satélite) */
+U.senal=function(x,y,s,o){o=o||{};var i=o.a==='end'?-1:1;return U.o(x,y,11,'none','stroke="var(--line-strong)" stroke-width="2"')+U.o(x,y,5,'var(--grad-a)')+U.o(x+8.4,y-8.4,2.6,'var(--grad-b)')+(s?U.x(x+(o.dx==null?18*i:o.dx),y+(o.dy==null?4:o.dy),s,{a:o.a,n:1,h:1,s:'g'}):'')};
+U.anima=function(ms,f){if(quieto){f(1);return}var a=performance.now();(function p(b){var k=Math.min(1,(b-a)/ms);f(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k<1)requestAnimationFrame(p)})(a)};
+function pinta(w){var W=Math.round(w.clientWidth);if(!W)return;var r=F[w.dataset.g](W),en=U.en();w._r=r;w._w=W;
+w.innerHTML='<svg class="gr" role="img" width="'+W+'" height="'+r.h+'" viewBox="0 0 '+W+' '+r.h+'" aria-label="'+(en?w.dataset.enAria:w.dataset.esAria)+'">'+r.svg+'<g class="cur"></g></svg><div class="gr-tip" role="status"></div>';
+cabe(w,W,r.h);var f=w.closest('.fig'),l=f.querySelector('.ley'),t=f.querySelector('.gr-tabla .tw');
+if(l)l.innerHTML=(r.ley||[]).map(function(x){return '<span><i class="m-'+(x[2]||'l')+'" style="--k:'+x[0]+'"></i>'+x[1]+'</span>'}).join('');
+if(t&&r.tabla)t.innerHTML='<table class="vg"><thead><tr>'+r.tabla.cab.map(function(c,i){return '<th scope="col"'+(i?' class="num"':'')+'>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+r.tabla.filas.map(function(q){return '<tr>'+q.map(function(c,i){return i?'<td class="num">'+c+'</td>':'<th scope="row">'+c+'</th>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+/* Ningún texto se sale del recuadro: se corre hacia adentro y, si es más largo que el recuadro, se parte en dos renglones. */
+function cabe(w,W,h){var s=w.firstChild,H=h;s.querySelectorAll('text:not([transform])').forEach(function(e){var b=e.getBBox();if(b.width>W-4||/↑$/.test(e.textContent)&&b.x+b.width>W){var p=e.textContent.split(' '),i=0,a='';while(i<p.length&&a.length<e.textContent.length/2)a+=(i?' ':'')+p[i++];var x=e.getAttribute('x');e.innerHTML='<tspan x="'+x+'">'+a+'</tspan><tspan x="'+x+'" dy="14">'+p.slice(i).join(' ')+'</tspan>';b=e.getBBox()}
+var d=b.x<0?-b.x:b.x+b.width>W?W-b.x-b.width:0;if(d){e.setAttribute('x',+e.getAttribute('x')+d);e.querySelectorAll('tspan').forEach(function(q){q.setAttribute('x',+q.getAttribute('x')+d)})}H=Math.max(H,Math.ceil(b.y+b.height))});if(H>h){s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H)}}
+function mueve(e){var w=e.currentTarget,r=w._r;if(!r)return;var s=w.firstChild,b=s.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,tip=w.lastChild,m=e.target.closest&&e.target.closest('[data-t]'),q=r.cur&&r.cur(x,y),h=m?m.dataset.t:q&&q.t;
+s.querySelector('.cur').innerHTML=q&&q.svg||'';if(!h){tip.style.opacity=0;return}
+tip.innerHTML=h;var tw=tip.offsetWidth,th=tip.offsetHeight,X=q&&q.x!=null&&!m?q.x:x,Y=q&&q.y!=null&&!m?q.y:y;X=X+14+tw>w._w?X-tw-14:X+14;tip.style.transform='translate('+Math.max(0,Math.min(X,w._w-tw))+'px,'+Math.max(0,Y-th-10)+'px)';tip.style.opacity=1}
+function sale(e){var w=e.currentTarget;w.lastChild.style.opacity=0;w.querySelector('.cur').innerHTML=''}
+U.def=function(k,f){F[k]=f};
+U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('[data-g="'+arguments[i]+'"]').forEach(pinta)};
+U.todo=function(){D.querySelectorAll('[data-g]').forEach(pinta)};
+U.pon=function(id,h){var e=D.getElementById(id);if(e)e.innerHTML=h};
+/* Botones de elegir uno: <div class="ctl" data-ctl="nombre"><button data-v="…"> */
+U.elige=function(n,f){var c=D.querySelector('[data-ctl="'+n+'"]');c.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;c.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)})};
+U.rango=function(id,f){var e=D.getElementById(id);var v=function(){e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};v();e.addEventListener('input',function(){v();f(+e.value)});return e};
+U.listo=function(antes){
+D.querySelectorAll('[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
+new ResizeObserver(function(){if(Math.round(w.clientWidth)!==w._w)pinta(w)}).observe(w)});
+var idioma;function va(){var l=D.documentElement.lang;if(l===idioma)return;idioma=l;if(antes)antes();U.todo()}va();D.addEventListener('jdc:cambio',va)};
+return U})();
+(function(){var t=G.t,n=G.n,pc=G.pc,K=['grad-a','mint','violet','orange-fill'],P=R.productos,modo=1,real=false,sel=10;
+function nom(p){return t(p.es,p.en)}function fam(i){return R.familias[i][G.en()?1:0]}
+/* 1. Cada producto por su cuenta o con lo que enseñan los demás */
+G.def('encoge',function(W){var m=W<620,x0=m?104:150,x1=W-(m?10:20),fila=m?24:26,X=G.lin(-5.2,1.2,x0,x1),y=26,s='',H=y+24*fila+4*30+34,fin=H-30,k=modo;
+s+=G.ejeX(X,m?[-5,-3,-1,1]:[-5,-4,-3,-2,-1,0,1],fin,function(v){return n(v,0)},18);s+=G.l(X(0),18,X(0),fin,'var(--line-strong)',1.5);s+=G.l(X(-1),18,X(-1),fin,'var(--line-strong)',1,'stroke-dasharray="3 4"');
+if(!m)s+=G.x(X(-1)-6,12,t('sensible','sensitive')+' ←',{a:'end'})+G.x(X(-1)+6,12,'→ '+t('poco sensible','not very sensitive'));
+R.familias.forEach(function(f,i){var c='var(--'+K[i]+')',mu=R.mu[i],a=y+4;s+=G.x(0,y+17,fam(i),{n:1,k:K[i]+'-text',s:'g'});y+=30;
+s+='<g style="opacity:'+k+'">'+G.r(X(mu[0]),a+20,X(mu[2])-X(mu[0]),6*fila+6,G.c(K[i],.07),'rx="4"')+G.l(X(mu[1]),a+20,X(mu[1]),a+26+6*fila,G.c(K[i],.55),1.5,'stroke-dasharray="4 3"')+'</g>';
+P.forEach(function(p,j){if(p.f!==i)return;var yy=y+fila/2,o=[p.ols-1.645*p.se,p.ols,p.ols+1.645*p.se],b=[p.q[0],p.q[2],p.q[4]],v=o.map(function(q,h){return q+(b[h]-q)*k}),lo=Math.max(X(v[0]),x0),hi=Math.min(X(v[2]),x1),cx=X(v[1]);
+if(k>.02){var mx=2.4,pt=[];R.malla.forEach(function(g,h){if(p.dens[h]>.004)pt.push([X(g),yy+2-p.dens[h]/mx*(fila*1.05)*k])});if(pt.length)s+=G.area(pt,[[pt[0][0],yy+2],[pt[pt.length-1][0],yy+2]],G.c(K[i],.26*k+.02))}
+s+=G.x(m?0:8,yy+4,nom(p),{k:'text-dim',s:'t'});
+s+=G.l(lo,yy+2,hi,yy+2,G.c(K[i],.85),2);if(X(v[0])<x0-1)s+='<path d="M'+(x0+7)+' '+(yy-3)+'l-7 5l7 5" fill="none" stroke="'+c+'" stroke-width="2"/>';
+s+=cx<x0?'':G.o(cx,yy+2,4.5,c,'stroke="var(--panel)" stroke-width="1.5"');if(real)s+=G.rombo(X(p.real),yy+2,5.5);
+s+=G.r(0,yy-fila/2,W,fila,'transparent','data-t="<b>'+nom(p)+'</b><br>'+t('Por su cuenta','On its own')+': '+n(p.ols,2)+' ('+t('de','from')+' '+n(o[0],1)+' '+t('a','to')+' '+n(o[2],1)+')<br>'+t('Con su familia','With its family')+': '+n(p.q[2],2)+' ('+t('de','from')+' '+n(p.q[0],1)+' '+t('a','to')+' '+n(p.q[4],1)+')<br>'+t('Real','True')+': '+n(p.real,2)+' · '+p.cambios+' '+t('cambios de precio','price changes')+'"');y+=fila})});
+s+=G.x((x0+x1)/2,H-1,t('Elasticidad: cuánto cambian las unidades por cada 1 % de precio','Elasticity: how much units change for each 1% of price'),{a:'middle'});
+return {h:H+4,svg:s,ley:[['var(--text-dim)',t('Estimación y rango del 90 %','Estimate and 90% range'),'p'],['var(--text-dim)',t('Promedio de la familia','Family average'),'d']].concat(real?[['var(--gold)',t('Valor real de la simulación','True value in the simulation'),'r']]:[]),
+tabla:{cab:[t('Producto','Product'),t('Por su cuenta','On its own'),t('Con su familia','With its family'),t('Rango del 90 %','90% range'),t('Real','True')],filas:P.map(function(p){return [fam(p.f)+' · '+nom(p),n(p.ols,2),n(p.q[2],2),n(p.q[0],2)+' '+t('a','to')+' '+n(p.q[4],2),n(p.real,2)]})}}});
+/* 2. Qué pasa con la utilidad si cambia el precio */
+function util(p,e,d){return p.unid*Math.pow(1+d,e)*(p.base*(1+d)-p.costo)}
+function mejor(p,e){var b=0,v=-1e99;for(var d=-20;d<=30;d++){var u=util(p,e,d/100);if(u>v){v=u;b=d}}return b}
+G.def('utilidad',function(W){var m=W<620,p=P[sel],H=m?300:360,x0=m?46:58,x1=W-16,y0=18,y1=H-46,X=G.lin(-20,30,x0,x1),D=[],b0=util(p,-1,0),c=K[p.f];for(var d=-20;d<=30;d++)D.push(d);
+var Q=p.q.map(function(e){return D.map(function(d){return 100*(util(p,e,d/100)/b0-1)})}),lo=Q[0].map(function(_,i){return Math.min(Q[0][i],Q[4][i])}),hi=Q[0].map(function(_,i){return Math.max(Q[0][i],Q[4][i])}),l5=Q[0].map(function(_,i){return Math.min(Q[1][i],Q[3][i])}),h5=Q[0].map(function(_,i){return Math.max(Q[1][i],Q[3][i])});
+var a=Math.floor(Math.max(Math.min.apply(0,lo),-90)/20)*20,z=Math.ceil(Math.max.apply(0,hi)/20)*20,paso=z-a>120?40:20,Y=G.lin(a,z,y1,y0),tk=[];for(var v=Math.ceil(a/paso)*paso;v<=z;v+=paso)tk.push(v);
+var P2=function(q){return q.map(function(v,i){return [X(D[i]),Y(Math.max(v,a))]})},s=G.ejeY(Y,tk,x0,x1,function(v){return pc(v,0,1)})+G.ejeX(X,m?[-20,0,20]:[-20,-10,0,10,20,30],y1,function(v){return pc(v,0,1)});
+s+=G.area(P2(lo),P2(hi),G.c(c,.16))+G.area(P2(l5),P2(h5),G.c(c,.28))+G.via(P2(Q[2]),'var(--'+c+')',2.5)+G.l(x0,Y(0),x1,Y(0),'var(--line-strong)',1.5);
+var r=util(p,p.real,0);if(real)s+=G.via(D.map(function(d){return [X(d),Y(Math.max(100*(util(p,p.real,d/100)/r-1),a))]}),'var(--gold)',2,'stroke-dasharray="5 4"');
+var o=mejor(p,p.q[2]),ov=Q[2][o+20],al=X(o)>W*.62;s+=G.senal(X(o),Y(ov),(o===0?t('Dejarlo igual','Leave it as is'):pc(o,0,1)+(o===30?t(' o más',' or more'):'')),{a:al?'end':'start',dy:-16,dx:al?-4:4});
+s+=G.x((x0+x1)/2,H-6,t('Cambio de precio','Price change'),{a:'middle'});
+return {h:H,svg:s,ley:[['var(--'+c+')',t('Utilidad esperada','Expected profit')],[G.c(c,.28),t('Rango del 50 % y del 90 %','50% and 90% ranges'),'b']].concat(real?[['var(--gold)',t('Con la elasticidad real','With the true elasticity'),'d']]:[]),
+cur:function(x,y){var i=Math.round(X.inv(x))+20;if(i<0||i>50||y>y1+20)return;return {x:X(D[i]),y:Y(Math.max(Q[2][i],a)),t:'<b>'+pc(D[i],0,1)+' '+t('de precio','in price')+'</b><br>'+t('Utilidad','Profit')+': '+pc(Q[2][i],0,1)+'<br>'+t('Rango del 90 %','90% range')+': '+pc(lo[i],0,1)+' '+t('a','to')+' '+pc(hi[i],0,1),svg:G.l(X(D[i]),y0,X(D[i]),y1,'var(--line-strong)',1)+G.o(X(D[i]),Y(Math.max(Q[2][i],a)),4,'var(--'+c+')')}},
+tabla:{cab:[t('Cambio de precio','Price change'),t('Utilidad','Profit'),t('Rango del 90 %','90% range')],filas:[-20,-10,-5,0,5,10,20,30].map(function(d){var i=d+20;return [pc(d,0,1),pc(Q[2][i],0,1),pc(lo[i],0,1)+' '+t('a','to')+' '+pc(hi[i],0,1)]})}}});
+/* 3. Sesenta mercados simulados */
+G.def('repite',function(W){var H=Math.min(360,W*.92),x0=48,x1=W-14,y0=14,y1=H-46,X=G.lin(0,2.6,x0,x1),Y=G.lin(0,.8,y1,y0),q=R.repeticion.pares,s=G.ejeY(Y,[0,.2,.4,.6,.8],x0,x1,function(v){return n(v,1)})+G.ejeX(X,[0,.5,1,1.5,2,2.5],y1,function(v){return n(v,1)});
+s+=G.area([[X(0),Y(0)],[X(.8),Y(.8)],[X(0),Y(.8)]],[],G.c('red',.08))+G.l(X(0),Y(0),X(.8),Y(.8),'var(--line-strong)',1.5,'stroke-dasharray="4 4"');
+q.forEach(function(p){var f=p[0]>2.6;s+=G.o(X(Math.min(p[0],2.6)),Y(p[1]),5,G.c('grad-a',.55),'stroke="var(--grad-a)" stroke-width="1" data-t="'+t('Por su cuenta','On its own')+': '+n(p[0],2)+(f?' ('+t('fuera de escala','off the scale')+')':'')+'<br>'+t('Con su familia','With its family')+': '+n(p[1],2)+'"')});
+s+=G.x((x0+x1)/2,H-6,t('Error por su cuenta','Error on its own'),{a:'middle'})+G.x(x0+6,y0+2,t('Error con su familia ↑','Error with its family ↑'));
+return {h:H,svg:s,tabla:{cab:[t('En 60 mercados','Across 60 markets'),t('Por su cuenta','On its own'),t('Con su familia','With its family')],filas:[[t('Error mediano','Median error'),n(R.repeticion.error_ols,2),n(R.repeticion.error_bayes,2)],[t('Rango del 90 % que contiene el valor real','90% ranges containing the true value'),pc(R.repeticion.dentro_ols,1),pc(R.repeticion.dentro_bayes,1)],[t('Mercados donde acierta más','Markets where it is closer'),60-R.repeticion.gana,R.repeticion.gana]]}}});
+/* 4. Calibración */
+G.def('calibra',function(W){var H=Math.min(360,W*.92),x0=52,x1=W-14,y0=14,y1=H-46,X=G.lin(45,100,x0,x1),Y=G.lin(45,100,y1,y0),q=R.calibracion,s=G.ejeY(Y,[50,60,70,80,90,100],x0,x1,function(v){return pc(v)})+G.ejeX(X,[50,60,70,80,90,100],y1,function(v){return n(v)});
+s+=G.l(X(45),Y(45),X(100),Y(100),'var(--line-strong)',1.5,'stroke-dasharray="4 4"')+G.via(q.map(function(p){return [X(p[0]),Y(p[1])]}),'var(--grad-a)',2);
+q.forEach(function(p,i){s+=G.o(X(p[0]),Y(p[1]),5.5,'var(--grad-a)','stroke="var(--panel)" stroke-width="2" data-t="'+t('Prometido','Promised')+': '+pc(p[0])+'<br>'+t('Cumplido','Delivered')+': '+pc(p[1],1)+'"')});
+s+=G.x(X(W<620?68:65),Y(86),t('más prudente','cautious'),{a:'middle',h:1})+G.x(X(84),Y(57),t('promete de más','overconfident'),{a:'middle',h:1})+G.x((x0+x1)/2,H-6,t('Lo que promete el rango, %','What the range promises, %'),{a:'middle'})+G.x(x0+6,y0+2,t('Lo que cumple ↑','What it delivers ↑'));
+return {h:H,svg:s,tabla:{cab:[t('Rango prometido','Promised range'),t('Veces que contuvo el valor real','Times it contained the true value')],filas:q.map(function(p){return [pc(p[0]),pc(p[1],1)]})}}});
+var se=document.getElementById('prod');function opciones(){se.innerHTML=R.familias.map(function(f,i){return '<optgroup label="'+fam(i)+'">'+P.map(function(p,j){return p.f===i?'<option value="'+j+'"'+(j===sel?' selected':'')+'>'+nom(p)+'</option>':''}).join('')+'</optgroup>'}).join('')}
+se.addEventListener('change',function(){sel=+se.value;G.pinta('utilidad')});
+G.elige('modo',function(v){var a=modo,b=+v;G.anima(700,function(k){modo=a+(b-a)*k;G.pinta('encoge')})});
+document.getElementById('verdad').addEventListener('click',function(){real=!real;this.setAttribute('aria-pressed',real);G.pinta('encoge','utilidad')});
+G.listo(opciones)})();
+</script>
+<script id="jdc-pagina">
+/* JDC página v1.3 · idioma, tema, menú, progreso, fondo y aparición. Para páginas nuevas (las ya publicadas traen su propia versión) */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+var m=D.querySelector('meta[name="description"]');if(m&&m.dataset.en){m.dataset.es2=m.dataset.es2||m.content;m.content=l==='en'?m.dataset.en:m.dataset.es2}
+D.dispatchEvent(new Event('jdc:cambio'))}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es');
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-dark');store.set('jdc-theme',o?'dark':'light');D.dispatchEvent(new Event('jdc:cambio'))});
+var nb=$('navBurger'),nl=$('navLinks');
+if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
+nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
+var pr=$('prog');addEventListener('scroll',function(){pr.style.width=H.scrollTop/(H.scrollHeight-H.clientHeight)*100+'%'},{passive:true});
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!red)addEventListener('pointermove',function(e){B.style.setProperty('--mx',e.clientX+'px');B.style.setProperty('--my',e.clientY+'px')},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+D.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=i%6*70+'ms';io.observe(el)});
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma */
+var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
+zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
+var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
+zs.forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img');zf=b;zi.src=b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}
+var cv=$('bg'),cx=cv.getContext('2d'),P=[],W,A;
+function rs(){W=cv.width=innerWidth;A=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},function(){return{x:Math.random()*W,y:Math.random()*A,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}})}
+rs();addEventListener('resize',rs);
+(function fr(){cx.clearRect(0,0,W,A);cx.fillStyle=cx.strokeStyle=getComputedStyle(B).getPropertyValue('--grad-a').trim();
+P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>A)p.vy*=-1;cx.globalAlpha=.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill();
+for(var j=i+1;j<P.length;j++){var d=Math.hypot(p.x-P[j].x,p.y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}});
+if(!red)requestAnimationFrame(fr)})()})();
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
+var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
+t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Brillo de la tarjeta: sigue al cursor */
+D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
+p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
+/* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
+</body>
+</html>
