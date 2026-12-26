@@ -54,16 +54,16 @@ const CONTENIDO = {
                        en:"Hi Juan David,\n\nI saw your portfolio and would like to receive your resume.\n\nName:\nCompany:\nRole:\nReason for the request:\nContact email or phone:\n\nThank you." },
 
     sec_dest:     { es:"Trabajo destacado", en:"Featured work" },
-    dest_nota:    { es:"Los dos primeros son trabajo real en una empresa, sin su nombre. Las imágenes son de demostraciones con datos sintéticos. El tercero es un estudio propio con datos públicos.",
-                    en:"The first two are real work for a company that is not named. The images show demos with synthetic data. The third is my own study, based on public data." },
+    dest_nota:    { es:"Los dos primeros nacieron de proyectos que hice en mi trabajo. Aquí están rehechos desde cero, con una empresa ficticia y datos sintéticos. El tercero es un estudio propio con datos públicos.",
+                    en:"The first two started as projects I did at work. Here they are rebuilt from scratch, with a fictional company and synthetic data. The third is my own study, based on public data." },
     sec_inv:      { es:"Investigación", en:"Research" },
     inv_nota:     { es:"Cuatro estudios propios con datos públicos. Cada uno tiene una página de resumen, en español e inglés, y el informe completo en PDF.",
                     en:"Four studies of my own, based on public data. Each has a summary page in Spanish and English, and the full report as a PDF in Spanish." },
     sec_mas:      { es:"Más trabajos", en:"More work" },
     sec_hab:      { es:"Qué sé hacer y dónde verlo", en:"What I can do and where to see it" },
     sec_about:    { es:"Sobre mí", en:"About me" },
-    kpi_nota:     { es:"Estas cifras son de mi trabajo real, redondeadas. Las que aparecen en las capturas son sintéticas.",
-                    en:"These figures come from my actual work, rounded. The ones shown in screenshots are synthetic." },
+    kpi_nota:     { es:"Los dos tiempos son de mi experiencia laboral, redondeados. La comprobación es del panel de este portafolio, con datos sintéticos.",
+                    en:"The two times come from my work experience, rounded. The check is from the dashboard in this portfolio, with synthetic data." },
 
     /* Sellos sobre cada imagen: de dónde salen los datos que se ven */
     sello_sint:   { es:"Datos sintéticos", en:"Synthetic data" },
@@ -107,15 +107,15 @@ const CONTENIDO = {
   /* ------------------------------------------------------------ MÉTRICAS
      Solo cifras marcadas «Sí» en Perfil-Profesional/04_Logros-y-cifras.md  */
   metricas: [
-    { valor:{ es:"~18.000", en:"~18,000" },
-      label:{ es:"Productos cubiertos por el presupuesto anual de ventas que diseño",
-              en:"Products covered by the annual sales budget I design" } },
     { valor:{ es:"4 → 2 días", en:"4 → 2 days" },
-      label:{ es:"Para el informe mensual de importaciones, con un motor en Python que revisa las cifras",
-              en:"For the monthly imports report, with a Python engine that checks the figures" } },
+      label:{ es:"Para un informe mensual, con un motor en Python que revisa las cifras",
+              en:"For a monthly report, with a Python engine that checks the figures" } },
     { valor:{ es:"2 días → 5 h", en:"2 days → 5 h" },
-      label:{ es:"Para preparar los reportes de ventas, tras unificar los datos en una sola base",
-              en:"To prepare sales reports, after unifying the data in a single database" } }
+      label:{ es:"Para preparar reportes recurrentes, tras unificar los datos en una sola base",
+              en:"To prepare recurring reports, after unifying the data in a single database" } },
+    { valor:{ es:"0 diferencias", en:"0 differences" },
+      label:{ es:"En 18.866 comparaciones entre mi modelo de Power BI y un cálculo aparte en Python",
+              en:"Across 18,866 comparisons between my Power BI model and a separate Python calculation" } }
   ],
 
   /* ---------------------------------------------------- TRABAJO DESTACADO
@@ -123,30 +123,30 @@ const CONTENIDO = {
      (una o dos frases cada una) · imagen: clave de IMAGENES en app.js
      sello: sello_sint | sello_pub | sello_sim                              */
   destacados: [
-    { color:"orange-fill", imagen:"presupuesto", sello:"sello_sint",
-      tipo:{ es:"Caso de negocio · Planeación de ventas", en:"Business case · Sales planning" },
-      titulo:{ es:"Modelo de presupuesto anual y aplicación de ajuste", en:"Annual budget model and adjustment app" },
-      estado:{ tono:"uso", es:"En uso", en:"In use" },
-      a:{ rotulo:"l_problema", es:"Armar el presupuesto en Excel podía tomar hasta un mes del tiempo de los gerentes.",
-          en:"Building the budget in Excel could take up to a month of the managers' time." },
-      b:{ es:"Un modelo en Python que lo calcula por referencia y mes, y una aplicación web para ajustarlo por pasos.",
-          en:"A Python model that computes it by SKU and month, and a web app to adjust it step by step." },
-      c:{ es:"Permite reducir ese trabajo a una o dos semanas. Es un estimado: falta completar un ciclo anual.",
-          en:"It can cut that work to one or two weeks. This is an estimate: it has yet to complete a full annual cycle." },
-      chips:["Python", "JavaScript", { es:"Elasticidad precio", en:"Price elasticity" }],
-      url:"https://modelo-presupuesto.vercel.app/", boton:"btn_view_case" },
     { color:"orange-fill", imagen:"panel", sello:"sello_sint",
-      tipo:{ es:"Caso de negocio · Business Intelligence", en:"Business case · Business Intelligence" },
-      titulo:{ es:"Panel ejecutivo de mercadeo", en:"Executive marketing dashboard" },
-      estado:{ tono:"uso", es:"En uso", en:"In use" },
-      a:{ rotulo:"l_problema", es:"El tablero mostraba cifras, pero no respondía preguntas, y sus textos quedaban desactualizados.",
-          en:"The dashboard showed figures but answered no questions, and its text went out of date." },
-      b:{ es:"Un informe de Power BI de 16 páginas, cada una con una pregunta, y su versión web para el equipo y la gerencia.",
-          en:"A 16-page Power BI report, one question per page, and its web version for the team and management." },
-      c:{ es:"Los textos cambian solos con los datos, y la web coincide con el modelo: 0 diferencias en 687 combinaciones de año y filtro.",
-          en:"Text updates itself with the data, and the web version matches the model: 0 differences across 687 year-and-filter combinations." },
+      tipo:{ es:"Proyecto · Business Intelligence", en:"Project · Business Intelligence" },
+      titulo:{ es:"Panel ejecutivo de ventas", en:"Executive sales dashboard" },
+      estado:{ tono:"ok", es:"Publicado", en:"Published" },
+      a:{ rotulo:"l_problema", es:"Un tablero suele mostrar cifras, pero no dice por qué cambiaron ni qué revisar primero.",
+          en:"A dashboard usually shows figures, but not why they changed or what to review first." },
+      b:{ es:"Un modelo en Power BI con tres informes, donde cada página responde una pregunta, y una versión web para usar.",
+          en:"A Power BI model with three reports, where each page answers one question, and a web version to try." },
+      c:{ es:"Los textos cambian solos con los datos. Un cálculo aparte en Python coincide con el modelo: 0 diferencias en 18.866 comparaciones.",
+          en:"The text updates itself with the data. A separate Python calculation matches the model: 0 differences across 18,866 comparisons." },
       chips:["Power BI", "DAX", "Python"],
       url:"https://caso-panel-ejecutivo.vercel.app/", boton:"btn_view_case" },
+    { color:"orange-fill", imagen:"presupuesto", sello:"sello_sint",
+      tipo:{ es:"Proyecto · Planeación de ventas", en:"Project · Sales planning" },
+      titulo:{ es:"Presupuesto de ventas que se puede ajustar", en:"A sales budget you can adjust" },
+      estado:{ tono:"ok", es:"Publicado", en:"Published" },
+      a:{ rotulo:"l_problema", es:"Cambiar una cifra del presupuesto en Excel puede descuadrar las demás, y después nadie recuerda por qué se cambió.",
+          en:"Changing one budget figure in Excel can throw off the rest, and later nobody remembers why it changed." },
+      b:{ es:"Una aplicación web que parte de una cifra calculada, muestra de dónde sale cada cambio y pide su motivo.",
+          en:"A web app that starts from a calculated figure, shows where each change comes from and asks for its reason." },
+      c:{ es:"Los totales siempre cuadran y cada cifra se puede explicar. Se descarga a Excel con fórmulas.",
+          en:"Totals always add up and every figure can be explained. It downloads to Excel with formulas." },
+      chips:["JavaScript", "Python", "Excel"],
+      url:"https://modelo-presupuesto.vercel.app/", boton:"btn_view_case" },
     { color:"gold", imagen:"grafico_pronostico", sello:"sello_pub",
       tipo:{ es:"Investigación · Pronóstico", en:"Research · Forecasting" },
       titulo:{ es:"Pronóstico de ventas minoristas con datos del DANE", en:"Retail sales forecasting with DANE data" },
@@ -176,19 +176,19 @@ const CONTENIDO = {
      Cada una con la pieza donde se comprueba. url es opcional.             */
   habilidades: [
     { nombre:"Power BI, DAX, Power Query", pruebas:[
-      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo de 19 tablas y 633 medidas", en:"19-table model and 633 measures" } } ] },
+      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo semántico, tres informes y código abierto a revisión", en:"semantic model, three reports and code open for review" } } ] },
     { nombre:"Python", pruebas:[
-      { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"modelo de cálculo", en:"calculation model" } },
-      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"generador web y pruebas", en:"web generator and tests" } } ] },
+      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"comprobación de 76 medidas", en:"check of 76 measures" } },
+      { url:"https://quiebres-inventario.vercel.app/", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"datos sintéticos y revisión de los cálculos", en:"synthetic data and calculation checks" } } ] },
     { nombre:"SQL", pruebas:[
       { url:"https://quiebres-inventario.vercel.app/#codigo", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"cálculo completo con el código a la vista", en:"full calculation with the code in view" } },
-      { texto:{ es:"Reportes de ventas", en:"Sales reports" }, nota:{ es:"datos unificados en una sola base; de 2 días a 5 horas", en:"data unified in a single database; from 2 days to 5 hours" } },
+      { texto:{ es:"Reportes recurrentes", en:"Recurring reports" }, nota:{ es:"datos unificados en una sola base; de 2 días a 5 horas", en:"data unified in a single database; from 2 days to 5 hours" } },
       { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
     { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
       { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } },
       { url:"https://simulador-pronostico.vercel.app/", texto:{ es:"Simulador", en:"Simulator" }, nota:{ es:"mide el error antes de presupuestar", en:"measures the error before budgeting" } } ] },
     { nombre:{ es:"Econometría", en:"Econometrics" }, pruebas:[
-      { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"elasticidad precio con variables instrumentales", en:"price elasticity with instrumental variables" } } ] },
+      { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"pruebas estadísticas entre modelos", en:"statistical tests between models" } } ] },
     { nombre:{ es:"Inteligencia de mercado", en:"Market intelligence" }, pruebas:[
       { url:"https://investigacion-descuento-duro.vercel.app/", texto:{ es:"Descuento duro", en:"Hard discount" } },
       { url:"https://investigacion-asuntos-regulatorios.vercel.app/", texto:{ es:"Asuntos regulatorios", en:"Regulatory affairs" } },
@@ -500,10 +500,10 @@ const CONTENIDO = {
   perfil: {
     trayectoria: [
       { cuando:{ es:"2024 a hoy", en:"2024 to date" }, que:{ es:"Analista de Mercadeo", en:"Marketing Analyst" },
-        texto:{ es:"Empresa del sector de acabados para la construcción, Cali. Modelos, tableros y automatizaciones para la gerencia y la presidencia.",
-                en:"Construction finishing-materials company, Cali. Models, dashboards and automations for senior management." } },
+        texto:{ es:"Empresa de retail especializado, Cali. Construí un panel ejecutivo, un modelo de presupuesto de ventas y automatizaciones de reportes.",
+                en:"Specialty retail company, Cali. I built an executive dashboard, a sales budget model and report automations." } },
       { cuando:{ es:"Antes", en:"Before" }, que:{ es:"Asistente de Precios", en:"Pricing Assistant" },
-        texto:{ es:"En la misma empresa. En total, más de tres años en retail especializado.", en:"At the same company. Over three years in specialty retail in total." } },
+        texto:{ es:"En la misma empresa. En total, más de tres años.", en:"At the same company. Over three years in total." } },
       { cuando:{ es:"En paralelo", en:"In parallel" }, que:{ es:"Consultoría independiente en BI", en:"Independent BI consulting" },
         texto:{ es:"Modelos de datos y tableros de ventas, margen e inventario para empresas.", en:"Data models and sales, margin and inventory dashboards for companies." } },
       { cuando:{ es:"Práctica", en:"Internship" }, que:{ es:"Trade marketing, DIRECTV Latinoamérica", en:"Trade marketing, DIRECTV Latin America" } }

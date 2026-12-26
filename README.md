@@ -2,7 +2,7 @@
 
 **Español** · [English](#english)
 
-Sitio personal: casos de negocio, herramientas propias, iniciativas e investigación en inteligencia comercial, planeación de ventas y Business Intelligence.
+Sitio personal: proyectos, herramientas propias, iniciativas e investigación en inteligencia comercial, planeación de ventas y Business Intelligence.
 
 **En línea:** https://jdc-portafolio.vercel.app
 
@@ -20,7 +20,7 @@ Sitio personal: casos de negocio, herramientas propias, iniciativas e investigac
 | `imagenes/` | Capturas de los trabajos, con datos sintéticos |
 
 ## Confidencialidad
-Los casos de negocio se basan en trabajo real y se publican anonimizados: sin nombres de empresas, marcas ni personas, y con cifras de negocio ficticias.
+Dos proyectos nacieron en mi trabajo. Aquí están rehechos desde cero con una empresa ficticia y datos sintéticos: no hay información de ninguna empresa real.
 
 ## Derechos
 © 2026 Juan David Cano. Todos los derechos reservados (ver `LICENSE`).
@@ -29,7 +29,7 @@ Los casos de negocio se basan en trabajo real y se publican anonimizados: sin no
 
 ## English
 
-Personal website: business cases, own tools, initiatives and research in commercial intelligence, sales planning and Business Intelligence.
+Personal website: projects, tools of my own, initiatives and research in commercial intelligence, sales planning and Business Intelligence.
 
 **Live:** https://jdc-portafolio.vercel.app
 
@@ -39,7 +39,7 @@ Personal website: business cases, own tools, initiatives and research in commerc
 - Language (ES/EN) and theme (dark by default) switches, saved in the browser.
 
 ### Confidentiality
-Business cases are based on real work and published in anonymized form: no company, brand or personal names, and fictitious business figures.
+Two projects started in my job. Here they are rebuilt from scratch with a fictional company and synthetic data: there is no information from any real company.
 
 ### Rights
 © 2026 Juan David Cano. All rights reserved (see `LICENSE`).
