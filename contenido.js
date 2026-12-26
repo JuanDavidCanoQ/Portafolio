@@ -25,6 +25,7 @@ const CONTENIDO = {
   /* -------------------------------------------------------------- TEXTOS */
   t: {
     nav_dest:     { es:"Destacados",       en:"Featured" },
+    nav_inv:      { es:"Investigación",    en:"Research" },
     nav_mas:      { es:"Más trabajos",     en:"More work" },
     nav_hab:      { es:"Habilidades",      en:"Skills" },
     nav_sobremi:  { es:"Sobre mí",         en:"About" },
@@ -55,6 +56,9 @@ const CONTENIDO = {
     sec_dest:     { es:"Trabajo destacado", en:"Featured work" },
     dest_nota:    { es:"Los dos primeros son trabajo real en una empresa, sin su nombre. Las imágenes son de demostraciones con datos sintéticos. El tercero es un estudio propio con datos públicos.",
                     en:"The first two are real work for a company that is not named. The images show demos with synthetic data. The third is my own study, based on public data." },
+    sec_inv:      { es:"Investigación", en:"Research" },
+    inv_nota:     { es:"Cuatro estudios propios con datos públicos. Cada uno tiene una página de resumen, en español e inglés, y el informe completo en PDF.",
+                    en:"Four studies of my own, based on public data. Each has a summary page in Spanish and English, and the full report as a PDF in Spanish." },
     sec_mas:      { es:"Más trabajos", en:"More work" },
     sec_hab:      { es:"Qué sé hacer y dónde verlo", en:"What I can do and where to see it" },
     sec_about:    { es:"Sobre mí", en:"About me" },
@@ -177,6 +181,7 @@ const CONTENIDO = {
       { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto anual", en:"Annual budget" }, nota:{ es:"modelo de cálculo", en:"calculation model" } },
       { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"generador web y pruebas", en:"web generator and tests" } } ] },
     { nombre:"SQL", pruebas:[
+      { url:"https://quiebres-inventario.vercel.app/#codigo", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"cálculo completo con el código a la vista", en:"full calculation with the code in view" } },
       { texto:{ es:"Reportes de ventas", en:"Sales reports" }, nota:{ es:"datos unificados en una sola base; de 2 días a 5 horas", en:"data unified in a single database; from 2 days to 5 hours" } },
       { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
     { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
@@ -304,31 +309,64 @@ const CONTENIDO = {
   /* ------------------------------------------------------------ INVESTIGACIÓN */
   investigacion: [
     { sello:"sello_pub",
-      clave:{ valor:{ es:"+32 millones", en:"32M+" }, texto:{ es:"de documentos electrónicos recibe la DIAN cada día (dic. 2024)", en:"electronic documents reach DIAN every day (Dec 2024)" } },
-      etiqueta:{ es:"Mercado · datos a ago 2026",
-                 en:"Market · data as of Aug 2026" },
-      titulo:{ es:"Analítica sobre la factura electrónica en Colombia",
-               en:"Analytics on Colombia's e-invoicing data" },
-      desc:{ es:"¿Sostiene la factura electrónica un negocio de analítica? Hay oportunidad, pero en una categoría ya ocupada.",
-             en:"Can e-invoicing data support an analytics business? The opportunity is real, but the field is crowded." },
-      cta:{ url:"https://investigacion-facturacion-electronica.vercel.app/" },
+      mini:{ titulo:{ es:"Error medio del pronóstico", en:"Average forecast error" }, barras:[
+        { nombre:{ es:"Modelos, a un mes", en:"Models, one month" }, ancho:38.8, texto:{ es:"2,2 a 2,6 %", en:"2.2 to 2.6%" } },
+        { nombre:{ es:"Repetir el año, a un mes", en:"Repeating last year" }, ancho:92.5, texto:{ es:"6,2 %", en:"6.2%" }, ref:true },
+        { nombre:{ es:"Todos, a doce meses", en:"All, twelve months" }, ancho:100, texto:{ es:"6,2 a 6,7 %", en:"6.2 to 6.7%" } } ] },
+      etiqueta:{ es:"Pronóstico · datos a sep 2026",
+                 en:"Forecasting · data to Sep 2026" },
+      titulo:{ es:"¿Qué tan pronosticables son las ventas minoristas?",
+               en:"How forecastable is Colombian retail trade?" },
+      desc:{ es:"Cinco métodos con datos del DANE. Los modelos ganan a corto plazo; a doce meses, ninguno.",
+             en:"Five methods on DANE data. Models win in the short run; at twelve months, none does." },
+      cta:{ url:"https://investigacion-pronostico-comercio.vercel.app/" },
       detalle:[
         { titulo:{ es:"Qué es", en:"What it is" },
           items:[
-            { es:"Documento de trabajo N.º 01 de los Cuadernos de Investigación Sectorial: investigación de mercado y de sector, de escritorio y con fuentes públicas (corte: agosto de 2026).", en:"Working paper No. 01 of the Sector Research Papers series: a desk-based market and sector study built on public sources (cut-off: August 2026)." }
+            { es:"Documento de trabajo N.º 04: evaluación de pronósticos fuera de muestra, con 117 orígenes móviles y el índice real del comercio minorista del DANE (corte: noviembre de 2026).", en:"Working paper No. 04: an out-of-sample forecast evaluation, with 117 rolling origins and DANE's real retail trade index (cut-off: November 2026)." }
           ] },
         { titulo:{ es:"Qué concluye", en:"Key conclusions" },
           items:[
-            { es:"Hay una oportunidad real de convertir el dato de cumplimiento en inteligencia de gestión, pero la categoría está más ocupada de lo que parece.", en:"There is a genuine opportunity to turn compliance data into management intelligence, but the category is more crowded than it looks." },
-            { es:"En mercados con mandatos equivalentes, el modelo que escaló fue el crédito y el factoraje, no la suscripción de analítica.", en:"In markets with equivalent mandates, the model that scaled was credit and factoring, not analytics subscriptions." }
+            { es:"Fuera de la pandemia, a un mes los modelos se equivocan entre 2,2 % y 2,6 %, frente a 6,2 % de repetir el año anterior.", en:"Outside the pandemic, one-month-ahead model errors average 2.2% to 2.6%, versus 6.2% for repeating last year." },
+            { es:"A doce meses ningún modelo gana de forma significativa: todos rondan un error de 6,2 % a 6,7 %.", en:"At twelve months no model wins significantly: all sit around 6.2% to 6.7%." }
           ] },
         { titulo:{ es:"Formato", en:"Format" },
           items:[
-            { es:"Página-resumen en español e inglés y PDF completo en español (10 páginas), con nota de vigencia de noviembre de 2026.", en:"Summary page in Spanish and English and full PDF in Spanish (10 pages), with a November 2026 update note." }
+            { es:"Página-resumen en español e inglés y PDF completo en español (6 páginas).", en:"Summary page in Spanish and English and full PDF in Spanish (6 pages)." }
           ] }
       ] },
     { sello:"sello_pub",
-      clave:{ valor:{ es:"168.917", en:"168,917" }, texto:{ es:"autorizaciones sanitarias vigentes", en:"active health authorizations" } },
+      mini:{ titulo:{ es:"Ingresos de D1, billones $", en:"D1 revenue, COP trillion" }, barras:[
+        { nombre:{ es:"2019", en:"2019" }, ancho:23.1, texto:{ es:"4,97", en:"4.97" }, ref:true },
+        { nombre:{ es:"2022", en:"2022" }, ancho:64.6, texto:{ es:"13,93", en:"13.93" } },
+        { nombre:{ es:"2025", en:"2025" }, ancho:100, texto:{ es:"21,56", en:"21.56" } } ] },
+      etiqueta:{ es:"Mercado · datos a nov 2026",
+                 en:"Market · data as of Nov 2026" },
+      titulo:{ es:"Descuento duro y planeación comercial de los proveedores",
+               en:"Hard discount and supplier sales planning" },
+      desc:{ es:"Cómo gana dinero el descuento duro (D1, Ara, Ísimo) y qué cambia en la planeación de sus proveedores.",
+             en:"How hard discount (D1, Ara, Ísimo) makes money and what it changes in its suppliers' planning." },
+      cta:{ url:"https://investigacion-descuento-duro.vercel.app/" },
+      detalle:[
+        { titulo:{ es:"Qué es", en:"What it is" },
+          items:[
+            { es:"Documento de trabajo N.º 03 de los Cuadernos de Investigación Sectorial: investigación de mercado y de sector, de escritorio y con fuentes públicas (corte: noviembre de 2026).", en:"Working paper No. 03 of the Sector Research Papers series: a desk-based market and sector study built on public sources (cut-off: November 2026)." }
+          ] },
+        { titulo:{ es:"Qué concluye", en:"Key conclusions" },
+          items:[
+            { es:"D1 y Ara ampliaron su margen bruto entre 1,7 y 2,0 puntos de 2023 a 2025, con la inflación de alimentos a la baja: la presión sobre el proveedor ya viene por la recomposición del margen del comprador.", en:"D1 and Ara widened their gross margin by 1.7 to 2.0 points from 2023 to 2025 while food inflation was falling: supplier pressure now comes from buyers rebuilding their margins." },
+            { es:"El formato no destruye la marca del fabricante; la destruye un modelo: para las marcas de terceros, Ara pesa más que D1.", en:"The format does not destroy manufacturer brands; one model does: for third-party brands, Ara matters more than D1." }
+          ] },
+        { titulo:{ es:"Formato", en:"Format" },
+          items:[
+            { es:"Página-resumen en español e inglés y PDF completo en español (8 páginas).", en:"Summary page in Spanish and English and full PDF in Spanish (8 pages)." }
+          ] }
+      ] },
+    { sello:"sello_pub",
+      mini:{ titulo:{ es:"Autorizaciones vigentes", en:"Active authorizations" }, barras:[
+        { nombre:{ es:"Cosméticos", en:"Cosmetics" }, ancho:100, texto:{ es:"44,4 %", en:"44.4%" } },
+        { nombre:{ es:"Alimentos", en:"Food" }, ancho:54.1, texto:{ es:"24,0 %", en:"24.0%" } },
+        { nombre:{ es:"Dispositivos médicos", en:"Medical devices" }, ancho:25.0, texto:{ es:"11,1 %", en:"11.1%" }, ref:true } ] },
       etiqueta:{ es:"Mercado · datos a ago 2026",
                  en:"Market · data as of Aug 2026" },
       titulo:{ es:"Asuntos regulatorios y cumplimiento de producto",
@@ -352,27 +390,30 @@ const CONTENIDO = {
           ] }
       ] },
     { sello:"sello_pub",
-      clave:{ valor:{ es:"+1,7 a 2,0 pts", en:"+1.7 to 2.0 pts" }, texto:{ es:"ganó el margen bruto de D1 y Ara, de 2023 a 2025", en:"gross margin gain at D1 and Ara, 2023 to 2025" } },
-      etiqueta:{ es:"Mercado · datos a nov 2026",
-                 en:"Market · data as of Nov 2026" },
-      titulo:{ es:"Descuento duro y planeación comercial de los proveedores",
-               en:"Hard discount and supplier sales planning" },
-      desc:{ es:"Cómo gana dinero el descuento duro (D1, Ara, Ísimo) y qué cambia en la planeación de sus proveedores.",
-             en:"How hard discount (D1, Ara, Ísimo) makes money and what it changes in its suppliers' planning." },
-      cta:{ url:"https://investigacion-descuento-duro.vercel.app/" },
+      mini:{ titulo:{ es:"Empresas por tamaño", en:"Companies by size" }, barras:[
+        { nombre:{ es:"Micro", en:"Micro" }, ancho:100, texto:{ es:"91,8 %", en:"91.8%" }, ref:true },
+        { nombre:{ es:"Pequeñas", en:"Small" }, ancho:6.6, texto:{ es:"6,1 %", en:"6.1%" } },
+        { nombre:{ es:"Medianas", en:"Medium" }, ancho:1.7, texto:{ es:"1,6 %", en:"1.6%" } } ] },
+      etiqueta:{ es:"Mercado · datos a ago 2026",
+                 en:"Market · data as of Aug 2026" },
+      titulo:{ es:"Analítica sobre la factura electrónica en Colombia",
+               en:"Analytics on Colombia's e-invoicing data" },
+      desc:{ es:"¿Sostiene la factura electrónica un negocio de analítica? Hay oportunidad, pero en una categoría ya ocupada.",
+             en:"Can e-invoicing data support an analytics business? The opportunity is real, but the field is crowded." },
+      cta:{ url:"https://investigacion-facturacion-electronica.vercel.app/" },
       detalle:[
         { titulo:{ es:"Qué es", en:"What it is" },
           items:[
-            { es:"Documento de trabajo N.º 03 de los Cuadernos de Investigación Sectorial: investigación de mercado y de sector, de escritorio y con fuentes públicas (corte: noviembre de 2026).", en:"Working paper No. 03 of the Sector Research Papers series: a desk-based market and sector study built on public sources (cut-off: November 2026)." }
+            { es:"Documento de trabajo N.º 01 de los Cuadernos de Investigación Sectorial: investigación de mercado y de sector, de escritorio y con fuentes públicas (corte: agosto de 2026).", en:"Working paper No. 01 of the Sector Research Papers series: a desk-based market and sector study built on public sources (cut-off: August 2026)." }
           ] },
         { titulo:{ es:"Qué concluye", en:"Key conclusions" },
           items:[
-            { es:"D1 y Ara ampliaron su margen bruto entre 1,7 y 2,0 puntos de 2023 a 2025, con la inflación de alimentos a la baja: la presión sobre el proveedor ya viene por la recomposición del margen del comprador.", en:"D1 and Ara widened their gross margin by 1.7 to 2.0 points from 2023 to 2025 while food inflation was falling: supplier pressure now comes from buyers rebuilding their margins." },
-            { es:"El formato no destruye la marca del fabricante; la destruye un modelo: para las marcas de terceros, Ara pesa más que D1.", en:"The format does not destroy manufacturer brands; one model does: for third-party brands, Ara matters more than D1." }
+            { es:"Hay una oportunidad real de convertir el dato de cumplimiento en inteligencia de gestión, pero la categoría está más ocupada de lo que parece.", en:"There is a genuine opportunity to turn compliance data into management intelligence, but the category is more crowded than it looks." },
+            { es:"En mercados con mandatos equivalentes, el modelo que escaló fue el crédito y el factoraje, no la suscripción de analítica.", en:"In markets with equivalent mandates, the model that scaled was credit and factoring, not analytics subscriptions." }
           ] },
         { titulo:{ es:"Formato", en:"Format" },
           items:[
-            { es:"Página-resumen en español e inglés y PDF completo en español (8 páginas).", en:"Summary page in Spanish and English and full PDF in Spanish (8 pages)." }
+            { es:"Página-resumen en español e inglés y PDF completo en español (10 páginas), con nota de vigencia de noviembre de 2026.", en:"Summary page in Spanish and English and full PDF in Spanish (10 pages), with a November 2026 update note." }
           ] }
       ] }
   ],
@@ -431,6 +472,26 @@ const CONTENIDO = {
             { es:"Cofundador, junto con un socio economista con experiencia en asuntos regulatorios.", en:"Co-founder, alongside a partner economist with regulatory affairs experience." },
             { es:"Me encargo del segmento de importadores, de la validación del servicio con empresas y de la prospección comercial.", en:"I cover the importer segment, service validation with companies and commercial prospecting." },
             { es:"Automaticé la búsqueda de prospectos y la elaboración de sus fichas con agentes de IA.", en:"I automated prospect search and profile building with AI agents." }
+          ] }
+      ] },
+    { imagen:"consultoria",
+      etiqueta:{ es:"Trabajo independiente",
+                 en:"Independent work" },
+      titulo:{ es:"Consultoría en Business Intelligence",
+               en:"Business Intelligence consulting" },
+      desc:{ es:"Modelos de datos, depuración de fuentes y tableros en Power BI de ventas, margen e inventario.",
+             en:"Data models, source clean-up and Power BI dashboards for sales, margin and inventory." },
+      url:null, estado:{ es:"Trabajo privado", en:"Private work" },
+      detalle:[
+        { titulo:{ es:"Qué hago", en:"What I do" },
+          items:[
+            { es:"Modelos de datos y depuración de fuentes.", en:"Data models and source clean-up." },
+            { es:"Tableros en Power BI de ventas, margen e inventario.", en:"Power BI dashboards for sales, margin and inventory." },
+            { es:"Propuestas de capacitación en Excel y Power BI.", en:"Training proposals for Excel and Power BI." }
+          ] },
+        { titulo:{ es:"Por qué no se ve aquí", en:"Why it is not shown here" },
+          items:[
+            { es:"Es trabajo para otras empresas y no lo publico. Las herramientas de este portafolio muestran el mismo tipo de trabajo con datos sintéticos.", en:"It is work for other companies and I do not publish it. The tools in this portfolio show the same kind of work with synthetic data." }
           ] }
       ] }
   ],

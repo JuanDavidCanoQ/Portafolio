@@ -429,6 +429,10 @@ body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .filtro span{color:var(--text-dim);font:600 var(--fs-small)/1 var(--mono)}
 .filtro[aria-pressed="true"]{border-color:var(--grad-a);color:var(--link)}
+/* Mini gráfico de las tarjetas de investigación */
+#invGrid .case-thumb{aspect-ratio:auto}
+.mini{padding:18px 20px 44px}.mini .rot{margin:0;color:var(--text-dim)}
+.mini .barra{gap:3px 10px;font-size:var(--fs-small)}.mini .barra i{height:8px}
 .clave{height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px 34px}
 .clave b{font-size:var(--fs-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:var(--accent-text)}
 .clave span{font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
@@ -485,6 +489,7 @@ body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
   #masGrid .case-title{min-height:0;-webkit-line-clamp:3}
   #masGrid .clave{padding:12px 12px 34px}#masGrid .clave b{font-size:var(--fs-lead)}#masGrid .clave span{font-size:var(--fs-label)}
   #masGrid .sello{right:6px;bottom:6px;padding:1px 7px}
+  #invGrid .case-title{min-height:0}
   #habTabla th[scope=row]{width:36%}
   .linea li{grid-template-columns:1fr;gap:0}
 }

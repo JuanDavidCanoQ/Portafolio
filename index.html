@@ -52,6 +52,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
     <div class="nav-right">
       <div class="nav-links">
         <a href="#destacados" data-t="nav_dest">Destacados</a>
+        <a href="#investigacion" data-t="nav_inv">Investigación</a>
         <a href="#trabajos" data-t="nav_mas">Más trabajos</a>
         <a href="#habilidades" data-t="nav_hab">Habilidades</a>
         <a href="#sobremi" data-t="nav_sobremi">Sobre mí</a>
@@ -86,10 +87,19 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
     <div class="grid" id="destGrid"></div>
   </div>
 
+  <!-- Investigación (#investigacion: enlace de las migas de los informes) -->
+  <div class="section-block">
+    <div class="sec-head" id="investigacion" style="--sec-accent:var(--gold);--sec-text:var(--gold-text);">
+      <span class="sec-num">02 —</span><h2 class="sec-title" data-t="sec_inv">Investigación</h2>
+    </div>
+    <p class="sec-intro" data-t="inv_nota"></p>
+    <div class="grid" id="invGrid"></div>
+  </div>
+
   <!-- Más trabajos, con filtro -->
   <div class="section-block">
     <div class="sec-head" id="trabajos" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text);">
-      <span class="sec-num">02 —</span><h2 class="sec-title" data-t="sec_mas">Más trabajos</h2>
+      <span class="sec-num">03 —</span><h2 class="sec-title" data-t="sec_mas">Más trabajos</h2>
     </div>
     <div class="filtros" id="filtros" role="group"></div>
     <div class="grid" id="masGrid"></div>
@@ -98,7 +108,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
   <!-- Habilidades -->
   <div class="section-block">
     <div class="sec-head" id="habilidades" style="--sec-accent:var(--mint);--sec-text:var(--mint-text);">
-      <span class="sec-num">03 —</span><h2 class="sec-title" data-t="sec_hab">Qué sé hacer y dónde verlo</h2>
+      <span class="sec-num">04 —</span><h2 class="sec-title" data-t="sec_hab">Qué sé hacer y dónde verlo</h2>
     </div>
     <div class="panel reveal"><div class="tw"><table class="vg" id="habTabla"></table></div></div>
   </div>
@@ -106,7 +116,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
   <!-- Sobre mí -->
   <div class="section-block">
     <div class="sec-head" id="sobremi" style="--sec-accent:var(--violet);--sec-text:var(--violet-text);">
-      <span class="sec-num">04 —</span><h2 class="sec-title" data-t="sec_about">Sobre mí</h2>
+      <span class="sec-num">05 —</span><h2 class="sec-title" data-t="sec_about">Sobre mí</h2>
     </div>
     <div class="grid" id="aboutGrid"></div>
   </div>

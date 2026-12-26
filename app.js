@@ -45,6 +45,17 @@ const IMAGENES = {
   mando:        () => foto("mando", 800, 500),
   app:          () => foto("finanzas", 800, 500, { idioma: "es" }),   /* la app solo está en español */
   grafico_pronostico: () => graficoPronostico(),
+  consultoria: () => `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="150" fill="var(--panel-2)"/>
+    <rect x="18" y="26" width="46" height="26" rx="6" fill="var(--panel)"/><rect x="18" y="62" width="46" height="26" rx="6" fill="var(--panel)"/><rect x="18" y="98" width="46" height="26" rx="6" fill="var(--panel)"/>
+    <path d="M27 36h28M27 43h18M27 72h28M27 79h22M27 108h28M27 115h14" stroke="var(--text-faint)" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <path d="M64 39c16 0 12 36 28 36M64 75h28M64 111c16 0 12-36 28-36" fill="none" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <circle cx="103" cy="75" r="11" fill="var(--panel)" stroke="var(--rose)" stroke-width="2.5"/><circle cx="103" cy="75" r="3.5" fill="var(--rose)"/>
+    <path d="M114 75h16" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <rect x="130" y="34" width="74" height="82" rx="8" fill="var(--panel)"/>
+    <rect x="139" y="44" width="24" height="5" rx="2.5" fill="var(--text-faint)" opacity=".6"/>
+    <rect x="141" y="84" width="9" height="22" rx="2" fill="var(--grad-a)"/><rect x="155" y="72" width="9" height="34" rx="2" fill="var(--grad-a)"/><rect x="169" y="78" width="9" height="28" rx="2" fill="var(--grad-a)"/><rect x="183" y="60" width="9" height="46" rx="2" fill="var(--mint)"/>
+  </svg>`,
   norvia: () => `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
     <rect width="220" height="150" fill="var(--panel-2)"/>
     <rect x="22" y="22" width="76" height="106" rx="8" fill="var(--panel)"/>
@@ -101,12 +112,12 @@ function caseCardHTML({ accentVar, pieza, ctaUrl, ctaLabel, detalleKey }){
   const link = ctaUrl
     ? `<a href="${ctaUrl}" ${destino(ctaUrl)} class="case-link">${esc(ctaLabel)}<span class="sr-only">: ${esc(titulo)}</span>${DOMINIOS.test(ctaUrl) ? ' <span aria-hidden="true">→</span>' : ""}</a>`
     : `<span class="case-link case-link-soon">${esc(T(pieza.estado) || t("btn_soon"))}</span>`;
-  const vista = pieza.clave
+  const vista = pieza.mini ? miniGrafico(pieza.mini) : pieza.clave
     ? `<div class="clave"><b>${esc(T(pieza.clave.valor))}</b><span>${esc(T(pieza.clave.texto))}</span></div>`
     : IMAGENES[pieza.imagen]();
   return `
   <article class="panel case-card c-3" style="--accent:var(${accentVar});--accent-text:var(${accentVar}-text);">
-    <div class="case-thumb"${pieza.clave ? "" : ' aria-hidden="true"'}>${vista}${sello(pieza.sello)}</div>
+    <div class="case-thumb"${pieza.clave || pieza.mini ? "" : ' aria-hidden="true"'}>${vista}${sello(pieza.sello)}</div>
     <div class="case-body">
       <span class="case-type">${esc(T(pieza.etiqueta))}</span>
       <h3 class="case-title">${esc(titulo)}</h3>
@@ -118,6 +129,10 @@ function caseCardHTML({ accentVar, pieza, ctaUrl, ctaLabel, detalleKey }){
     </div>
   </article>`;
 }
+
+/* Mini gráfico de las tarjetas de investigación: barras desde cero; en gris, la referencia. Cifras del propio informe. */
+const miniGrafico = g => `<div class="mini"><p class="rot">${esc(T(g.titulo))}</p>${g.barras.map(b => `
+      <div class="barra"><span>${esc(T(b.nombre))}</span><b>${esc(T(b.texto))}</b><i style="--ancho:${b.ancho}%;--lleno:100%;--c:var(--${b.ref ? "text-faint" : "gold"})"></i></div>`).join("")}</div>`;
 
 /* ------------------------------------------------------- TRABAJO DESTACADO */
 function renderDestacados(){
@@ -149,10 +164,9 @@ function graficoPronostico(){
 }
 
 /* ------------------------------------------------------------ MÁS TRABAJOS
-   Un solo catálogo con filtro. #soluciones, #investigacion e #iniciativas son los enlaces de las migas de cada pieza. */
+   Un solo catálogo con filtro. #soluciones e #iniciativas son los enlaces de las migas de cada pieza; #investigacion es su propia sección. */
 const GRUPOS = [
   { id:"soluciones",    grupo:"herramientas",  color:"--cyan", filtro:"f_herramientas" },
-  { id:"investigacion", grupo:"investigacion", color:"--gold", filtro:"f_investigacion" },
   { id:"iniciativas",   grupo:"iniciativas",   color:"--rose", filtro:"f_iniciativas" }
 ];
 const filtroDeLaDireccion = () => (GRUPOS.find(g => "#" + g.id === location.hash) || { id:"todo" }).id;
@@ -162,14 +176,13 @@ function renderFiltros(){
   const boton = (id, texto, n) => `<button type="button" class="btn filtro" ${id === "todo" ? "" : `id="${id}"`} data-filtro="${id}" aria-pressed="${FILTRO === id}">${esc(t(texto))} <span>${n}</span></button>`;
   return boton("todo", "f_todo", GRUPOS.reduce((s, g) => s + CONTENIDO[g.grupo].length, 0)) + GRUPOS.map(g => boton(g.id, g.filtro, CONTENIDO[g.grupo].length)).join("");
 }
-function renderMas(){
-  return GRUPOS.filter(g => FILTRO === "todo" || FILTRO === g.id).map(g => CONTENIDO[g.grupo].map((p, i) => caseCardHTML({
-    accentVar: g.color, pieza: p,
-    ctaUrl: DETALLE_CFG[g.grupo].url(p),
-    ctaLabel: t(etiquetaBoton(g.grupo, p)),
-    detalleKey: p.detalle ? g.grupo + ":" + i : null
-  })).join("")).join("");
-}
+const tarjetas = grupo => CONTENIDO[grupo].map((p, i) => caseCardHTML({
+  accentVar: DETALLE_CFG[grupo].color, pieza: p,
+  ctaUrl: DETALLE_CFG[grupo].url(p),
+  ctaLabel: t(etiquetaBoton(grupo, p)),
+  detalleKey: p.detalle ? grupo + ":" + i : null
+})).join("");
+const renderMas = () => GRUPOS.filter(g => FILTRO === "todo" || FILTRO === g.id).map(g => tarjetas(g.grupo)).join("");
 function pintarMas(){
   document.getElementById("filtros").innerHTML = renderFiltros();
   document.getElementById("masGrid").innerHTML = renderMas();
@@ -225,6 +238,7 @@ function render(){
   set("heroGrid",    renderHero());
   set("kpis",        renderMetricas());
   set("destGrid",    renderDestacados());
+  set("invGrid",     tarjetas("investigacion"));
   pintarMas();
   set("habTabla",    renderHabilidades());
   set("aboutGrid",   renderPerfil());
