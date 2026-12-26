@@ -35,15 +35,16 @@ const CONTENIDO = {
     hero_h1:      { es:"Convierto la planeación comercial manual en <em>modelos y herramientas confiables</em>",
                     en:"I turn manual sales planning into <em>reliable models and tools</em>" },
     hero_ver:     { es:"Ver mi trabajo", en:"See my work" },
-    hero_pie:     { es:"Panel ejecutivo de mercadeo", en:"Executive marketing dashboard" },
-    hero_pie2:    { es:"Diseño real, con datos sintéticos.", en:"Real design, synthetic data." },
+    hero_alt:     { es:"Tres aplicaciones en un monitor, un portátil y un teléfono", en:"Three apps on a monitor, a laptop and a phone" },
+    hero_pie:     { es:"Panel, presupuesto y finanzas", en:"Dashboard, budget and finance" },
+    hero_pie2:    { es:"Aplicaciones propias, con datos sintéticos.", en:"My own apps, with synthetic data." },
     help_text:   { es:"¿El presupuesto se arma en hojas sueltas, los reportes toman días o nadie confía del todo en las cifras? Ese es el tipo de problema que resuelvo.",
                    en:"Is the budget built in scattered spreadsheets, do reports take days, or does nobody fully trust the numbers? That's the kind of problem I solve." },
     link_email:  { es:"Escríbeme", en:"Email me" },
 
     btn_more:             { es:"Detalles", en:"Details" },
     btn_close:            { es:"Cerrar", en:"Close" },
-    btn_view_project: { es:"Abrir herramienta", en:"Open tool" },      /* se usa en la misma página (interactiva:true) */
+    btn_view_project: { es:"Ver herramienta", en:"View tool" },        /* página con la aplicación para usar (interactiva:true) */
     btn_view_solution:{ es:"Ver solución", en:"View solution" },        /* página de presentación */
     btn_view_case:    { es:"Ver caso", en:"View case" },
     cv_btn:       { es:"Solicitar hoja de vida", en:"Request resume" },
@@ -52,8 +53,8 @@ const CONTENIDO = {
                        en:"Hi Juan David,\n\nI saw your portfolio and would like to receive your resume.\n\nName:\nCompany:\nRole:\nReason for the request:\nContact email or phone:\n\nThank you." },
 
     sec_dest:     { es:"Trabajo destacado", en:"Featured work" },
-    dest_nota:    { es:"Los dos primeros son trabajo real en una empresa, mostrado con datos sintéticos y sin su nombre. El tercero es un estudio propio con datos públicos.",
-                    en:"The first two are real company work, shown with synthetic data and without the company's name. The third is my own study, based on public data." },
+    dest_nota:    { es:"Los dos primeros son trabajo real en una empresa, sin su nombre. Las imágenes son de demostraciones con datos sintéticos. El tercero es un estudio propio con datos públicos.",
+                    en:"The first two are real work for a company that is not named. The images show demos with synthetic data. The third is my own study, based on public data." },
     sec_mas:      { es:"Más trabajos", en:"More work" },
     sec_hab:      { es:"Qué sé hacer y dónde verlo", en:"What I can do and where to see it" },
     sec_about:    { es:"Sobre mí", en:"About me" },
@@ -130,7 +131,7 @@ const CONTENIDO = {
           en:"It can cut that work to one or two weeks. This is an estimate: it has yet to complete a full annual cycle." },
       chips:["Python", "JavaScript", { es:"Elasticidad precio", en:"Price elasticity" }],
       url:"https://modelo-presupuesto.vercel.app/", boton:"btn_view_case" },
-    { color:"orange-fill", imagen:"panel_inicio", sello:"sello_sint",
+    { color:"orange-fill", imagen:"panel", sello:"sello_sint",
       tipo:{ es:"Caso de negocio · Business Intelligence", en:"Business case · Business Intelligence" },
       titulo:{ es:"Panel ejecutivo de mercadeo", en:"Executive marketing dashboard" },
       estado:{ tono:"uso", es:"En uso", en:"In use" },

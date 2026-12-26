@@ -33,17 +33,17 @@ const ICONOS = {
 };
 
 /* --------------------------------------------------------------- IMÁGENES
-   Capturas en imagenes/. Con versión oscura y clara: el tema decide cuál se ve, y la oculta no se descarga (loading="lazy"). */
-const foto = (nombre, ancho, alto, alt = "", extra = "") => ["oscuro", "claro"].map(m =>
-  `<img class="solo-${m}" src="imagenes/${nombre}_${m}.webp" width="${ancho}" height="${alto}" alt="${esc(alt)}" loading="lazy" ${extra}>`).join("");
+   Láminas de imagenes/, por tema e idioma: el tema decide cuál se ve, y la oculta no se descarga (loading="lazy"). */
+const foto = (nombre, ancho, alto, { alt = "", extra = "", idioma = LANG } = {}) => ["oscuro", "claro"].map(m =>
+  `<img class="solo-${m}" src="imagenes/${nombre}_${m}_${idioma}.webp" width="${ancho}" height="${alto}" alt="${esc(alt)}" loading="lazy" ${extra}>`).join("");
 const IMAGENES = {
-  presupuesto:  () => '<img class="luz" src="imagenes/presupuesto.webp" width="1100" height="688" alt="" loading="lazy">',
-  panel_inicio: () => foto("panel_inicio", 1100, 688),
-  matriz:       () => foto("matriz", 640, 400),
-  quiebres:     () => foto("quiebres", 640, 400),
-  simulador:    () => foto("simulador", 640, 400),
-  mando:        () => foto("mando", 640, 400),
-  app:          () => `<div class="telefonos"><span>${foto("app_inicio", 300, 649)}</span><span>${foto("app_presupuesto", 300, 649)}</span></div>`,
+  presupuesto:  () => foto("presupuesto", 1100, 688),
+  panel:        () => foto("panel", 1100, 688),
+  matriz:       () => foto("matriz", 800, 500),
+  quiebres:     () => foto("quiebres", 800, 500),
+  simulador:    () => foto("simulador", 800, 500),
+  mando:        () => foto("mando", 800, 500),
+  app:          () => foto("finanzas", 800, 500, { idioma: "es" }),   /* la app solo está en español */
   grafico_pronostico: () => graficoPronostico(),
   norvia: () => `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
     <rect width="220" height="150" fill="var(--panel-2)"/>
@@ -79,8 +79,8 @@ function renderHero(){
       <a class="btn" href="${S.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
-  <a class="cap portada-cap" href="${CONTENIDO.destacados[1].url}" data-int>
-    <span class="marco">${foto("panel_categorias", 1200, 675, t("hero_pie"), 'fetchpriority="high"')}${sello("sello_sint")}</span>
+  <a class="cap portada-cap" href="#soluciones">
+    <span class="marco">${foto("familia", 1200, 750, { alt: t("hero_alt"), extra: 'fetchpriority="high"' })}${sello("sello_sint")}</span>
     <span class="pie"><b>${esc(t("hero_pie"))}</b>${esc(t("hero_pie2"))}</span>
   </a>`;
 }

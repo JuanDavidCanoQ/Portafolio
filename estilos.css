@@ -387,8 +387,7 @@ body.modal-open{overflow:hidden}
 body:not(.listo) main{min-height:100vh;visibility:hidden}
 /* Capturas con versión oscura y clara */
 body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
-.theme-dark .luz{filter:brightness(.9)}
-.sello{position:absolute;right:10px;bottom:10px;z-index:2;padding:2px 9px;border:1px solid var(--line-strong);border-radius:var(--r-pill);
+.sello{position:absolute;left:10px;bottom:10px;z-index:2;padding:2px 9px;border:1px solid var(--line-strong);border-radius:var(--r-pill);
   background:var(--panel);font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
 
 /* Portada */
@@ -407,7 +406,7 @@ body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
 /* Trabajo destacado */
 .dest{grid-column:span 12;flex-direction:row;padding:0}
 .dest-img{position:relative;flex:0 0 44%;display:flex;background:var(--panel-2);border-right:1px solid var(--line);overflow:hidden}
-.dest-img img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.dest-img img{width:100%;height:100%;object-fit:cover}
 .dest-body{flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column}
 .dest-top{display:flex;justify-content:space-between;gap:12px}
 .dest-body h3{font-size:var(--fs-h2);font-weight:800;line-height:1.25;margin:4px 0 14px}
@@ -430,13 +429,9 @@ body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .filtro span{color:var(--text-dim);font:600 var(--fs-small)/1 var(--mono)}
 .filtro[aria-pressed="true"]{border-color:var(--grad-a);color:var(--link)}
-.case-thumb > img{object-position:left top}
 .clave{height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px 34px}
 .clave b{font-size:var(--fs-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:var(--accent-text)}
 .clave span{font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
-.telefonos{height:100%;display:flex;justify-content:center;gap:14px;padding:16px 16px 0}
-.telefonos span{flex:0 1 38%;overflow:hidden;border:1px solid var(--line-strong);border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0}
-.telefonos img{width:100%;height:auto}
 
 /* Habilidades y Sobre mí */
 #habTabla th[scope=row]{width:30%;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;font:700 var(--fs-ui)/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--text)}
@@ -489,7 +484,6 @@ body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
   #masGrid .case-desc{display:none}
   #masGrid .case-title{min-height:0;-webkit-line-clamp:3}
   #masGrid .clave{padding:12px 12px 34px}#masGrid .clave b{font-size:var(--fs-lead)}#masGrid .clave span{font-size:var(--fs-label)}
-  #masGrid .telefonos{padding:10px 8px 0;gap:6px}#masGrid .telefonos span{flex-basis:48%}
   #masGrid .sello{right:6px;bottom:6px;padding:1px 7px}
   #habTabla th[scope=row]{width:36%}
   .linea li{grid-template-columns:1fr;gap:0}
