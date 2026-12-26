@@ -304,7 +304,7 @@ const CONTENIDO = {
   /* ------------------------------------------------------------ INVESTIGACIÓN */
   investigacion: [
     { sello:"sello_pub",
-      clave:{ valor:{ es:"+32 millones", en:"32M+" }, texto:{ es:"de documentos electrónicos recibe la DIAN cada día", en:"electronic documents reach DIAN every day" } },
+      clave:{ valor:{ es:"+32 millones", en:"32M+" }, texto:{ es:"de documentos electrónicos recibe la DIAN cada día (dic. 2024)", en:"electronic documents reach DIAN every day (Dec 2024)" } },
       etiqueta:{ es:"Mercado · datos a ago 2026",
                  en:"Market · data as of Aug 2026" },
       titulo:{ es:"Analítica sobre la factura electrónica en Colombia",
