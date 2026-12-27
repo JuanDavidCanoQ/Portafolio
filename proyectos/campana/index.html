@@ -20,6 +20,9 @@
 /* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
 /* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
 /* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* v1.6 (2026-12-26, «Más propio»): letra más grande; el título de cada sección se queda fijo y se achica al bajar; una sola letra, Manrope.
+   Regla de color: el azul es para lo que se puede tocar; los demás colores, solo dentro de los gráficos y los estados. Ningún color cambió de valor.
+   Se fueron los degradados en textos y botones, el fondo de puntos, los brillos que siguen al cursor, la numeración, las flechas y las mayúsculas en letra de máquina. */
 /* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
 @font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
 @font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
@@ -49,13 +52,13 @@
   --scrim:rgba(5,9,18,.8);
   --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
   /* Escala de tipografía (únicos tamaños permitidos) */
-  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
-  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
-  --fs-h1:clamp(30px,3.6vw,40px);
+  --fs-label:13px; --fs-small:14px; --fs-ui:15px; --fs-body:16px;
+  --fs-lead:20px; --fs-h3:18px; --fs-h2:26px; --fs-display:32px;
+  --fs-h1:clamp(32px,3.6vw,44px);
   /* Radios (únicos permitidos, además de 50% para círculos) */
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
-  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+  --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
 }
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
@@ -75,24 +78,20 @@ body.theme-dark{
 
 /* --- Base --- */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-h) + 12px)}
 html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
-:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
-/* --- Fondo: difuminados + halo del cursor + partículas --- */
+/* --- Fondo: difuminados quietos --- */
 body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
   radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
   radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
   radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
   radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
-.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
 
 /* --- Barra superior --- */
 .topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
@@ -101,21 +100,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
   display:flex;align-items:center;gap:18px}
 .brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
-.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
-.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
-.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
-  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
-.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
-.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
-  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
-@keyframes jdcOrbit{to{transform:rotate(360deg)}}
-.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-name{font-size:var(--fs-ui);font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
 .nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
   border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
   text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
-.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-home:hover{border-color:var(--link);color:var(--link)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
@@ -123,15 +113,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
-.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--link)}
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
-.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+.lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
   border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
-.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
   font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--grad-a)}
+.theme-toggle:hover{border-color:var(--link)}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -142,33 +132,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
 .nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
 
-/* --- Contenedor y barra de sección fija ---
-   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
-   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
-   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+/* --- Contenedor y título de sección fijo ---
+   Arranca grande y sin caja. Al quedar arriba, jdc-nav.js le pone la clase «fija»: se achica y toma el mismo fondo de la barra superior.
+   El id de la sección va en su bloque (section o .section-block), nunca en el título: un enlace a un título fijo cae al final de la sección. */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
-.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
-  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
-.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
-  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
-  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
-.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
-  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
-  background:color-mix(in srgb,var(--ink) 55%,transparent);
-  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
-.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
-.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
-  position:relative;padding-left:13px}
-.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
-.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+.sec-head{position:sticky;top:var(--nav-h);z-index:150;min-height:var(--band-h);margin:0 calc(var(--gutter)*-1) 4px;padding:0 var(--gutter);display:flex;align-items:center}
+.sec-head::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 94%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .18s}
+.sec-head.fija::after{opacity:1}
+.sec-title{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.25;letter-spacing:-.01em;transform-origin:0 50%;transition:transform .18s}
+.sec-head.fija .sec-title{transform:scale(.625)}
+.sec-intro{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim);margin:0 0 24px;max-width:720px;text-wrap:pretty}
 
 /* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
-  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+  background:var(--link);color:var(--panel);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.ext-ic{margin-left:3px;opacity:.75}
 
 /* --- Migas de pan --- */
 .crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
@@ -181,44 +161,41 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .crumbs a:hover{text-decoration:underline}
 .crumbs + header{padding-top:32px}
 
-/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+/* --- Presentación: etiqueta, título, entrada, datos y botones, en ese orden --- */
 .hero{padding:32px 0 30px}
-.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
-.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.eyebrow{display:block;margin:0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal}
+.lead{margin:0;max-width:760px;font-size:var(--fs-lead);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
 .by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
 .by b{color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+/* Datos de la pieza en un renglón, separados por un punto */
+/* Enlace dentro de un texto */
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;margin-top:20px;font-size:var(--fs-ui);line-height:1.7;color:var(--text-dim)}
+.chip:not(:last-child)::after{content:"·";margin:0 8px;color:var(--text-faint)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-section,.section-block{padding:40px 0 6px}
+section,.section-block{padding:80px 0 6px;scroll-margin-top:-124px}
 
 /* --- Rejilla y tarjetas --- */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
 .c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
 .c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
-  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
-  transition:transform .18s ease,box-shadow .18s ease}
-.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
-/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
-.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
-  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
-.panel:hover::before{opacity:1}
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
 /* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
 .panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
 .panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
 .panel :where(ul,ol){margin:0;padding-left:18px}
 .panel :where(li + li){margin-top:8px}
 .panel :where(p + p,p + ul,ul + p){margin-top:12px}
-/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
-.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
-.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
-.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Título corto de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font-size:var(--fs-ui);font-weight:700;line-height:1.5;color:var(--text)}
+.vnote{margin:14px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--text-dim)}
+.nota{background:var(--panel-2)}
 /* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
 .estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
-  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+  font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
 .estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
 .estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
 .estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
@@ -234,7 +211,7 @@ section,.section-block{padding:40px 0 6px}
 /* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
 .tw{overflow-x:auto}
 table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
-table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
 table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
 table.vg tr:last-child td{border-bottom:none}
 table.vg .num{text-align:right}
@@ -243,14 +220,13 @@ table.vg.densa td{padding:6px 10px}
 
 /* --- Capturas: galería, imagen con pie y ampliación --- */
 .gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
-.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
-.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:border-color .15s ease}
+.cap:hover{border-color:var(--link)}
 .cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .cap button:focus-visible{outline-offset:-3px}
 .cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
 .cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
 .cap figcaption b{display:block;font-weight:700;color:var(--text)}
-.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
 .ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
   background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ampliar.on{display:flex}
@@ -261,58 +237,50 @@ table.vg.densa td{padding:6px 10px}
   background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .modal-back.open{display:flex}
 .modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
-  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
 .modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
   background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
-.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-close:hover{color:var(--text);border-color:var(--link)}
 .modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
 .modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 body.modal-open{overflow:hidden}
 
-/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
-   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
-.case-card{padding:0;display:flex;flex-direction:column}
-.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): dibujo, tema, nombre, explicación y, al pie, el enlace y el origen de los datos.
+   Toda la tarjeta lleva al enlace. El texto se ve completo: nada se recorta. */
+.case-card{padding:0}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);overflow:hidden}
 .case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
-.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
-  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
-.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-.case-actions > *{white-space:nowrap}
-.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
-  color:var(--link);text-decoration:none}
-.case-link:hover{text-decoration:underline}
-.case-link-soon{color:var(--text-faint);cursor:default}
-.case-link-soon:hover{text-decoration:none}
-.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
-  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
-  transition:border-color .18s ease,color .18s ease}
-.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+.case-body{padding:20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.case-type{font-size:var(--fs-label);line-height:1.4;color:var(--text-dim)}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-ui);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.case-actions{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.case-link{padding:8px 0;border:0;background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:var(--link);text-decoration:none;white-space:nowrap;cursor:pointer}
+.case-link::after{content:"";position:absolute;inset:0;z-index:3}
+.case-card:hover{border-color:var(--line-strong)}
+.case-card:hover .case-link:not(.aparte),.case-link.aparte:hover{text-decoration:underline;text-underline-offset:3px}
+/* Segunda acción, cuando la pieza además tiene un enlace */
+.case-link.aparte{position:relative;z-index:4;font-weight:600;color:var(--text-dim)}
+.case-link.aparte::after{content:none}
+.case-card .origen{margin-left:auto;font-size:var(--fs-label);color:var(--text-dim)}
 
 /* --- Pieza anterior y siguiente --- */
 .piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
 .piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
   background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
-.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav a:hover{border-color:var(--link)}
 .piece-nav .next{text-align:right;align-items:flex-end}
-.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav small{font-size:var(--fs-label);color:var(--text-dim)}
 .piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
 
 /* --- Botones: una sola medida --- */
-.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;min-height:44px;padding:9px 20px;border-radius:var(--r-pill);
   border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
-.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
-.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
-.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+  transition:border-color .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.btn.primary{background:var(--link);border-color:transparent;color:var(--panel)}
+.btn.primary:hover{color:var(--panel);filter:brightness(1.07)}
 
 /* --- Pie --- */
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
@@ -327,30 +295,23 @@ body.modal-open{overflow:hidden}
 
 /* --- Página 404 --- */
 .e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
-.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 .num{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
 .e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .e404 p{margin:0;max-width:560px;color:var(--text-dim)}
 
-/* --- Aparición al hacer scroll --- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
-.reveal.visible{opacity:1;transform:none}
-
-/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila --- */
+@media (max-width:1240px){ .nav-home + .brand-block{display:none} }
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
 @media (max-width:1080px){
   .c-3{grid-column:span 6}
-  .nav-home + .brand-block .brand-name{display:none}
-  .nav-links{gap:14px}
   .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
-}
-
-/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
-@media (max-width:860px){
+  .nav-home + .brand-block{display:flex}
   .nav-burger{display:flex}
   .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
     background:var(--panel);box-shadow:var(--shadow);
     border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
   .nav-links.open{display:flex}
-  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}
   .nav-links a:last-child{border-bottom:none}
   .nav-links a.active{color:var(--link)}
   .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
@@ -358,40 +319,39 @@ body.modal-open{overflow:hidden}
 
 /* --- Celular --- */
 @media (max-width:760px){
-  :root{--gutter:16px}
+  :root{--gutter:16px;--band-h:52px;--fs-lead:18px;--fs-h2:22px;--fs-display:26px}
   .nav-right{gap:10px}
+  section,.section-block{padding-top:64px;scroll-margin-top:-108px}
+  .sec-head.fija .sec-title{transform:scale(.77)}
+  .panel{padding:20px}
+  .case-card{padding:0}
+  .btn{padding-inline:16px}
   .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
-  .sec-title{font-size:var(--fs-lead)}
   .gal{grid-template-columns:1fr}
   .topnav-inner{gap:12px}
   .foot-in{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:520px){
-  .brand-name{display:none}
+  .nav-home + .brand-block{display:none}
   .piece-nav{grid-template-columns:1fr}
   .piece-nav .next{text-align:left;align-items:flex-start}
 }
-@media (max-width:360px){ .nav-home + .brand-block{display:none} }
 
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .brand-mark .orbit{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
-  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
 /* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
 @media print{
-  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
-  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.btn,.ampliar,.modal-back,body::before,.sec-head::after{display:none!important}
   html,body{background:none!important}
   main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
-  .reveal{opacity:1!important;transform:none!important}
-  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
   .sec-head{position:static!important}
+  .sec-title{transform:none!important}
   h1,h2,h3,.sec-head{break-after:avoid}
   figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
   .tw,.gal{overflow:visible!important}
@@ -408,24 +368,23 @@ html[lang^=en] .v-es,html:not([lang^=en]) .v-en,body.theme-dark .t-claro,body:no
 .app-t .btn{flex:none;white-space:nowrap}
 .app-t b{line-height:1.35;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
 .app-v:hover{border-color:var(--sec-text,var(--link))}
-.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
-/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+/* ===== JDC componentes v1.6 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
 .gr-w{position:relative;margin-top:14px}
 .gr{width:100%;height:auto;display:block}
-.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:500 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
 .ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
 .gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
 .gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
 .gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
 /* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
-.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+.gr text{font:500 12px var(--sans);fill:var(--text-dim)}
 /* JDC-EXCEPCION FIN */
 
-.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}.fig:hover{transform:none}
+.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}
 .gr .f{font-weight:700;fill:var(--text)}.gr .t{font-size:var(--fs-small);font-family:var(--sans)}.gr .g{font-size:var(--fs-ui);font-family:var(--sans)}.gr .hl{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.gr .z{cursor:pointer}
 .gr-w{touch-action:pan-y}.gr-tip{z-index:3;line-height:1.5;transition:opacity .12s}.gr-tip i{color:var(--text-faint);font-style:normal}
 .ley{row-gap:4px}.ley span{display:inline-flex;align-items:center}.ley i{margin-right:7px;background:var(--k)}.ley .m-d{width:20px;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}.ley .m-b{width:12px;height:12px}.ley .m-p{width:10px;height:10px;border-radius:50%}.ley .m-c{width:11px;height:11px;border-radius:50%;background:none;border:2px solid var(--k)}.ley .m-r{width:9px;height:9px;transform:rotate(45deg)}.ley .m-a{width:0;height:0;background:none;border-left:7px solid var(--k);border-block:5px solid transparent;border-radius:0}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fig .ctl + p,.fig .fila + p{margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
 .fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.fila .ctl{margin:0}
 .ran{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}.ran input{width:210px;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}.ran input::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a);box-shadow:0 0 0 1px var(--line-strong)}.ran input::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a)}.ran output{min-width:52px;color:var(--text);font-weight:700}
 .sel{padding:9px 34px 9px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--panel-2);font-size:var(--fs-ui);font-weight:600}
@@ -446,30 +405,29 @@ if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
 d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </script>
 
-<div id="prog" class="scroll-progress"></div><canvas id="bg" class="particles-bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#resultado" data-es="Resultado" data-en="Result">Resultado</a><a href="#azar" data-es="Azar" data-en="Chance">Azar</a><a href="#metodo" data-es="Método" data-en="Method">Método</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#resultado" data-es="Resultado" data-en="Result">Resultado</a><a href="#azar" data-es="Azar" data-en="Chance">Azar</a><a href="#metodo" data-es="Método" data-en="Method">Método</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
 <main class="wrap" id="contenido" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)">
 <nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#estadistica" data-es="Estadística aplicada" data-en="Applied statistics">Estadística aplicada</a></li><li aria-current="page" data-es="Efecto de una campaña" data-en="Campaign impact">Efecto de una campaña</li></ol></nav>
 <header class="hero"><span class="eyebrow" data-es="Estadística · Mercadeo" data-en="Statistics · Marketing">Estadística · Mercadeo</span><h1><span data-es="¿La campaña vendió más" data-en="Did the campaign sell more">¿La campaña vendió más</span> <em data-es="o habría pasado igual?" data-en="or would it have happened anyway?">o habría pasado igual?</em></h1><p class="lead" data-es="Ninguna ciudad es igual a otra, pero una mezcla de varias sí puede parecerse mucho. Ese doble muestra qué habría pasado sin la campaña." data-en="No city is identical to another, but a blend of several can look very similar. That double shows what would have happened without the campaign.">Ninguna ciudad es igual a otra, pero una mezcla de varias sí puede parecerse mucho. Ese doble muestra qué habría pasado sin la campaña.</p><div class="chips"><span class="chip" data-es="Datos simulados" data-en="Simulated data">Datos simulados</span><span class="chip" data-es="Control sintético con placebos" data-en="Synthetic control with placebos">Control sintético con placebos</span><span class="chip" data-es="18 ciudades, 91 semanas" data-en="18 cities, 91 weeks">18 ciudades, 91 semanas</span><span class="chip" data-es="Python, solo numpy" data-en="Python, numpy only">Python, solo numpy</span></div><div class="ctas"><a class="btn primary" href="#resultado" data-es="Ver el resultado" data-en="See the result">Ver el resultado</a><a class="btn" href="https://github.com/JuanDavidCanoQ/Portafolio/blob/main/proyectos/campana/modelo.py" data-es="Ver el código" data-en="View the code" target="_blank" rel="noopener noreferrer">Ver el código</a></div><div class="kpis clave" style="--kpi-cols:3;--kpi-cols-md:1"><div class="kpi"><b data-es="+7,7 %" data-en="+7.7%">+7,7 %</b><span data-es="de venta por la campaña; el efecto real de la simulación es 6,9 %" data-en="in sales from the campaign; the true effect in the simulation is 6.9%">de venta por la campaña; el efecto real de la simulación es 6,9 %</span></div><div class="kpi"><b data-es="Puesto 1 de 18" data-en="Rank 1 of 18">Puesto 1 de 18</b><span data-es="ninguna ciudad sin campaña muestra un salto tan grande" data-en="no city without a campaign shows a jump that large">ninguna ciudad sin campaña muestra un salto tan grande</span></div><div class="kpi"><b data-es="36,6 %" data-en="36.6%">36,6 %</b><span data-es="diría la comparación con el año anterior, que confunde campaña y crecimiento" data-en="is what comparing with last year would say, mixing campaign and growth">diría la comparación con el año anterior, que confunde campaña y crecimiento</span></div></div></header>
-<section id="resultado"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">01 —</span><h2 class="sec-title" data-es="La ciudad y su doble" data-en="The city and its double">La ciudad y su doble</h2></div>
+<section id="resultado"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><h2 class="sec-title" data-es="La ciudad y su doble" data-en="The city and its double">La ciudad y su doble</h2></div>
 <div class="grid"><figure class="panel fig c-12"><h3 data-es="Van juntas hasta que empieza la campaña" data-en="They move together until the campaign starts">Van juntas hasta que empieza la campaña</h3><p class="sub" data-es="El doble se arma solo con las semanas anteriores. Lo que se separa después es lo que se le puede atribuir a la campaña." data-en="The double is built only from earlier weeks. What separates afterwards is what can be credited to the campaign.">El doble se arma solo con las semanas anteriores. Lo que se separa después es lo que se le puede atribuir a la campaña.</p><div class="ctl" data-ctl="ver" role="group" aria-label="Periodo" data-es-aria="Periodo" data-en-aria="Period"><button type="button" class="btn" data-v="cerca" aria-pressed="true" data-es="Últimas 39 semanas" data-en="Last 39 weeks">Últimas 39 semanas</button><button type="button" class="btn" data-v="todo" aria-pressed="false" data-es="Todo el periodo" data-en="Whole period">Todo el periodo</button></div><div class="gr-w" data-g="doble" data-es-aria="Venta semanal de la ciudad con campaña y de su doble" data-en-aria="Weekly sales of the campaign city and its double"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
 </div></section>
-<section id="azar"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">02 —</span><h2 class="sec-title" data-es="¿Pudo ser azar?" data-en="Could it be chance?">¿Pudo ser azar?</h2></div>
+<section id="azar"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><h2 class="sec-title" data-es="¿Pudo ser azar?" data-en="Could it be chance?">¿Pudo ser azar?</h2></div>
 <p class="sec-intro" data-es="La misma cuenta se repite en cada ciudad que no tuvo campaña. Si también saltaran, el efecto no sería creíble." data-en="The same calculation is repeated in every city without a campaign. If they jumped too, the effect would not be credible.">La misma cuenta se repite en cada ciudad que no tuvo campaña. Si también saltaran, el efecto no sería creíble.</p><div class="grid"><figure class="panel fig c-12"><h3 data-es="Solo una se separa cuando empieza la campaña" data-en="Only one breaks away when the campaign starts">Solo una se separa cuando empieza la campaña</h3><div class="gr-w" data-g="placebos" data-es-aria="Diferencia entre cada ciudad y su doble" data-en-aria="Gap between each city and its double"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
 <figure class="panel fig c-12"><h3 data-es="Es el salto más grande de los 18" data-en="It is the largest jump of the 18">Es el salto más grande de los 18</h3><div class="gr-w" data-g="puesto" data-es-aria="Cuánto crece la diferencia en cada ciudad" data-en-aria="How much the gap grows in each city"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
 </div></section>
-<section id="metodos"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">03 —</span><h2 class="sec-title" data-es="Qué dirían otros métodos" data-en="What other methods would say">Qué dirían otros métodos</h2></div>
+<section id="metodos"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><h2 class="sec-title" data-es="Qué dirían otros métodos" data-en="What other methods would say">Qué dirían otros métodos</h2></div>
 <div class="grid"><figure class="panel fig c-12"><h3 data-es="Las comparaciones fáciles se equivocan en los dos sentidos" data-en="The easy comparisons miss in both directions">Las comparaciones fáciles se equivocan en los dos sentidos</h3><p class="sub" data-es="Como el efecto real se conoce, se puede ver qué tan lejos queda cada una." data-en="Because the true effect is known, you can see how far off each one is.">Como el efecto real se conoce, se puede ver qué tan lejos queda cada una.</p><div class="gr-w" data-g="metodos" data-es-aria="Efecto estimado por cuatro métodos frente al real" data-en-aria="Effect estimated by four methods versus the true one"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
 </div></section>
-<section id="metodo"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><span class="sec-num">04 —</span><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
-<div class="grid"><article class="panel c-4 reveal"><h3 data-es="El doble" data-en="The double">El doble</h3><p data-es="Es un promedio ponderado de otras ciudades. Los pesos son positivos, suman 1 y se eligen para copiar las 78 semanas previas." data-en="It is a weighted average of other cities. Weights are positive, add up to 1 and are chosen to match the previous 78 weeks.">Es un promedio ponderado de otras ciudades. Los pesos son positivos, suman 1 y se eligen para copiar las 78 semanas previas.</p></article>
-<article class="panel c-4 reveal"><h3 data-es="Una prueba más" data-en="One more test">Una prueba más</h3><p data-es="Si se finge que la campaña empezó antes, el método encuentra 2,1 %, dentro de su margen de error." data-en="If you pretend the campaign started earlier, the method finds 2.1%, within its margin of error.">Si se finge que la campaña empezó antes, el método encuentra 2,1 %, dentro de su margen de error.</p></article>
-<article class="panel c-4 reveal"><h3 data-es="Límites" data-en="Limits">Límites</h3><p data-es="El margen de error es de ±3,3 puntos. Con 18 ciudades, la prueba más exigente posible es 1 en 18. No sirve si la campaña también afectó a las demás." data-en="The margin of error is ±3.3 points. With 18 cities, the strictest possible test is 1 in 18. It fails if the campaign also affected the others.">El margen de error es de ±3,3 puntos. Con 18 ciudades, la prueba más exigente posible es 1 en 18. No sirve si la campaña también afectó a las demás.</p></article>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--violet);--sec-text:var(--violet-text)"><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-4"><h3 data-es="El doble" data-en="The double">El doble</h3><p data-es="Es un promedio ponderado de otras ciudades. Los pesos son positivos, suman 1 y se eligen para copiar las 78 semanas previas." data-en="It is a weighted average of other cities. Weights are positive, add up to 1 and are chosen to match the previous 78 weeks.">Es un promedio ponderado de otras ciudades. Los pesos son positivos, suman 1 y se eligen para copiar las 78 semanas previas.</p></article>
+<article class="panel c-4"><h3 data-es="Una prueba más" data-en="One more test">Una prueba más</h3><p data-es="Si se finge que la campaña empezó antes, el método encuentra 2,1 %, dentro de su margen de error." data-en="If you pretend the campaign started earlier, the method finds 2.1%, within its margin of error.">Si se finge que la campaña empezó antes, el método encuentra 2,1 %, dentro de su margen de error.</p></article>
+<article class="panel c-4"><h3 data-es="Límites" data-en="Limits">Límites</h3><p data-es="El margen de error es de ±3,3 puntos. Con 18 ciudades, la prueba más exigente posible es 1 en 18. No sirve si la campaña también afectó a las demás." data-en="The margin of error is ±3.3 points. With 18 cities, the strictest possible test is 1 in 18. It fails if the campaign also affected the others.">El margen de error es de ±3,3 puntos. Con 18 ciudades, la prueba más exigente posible es 1 en 18. No sirve si la campaña también afectó a las demás.</p></article>
 </div></section>
-<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://jdc-portafolio.vercel.app/proyectos/ubicacion/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Dónde abrir una tienda" data-en="Where to open a store">Dónde abrir una tienda</b></a><a class="next" data-int href="https://jdc-portafolio.vercel.app/proyectos/permanencia/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="Cuánto dura un cliente" data-en="How long customers stay">Cuánto dura un cliente</b></a></nav>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://jdc-portafolio.vercel.app/proyectos/ubicacion/"><small data-es="Anterior" data-en="Previous">Anterior</small><b data-es="Dónde abrir una tienda" data-en="Where to open a store">Dónde abrir una tienda</b></a><a class="next" data-int href="https://jdc-portafolio.vercel.app/proyectos/permanencia/"><small data-es="Siguiente" data-en="Next">Siguiente</small><b data-es="Cuánto dura un cliente" data-en="How long customers stay">Cuánto dura un cliente</b></a></nav>
 </main>
-<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#estadistica"><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
 <script>
 var R={"ciudades":["Alborada","Brisas","Cañaveral","Dos Ríos","Encinas","Floral","Granada del Sur","Hatoviejo","Isla Clara","Jardines","La Loma","Mirador","Nogales","Olivares","Puerto Sol","Quebradas","Robledal","San Telmo"],"T0":78,"T":91,"y":[[446.5,445.4,452.1,467.5,472.8,466.7,482.5,514.7,518.0,528.8,526.0,526.5,553.2,525.9,501.8,508.6,508.4,520.6,524.3,516.7,531.9,518.8,515.2,522.6,517.9,504.0,494.0,479.7,489.4,499.8,488.8,497.7,472.4,470.1,477.6,477.0,478.2,452.9,454.6,443.9,440.1,420.5,436.5,431.0,434.3,436.7,451.3,465.3,453.0,463.3,490.3,497.8,495.0,513.9,535.2,519.6,543.4,578.1,561.2,570.3,594.0,607.2,612.1,637.2,631.5,613.4,630.5,624.7,615.6,628.7,635.4,611.4,604.9,611.8,620.4,628.1,625.5,617.6,644.2,651.4,656.3,640.5,626.9,652.5,666.6,682.2,675.7,670.9,649.6,639.9,654.4],[428.8,431.1,426.7,433.9,436.4,438.1,441.8,460.2,450.9,466.8,455.8,454.5,459.3,459.5,442.2,441.1,433.2,437.6,445.0,453.9,462.8,458.9,471.4,479.9,467.3,469.3,465.1,457.4,478.2,465.8,472.8,468.6,457.6,453.8,461.6,464.0,456.5,460.7,458.5,456.3,445.6,441.5,436.5,445.6,434.8,457.0,465.5,462.1,467.8,468.4,491.8,499.7,476.3,497.3,505.8,502.8,509.0,520.2,518.6,529.1,516.9,531.8,522.2,537.5,530.3,521.0,529.4,533.8,528.6,535.0,555.0,543.3,551.2,571.0,567.5,565.5,564.8,562.0,572.4,565.2,578.5,558.5,547.9,556.9,583.2,598.0,574.5,547.7,572.6,550.6,578.0],[482.7,476.4,493.8,466.9,473.5,473.6,493.4,508.6,530.1,523.1,506.6,505.4,517.0,499.2,478.7,478.7,481.1,486.1,522.0,533.5,539.5,517.8,542.2,537.5,552.8,568.7,544.7,529.0,535.3,555.5,547.8,566.3,540.5,529.5,535.6,553.8,560.6,514.8,498.3,479.9,455.9,439.1,440.7,441.3,446.2,451.1,468.3,467.7,448.6,447.7,486.6,467.6,478.8,478.2,485.7,465.8,480.3,494.9,507.7,515.9,511.1,521.3,530.6,553.6,529.8,516.7,518.9,511.4,533.5,550.2,543.8,534.9,560.1,566.8,583.2,600.7,622.3,627.4,652.6,666.9,666.9,647.4,666.4,663.8,716.0,732.3,675.6,690.4,699.0,679.1,688.4],[576.1,584.4,577.9,580.5,574.6,601.2,628.7,675.3,685.1,659.3,665.3,686.0,707.9,659.6,631.2,638.7,630.1,648.9,653.0,678.8,691.5,680.5,677.6,692.4,694.0,704.6,679.7,661.6,667.1,703.6,691.6,715.4,689.2,694.3,678.5,726.5,734.0,674.1,665.2,650.6,613.0,607.3,598.5,611.0,606.4,611.8,603.4,602.9,614.3,610.4,659.6,629.2,638.9,666.1,674.3,682.6,697.2,715.5,722.8,714.9,733.2,769.1,782.0,789.9,798.9,766.6,775.6,784.3,811.1,820.7,800.8,791.9,804.6,843.0,838.0,858.1,880.3,897.9,916.1,917.5,940.6,886.7,899.2,916.9,975.9,1044.6,981.9,1005.2,971.9,964.6,1024.1],[338.3,347.8,360.6,355.9,355.8,369.8,382.2,399.6,411.4,416.2,410.8,409.0,428.3,407.0,404.5,390.9,389.6,398.5,399.6,410.7,416.3,399.9,414.1,412.4,402.6,409.4,396.5,376.2,382.2,399.0,393.2,392.0,384.1,385.4,370.0,388.8,376.2,371.2,362.1,349.6,345.0,339.7,330.4,350.7,350.7,347.3,352.5,361.2,357.9,358.0,377.1,371.9,384.7,395.9,413.8,405.1,416.4,436.1,430.3,444.5,457.8,466.1,482.6,486.6,487.0,474.0,471.7,472.1,491.8,498.5,478.3,479.3,479.4,487.0,502.7,496.1,495.6,486.3,514.6,498.7,498.9,473.6,476.3,476.5,496.8,511.3,489.8,499.5,474.9,491.4,496.4],[552.0,549.2,549.4,578.4,566.6,572.8,580.6,605.5,614.4,608.2,597.6,599.1,620.2,583.0,592.7,580.1,567.6,597.0,595.0,589.1,617.8,596.9,596.2,600.1,600.1,615.1,585.9,587.9,573.9,573.8,569.1,567.2,536.6,530.0,517.0,529.2,522.4,496.7,498.6,483.1,470.6,462.8,479.4,477.0,468.2,476.6,501.6,498.4,505.3,512.3,534.5,547.8,552.4,552.5,573.2,554.9,575.1,586.9,597.2,589.6,591.7,603.7,612.5,628.9,609.4,604.1,599.0,613.2,624.8,630.0,634.0,624.6,623.3,639.1,645.3,634.0,657.0,643.0,640.9,651.3,645.7,620.4,623.8,607.2,630.4,629.4,580.0,597.3,586.2,584.9,583.3],[446.2,453.8,455.1,471.6,466.8,478.6,479.3,513.4,510.1,508.0,505.9,530.6,539.4,493.2,493.7,482.0,468.0,493.9,517.6,528.2,532.7,545.1,543.7,547.2,549.4,548.6,531.4,510.3,535.6,552.4,532.3,552.1,524.8,532.4,508.7,509.5,518.4,506.9,499.0,484.7,445.0,445.3,449.8,471.0,465.5,476.8,478.5,482.8,489.1,492.0,529.9,541.0,550.2,526.2,558.0,547.7,572.1,589.8,587.8,587.7,603.1,605.7,638.4,642.7,639.3,611.8,617.8,620.2,641.9,655.0,648.6,657.3,670.7,680.8,700.6,703.4,715.7,723.5,740.4,749.5,750.6,712.2,702.9,709.3,740.5,768.7,762.2,733.0,734.2,701.2,734.3],[401.5,413.2,420.3,415.1,417.5,439.6,432.1,476.5,485.8,487.9,480.6,489.4,522.1,480.9,465.7,475.4,458.7,461.4,469.5,472.5,485.7,478.4,463.0,478.9,462.7,473.1,457.5,452.8,459.7,467.4,462.3,467.3,474.5,478.0,474.8,472.9,492.0,472.7,471.2,471.8,450.1,446.6,432.0,431.8,437.9,440.9,438.3,438.8,447.9,442.3,461.6,444.4,450.4,461.7,474.3,472.8,487.3,493.7,513.7,517.2,528.3,535.3,545.1,556.6,556.5,558.3,539.1,545.5,549.7,567.4,552.8,548.0,554.9,564.3,542.3,552.5,554.0,556.3,553.7,581.3,576.0,562.7,549.0,564.6,607.0,621.1,593.0,623.0,600.9,605.9,618.9],[318.5,317.0,315.9,317.5,321.5,317.0,323.2,328.1,329.1,325.7,329.0,338.8,326.8,327.3,320.0,324.9,327.3,326.5,323.8,325.7,328.1,339.4,337.7,334.7,331.4,329.4,330.6,338.0,333.9,336.1,333.0,330.9,328.6,336.8,340.0,336.1,333.1,332.5,337.1,352.2,354.4,354.4,350.0,357.0,360.2,362.2,366.7,353.3,353.1,366.9,363.7,383.0,382.8,382.6,373.4,388.1,387.5,388.7,388.0,390.5,400.6,391.4,395.4,391.4,395.8,394.4,402.0,400.9,414.2,411.3,401.7,407.5,398.5,404.7,416.7,401.3,418.0,407.4,401.8,412.6,402.5,386.7,397.8,393.5,391.9,401.0,391.1,383.6,396.7,389.1,401.6],[490.4,496.9,511.1,530.9,531.0,542.5,548.7,589.1,603.7,617.5,612.9,623.5,625.5,612.4,605.9,577.3,579.1,594.9,593.3,583.8,602.6,600.2,597.9,576.6,563.0,550.8,546.2,520.4,547.0,552.2,539.4,542.9,535.0,531.7,524.5,551.6,543.3,522.1,514.3,542.1,518.3,511.6,505.4,514.1,512.3,519.7,530.3,517.2,530.7,541.3,566.5,565.6,577.0,578.4,611.3,601.1,622.4,648.5,671.1,667.1,684.8,695.1,715.6,729.3,724.4,719.3,715.7,727.4,744.4,717.6,719.0,699.9,713.8,718.4,705.3,698.5,683.0,677.0,677.9,671.6,665.0,636.5,635.6,649.4,661.2,684.5,674.9,669.3,659.2,661.1,665.2],[569.9,579.3,586.5,589.9,595.3,590.1,590.9,626.2,627.9,617.7,633.8,613.6,633.4,613.8,612.6,599.7,605.0,603.4,616.7,622.7,634.2,625.2,615.3,618.3,609.7,623.1,602.0,597.3,609.4,626.8,612.7,616.7,592.3,605.0,593.8,603.7,614.6,601.0,585.9,575.4,570.8,568.2,558.3,553.5,557.0,568.3,563.1,579.8,562.9,576.1,578.7,587.1,596.9,600.5,583.7,589.7,596.3,613.0,626.5,621.5,634.8,664.2,659.0,667.3,656.5,649.7,662.5,651.7,638.0,635.8,644.4,637.7,648.6,654.1,658.3,650.8,664.5,658.8,664.7,652.9,660.5,657.2,633.5,652.8,683.1,670.5,677.7,678.1,654.5,660.0,680.0],[482.3,480.5,494.8,498.2,491.9,488.7,510.9,515.7,541.1,532.9,527.3,534.0,546.9,513.5,513.3,512.7,502.0,504.7,523.3,545.8,544.0,529.1,531.5,532.7,542.8,543.6,520.9,509.5,514.4,534.1,505.3,520.8,506.7,507.7,497.3,503.2,502.7,470.3,466.2,449.2,426.0,417.0,416.6,421.7,425.2,422.6,445.7,449.1,439.3,429.7,471.9,463.2,463.2,470.6,492.2,462.4,489.1,494.0,505.0,498.6,504.0,502.8,531.2,534.8,544.0,509.5,513.7,515.2,521.2,525.5,535.9,528.2,531.8,537.3,557.3,545.8,572.1,573.9,592.2,588.4,600.8,562.8,566.7,569.3,614.6,615.2,596.0,608.4,595.1,578.2,575.4],[425.8,421.3,422.9,431.4,429.2,437.5,448.0,466.4,473.7,486.0,487.0,493.8,510.9,491.3,469.4,473.7,466.2,466.7,472.9,489.1,486.6,498.0,471.9,487.5,479.2,477.7,466.6,464.2,477.7,487.3,485.7,479.1,483.2,481.0,487.8,499.1,515.4,490.0,488.9,475.9,451.2,451.4,454.0,447.1,426.7,450.4,429.2,430.7,437.6,432.3,465.5,450.7,456.7,434.4,461.5,451.0,472.4,475.1,484.3,489.8,485.4,512.4,516.1,520.0,522.0,507.5,497.4,511.8,520.2,524.6,507.7,513.1,522.4,522.0,521.4,512.2,527.2,542.1,527.2,557.0,555.4,532.6,537.0,539.1,581.4,591.7,600.5,605.9,594.8,595.9,588.8],[565.6,584.8,595.9,591.7,607.0,607.3,635.3,694.9,677.8,674.6,694.2,694.6,701.4,670.5,668.3,646.0,616.2,652.4,665.8,673.3,684.9,688.7,695.6,688.1,672.7,686.6,665.8,642.9,637.0,657.2,641.3,639.8,609.0,616.2,608.3,607.0,607.8,570.2,570.4,564.8,522.0,535.4,515.4,531.7,539.0,541.0,568.6,572.6,572.8,588.4,625.0,617.6,649.7,633.2,669.4,684.5,690.2,720.3,716.6,740.6,741.5,735.2,806.1,785.7,773.2,755.4,767.0,758.2,791.2,797.5,774.1,793.5,802.7,817.8,810.0,840.6,821.8,828.5,800.9,818.8,831.6,774.9,766.1,755.0,797.8,805.7,789.3,775.5,755.2,771.2,766.1],[458.2,462.5,476.2,485.7,486.0,490.4,523.3,573.8,570.0,579.4,569.4,580.1,603.1,560.9,556.6,533.7,531.5,554.4,558.5,571.2,573.7,563.8,557.8,568.0,579.3,566.9,529.9,526.4,538.9,532.4,533.2,541.7,543.7,514.9,519.9,525.8,522.3,496.9,501.7,493.7,470.1,456.2,454.3,471.1,469.8,473.3,496.8,494.2,493.5,516.3,543.7,548.0,560.2,551.8,594.6,595.5,622.4,651.7,648.8,666.7,666.7,686.6,708.3,749.4,716.4,719.1,712.3,700.3,743.9,739.9,723.3,723.4,739.5,726.7,741.4,751.5,742.7,740.1,776.2,725.6,723.8,711.2,690.3,711.8,736.1,754.7,720.5,743.1,724.3,712.6,713.2],[570.0,569.0,593.0,592.4,596.0,621.9,635.2,660.0,675.1,696.3,713.8,700.1,717.0,696.5,682.9,683.9,658.9,659.6,672.2,683.4,677.2,681.1,684.6,668.5,666.0,665.5,644.7,608.3,632.9,638.9,629.0,624.0,621.9,620.3,614.1,614.8,620.4,590.9,610.6,598.4,579.2,608.5,608.7,603.5,597.5,618.1,636.5,600.0,616.7,647.7,666.7,710.7,710.8,721.8,767.7,737.9,784.0,802.1,821.0,846.8,847.1,870.1,886.9,908.8,906.1,891.6,908.6,917.9,926.2,919.0,902.4,904.8,885.7,901.2,929.6,878.2,878.1,860.0,871.1,874.1,838.1,816.5,807.3,804.4,838.7,872.4,851.2,811.6,803.0,816.6,830.5],[366.1,355.2,369.4,362.8,361.3,370.1,370.8,391.6,392.2,384.1,375.8,379.5,385.7,358.7,370.4,358.2,361.7,362.7,381.6,394.8,408.9,402.2,413.5,405.7,423.5,416.9,403.8,387.8,402.2,408.1,406.5,401.6,388.4,384.4,376.2,392.9,380.3,360.7,331.9,344.3,327.3,325.5,330.2,328.6,332.3,341.8,346.0,352.1,354.1,357.3,375.2,373.4,374.6,383.1,405.3,389.4,403.9,410.2,391.9,394.6,389.5,406.6,397.4,415.3,409.2,389.9,399.2,395.4,417.9,415.4,413.3,421.2,433.7,443.2,463.8,439.5,472.1,480.2,481.9,483.8,498.8,476.8,462.6,464.1,500.7,484.3,475.4,474.1,459.6,450.7,443.5],[424.6,437.6,453.9,445.7,450.8,477.7,483.5,518.2,526.7,532.6,550.1,542.6,565.3,545.2,533.6,521.3,514.5,531.9,514.3,527.6,523.8,512.0,512.2,499.4,496.7,499.4,481.9,450.1,446.3,454.7,461.0,459.9,449.4,445.4,428.7,440.9,433.0,418.2,409.0,397.5,382.0,362.1,373.4,380.7,366.0,375.2,390.7,393.0,378.4,391.3,415.8,406.7,415.4,428.5,432.3,435.4,456.6,482.2,490.2,493.6,500.5,520.6,543.9,560.9,560.6,531.0,544.0,530.0,539.4,541.7,531.5,507.9,522.2,530.8,523.7,513.1,514.4,502.2,521.3,517.5,515.7,490.3,500.7,493.8,533.5,512.8,502.0,524.4,506.7,519.4,506.4]],"sint":[439.9,445.1,457.1,460.3,461.5,473.9,488.2,518.2,523.8,531.3,532.4,532.4,548.8,525.4,518.7,506.9,500.6,513.8,513.5,522.4,526.2,518.2,520.2,517.6,515.9,515.4,495.8,479.8,487.5,491.3,489.4,490.0,483.2,475.8,469.6,478.7,473.4,457.4,457.6,450.7,436.7,431.4,431.5,441.1,436.3,443.4,458.0,452.9,452.7,466.7,487.3,494.4,500.7,506.0,528.1,523.0,543.8,564.2,568.1,578.9,583.8,598.5,614.2,632.8,623.0,612.6,616.0,613.3,632.0,631.2,620.5,614.9,619.2,624.3,633.7,623.7,624.3,615.0,633.8,619.5,613.6,593.0,589.6,592.8,618.0,627.8,605.2,610.1,597.9,600.4,603.8],"sin":[446.5,445.4,452.1,467.5,472.8,466.7,482.5,514.7,518.0,528.8,526.0,526.5,553.2,525.9,501.8,508.6,508.4,520.6,524.3,516.7,531.9,518.8,515.2,522.6,517.9,504.0,494.0,479.7,489.4,499.8,488.8,497.7,472.4,470.1,477.6,477.0,478.2,452.9,454.6,443.9,440.1,420.5,436.5,431.0,434.3,436.7,451.3,465.3,453.0,463.3,490.3,497.8,495.0,513.9,535.2,519.6,543.4,578.1,561.2,570.3,594.0,607.2,612.1,637.2,631.5,613.4,630.5,624.7,615.6,628.7,635.4,611.4,604.9,611.8,620.4,628.1,625.5,617.6,629.1,625.5,622.8,602.8,586.5,607.8,619.1,632.2,625.2,620.1,599.9,590.7,603.7],"brecha":[[1.52,0.07,-1.1,1.57,2.46,-1.53,-1.17,-0.67,-1.11,-0.48,-1.2,-1.11,0.8,0.09,-3.27,0.35,1.54,1.32,2.11,-1.1,1.08,0.12,-0.97,0.97,0.4,-2.21,-0.35,-0.03,0.39,1.72,-0.12,1.57,-2.23,-1.2,1.69,-0.35,1.01,-0.99,-0.66,-1.51,0.79,-2.55,1.17,-2.28,-0.46,-1.5,-1.47,2.73,0.06,-0.73,0.62,0.7,-1.13,1.56,1.34,-0.64,-0.07,2.46,-1.2,-1.49,1.75,1.47,-0.34,0.7,1.36,0.13,2.36,1.85,-2.6,-0.41,2.41,-0.57,-2.32,-2.0,-2.1,0.7,0.19,0.41,1.65,5.15,6.95,8.01,6.33,10.07,7.87,8.66,11.65,9.98,8.65,6.59,8.37],[1.5,1.23,-0.19,0.26,0.39,0.54,0.23,-0.27,-2.49,2.09,-1.52,-3.06,-2.47,1.2,-1.43,-1.09,-2.49,-2.73,-2.68,-2.04,-1.24,-3.22,0.15,1.88,-0.14,-0.24,0.94,0.1,3.05,-1.86,1.72,-0.28,0.34,-2.37,0.84,0.72,-1.65,1.33,1.5,0.84,0.88,-0.04,-0.3,0.12,-2.49,0.97,2.54,2.37,4.03,1.71,4.51,3.29,-2.48,2.4,4.16,2.28,1.83,2.12,1.17,3.17,-1.53,0.31,-3.1,-0.6,-1.8,-1.68,-1.74,-0.58,-3.24,-2.28,2.39,-0.28,0.95,2.94,0.24,1.47,-1.3,-1.04,0.19,-1.85,0.91,0.91,-0.7,0.09,1.79,2.29,-0.35,-3.4,1.12,-1.11,0.04],[2.35,1.45,3.09,-2.88,-0.5,-1.61,-1.19,-1.43,-0.39,0.07,-2.45,-4.27,-4.53,-1.74,-4.83,-4.66,-2.77,-2.76,1.41,-0.37,0.05,-2.14,2.37,0.87,2.14,4.91,4.37,3.88,3.56,3.63,5.74,7.04,5.01,2.79,5.89,6.13,7.39,5.52,4.17,2.57,2.88,0.5,1.03,0.22,1.38,1.65,3.29,2.46,-1.25,-0.19,0.03,-1.48,0.33,-1.52,-3.9,-4.36,-5.57,-4.09,-2.49,-0.17,-2.01,-2.23,-3.39,-0.5,-5.72,-2.99,-3.43,-5.36,-3.61,-1.29,-2.45,-3.39,-0.19,-1.05,-0.56,3.85,3.0,2.63,4.71,6.77,4.51,7.58,10.37,9.02,9.37,10.09,5.11,5.59,9.75,8.67,8.91],[1.46,1.06,-2.62,-1.9,-4.45,-1.46,-0.01,0.45,2.33,-2.19,-3.91,0.2,1.56,-1.77,-5.13,-2.16,0.03,0.17,-1.2,1.4,2.49,0.57,-0.33,3.22,4.99,5.21,4.75,6.06,5.64,8.88,9.31,13.42,12.77,12.71,11.54,19.23,19.67,15.79,13.31,12.47,11.52,7.21,7.79,8.99,7.77,6.82,1.9,3.32,4.63,0.42,4.18,-2.68,-3.76,0.9,-2.57,-1.04,-1.81,-2.51,-2.43,-6.08,-4.0,-0.54,-3.88,-2.78,-0.6,-2.82,-3.35,-1.95,-0.75,0.41,-0.05,-2.3,-0.65,2.34,0.88,3.86,7.49,10.19,13.65,12.68,16.3,14.78,18.1,21.01,22.65,29.0,23.48,29.85,28.3,25.08,31.88],[-7.48,-4.9,-3.35,-4.29,-4.97,-2.76,-1.53,-1.92,0.5,1.93,0.03,-1.61,2.35,0.66,1.02,-1.08,-1.48,-0.7,-0.3,0.51,0.99,-3.1,0.11,0.83,-2.23,0.14,-0.63,-4.04,-2.94,0.49,-0.86,-0.83,-1.37,-0.81,-3.99,-0.37,-2.07,-0.73,-1.78,-6.8,-5.95,-5.85,-8.68,-4.73,-4.5,-6.75,-7.55,-4.05,-4.19,-7.22,-4.82,-7.83,-5.44,-3.53,-0.55,-3.63,-3.27,-1.09,-1.75,0.49,2.32,2.87,4.87,3.51,4.22,3.8,1.62,2.94,3.25,5.06,2.74,3.06,2.4,2.84,3.93,5.53,2.34,1.7,6.39,3.25,3.75,2.49,2.61,2.83,3.23,6.58,4.82,6.15,1.48,5.93,6.62],[6.11,3.97,1.68,7.02,4.17,5.29,3.42,2.39,2.77,2.74,-0.48,0.2,1.41,-0.06,1.96,1.66,1.59,4.53,1.93,-1.38,2.59,0.47,0.23,1.26,1.68,2.93,1.66,4.72,1.74,-1.47,0.94,-0.55,-2.35,-4.41,-4.96,-3.68,-5.23,-5.09,-3.62,-4.45,-2.34,-3.5,1.44,-0.37,-2.81,-1.65,-0.04,-1.96,1.22,1.63,0.11,3.47,2.01,1.96,2.89,0.68,1.46,0.59,1.12,-0.74,-1.38,-0.45,-4.08,-1.38,-4.09,-1.35,-3.61,-0.42,-0.05,0.27,1.12,-0.15,-1.6,-0.42,-0.41,-2.35,-0.1,-2.26,-2.98,-1.47,-3.78,-2.6,-1.24,-4.12,-6.47,-6.28,-12.12,-9.94,-9.15,-9.38,-9.74],[-2.13,-0.81,-1.9,0.87,0.1,0.46,-3.68,-4.13,-4.87,-4.55,-4.16,-1.56,-2.69,-5.08,-3.45,-3.98,-6.29,-3.89,-0.55,-1.35,-1.92,1.72,1.54,0.98,-0.01,0.51,1.85,-0.48,2.45,4.16,0.96,3.11,-0.26,3.27,-0.77,-3.94,-1.77,1.72,1.29,-0.95,-4.62,-2.96,-1.4,0.88,-0.04,1.1,-0.46,0.72,1.34,-0.15,1.73,4.73,5.18,-0.59,0.94,-1.0,0.18,0.06,0.25,-0.88,1.05,-1.89,1.73,-1.13,0.22,-2.31,-1.75,-0.85,-2.07,-0.13,0.76,2.22,2.43,2.69,4.17,4.12,4.38,4.92,4.4,8.6,7.53,5.94,5.74,4.57,4.04,4.57,8.67,2.64,5.24,2.0,4.3],[-3.44,-0.8,-0.23,-3.03,-2.3,0.86,-3.43,1.39,1.72,0.74,-0.64,-0.38,3.86,-0.65,-0.88,2.05,-0.76,-1.42,-0.29,-1.75,0.28,-1.86,-2.84,-0.51,-2.49,0.09,-0.97,-0.32,-1.22,-1.6,-1.74,-0.4,1.56,2.59,1.97,-1.42,1.68,1.89,2.1,2.88,2.21,2.03,-0.78,-1.65,1.94,-0.19,0.59,1.19,2.07,0.31,-0.96,-3.36,-3.6,0.41,-1.33,-0.64,-1.05,-1.83,0.81,0.54,1.73,-0.13,-0.05,0.89,0.94,3.34,0.57,0.27,-1.64,1.69,1.6,0.64,0.74,1.7,-2.68,0.37,-0.78,-1.06,-1.43,1.75,1.19,3.21,0.03,2.07,4.4,3.95,0.44,4.74,2.91,3.59,5.24],[-12.99,-10.76,-14.49,-12.46,-11.02,-14.35,-12.84,-16.22,-16.08,-15.21,-12.45,-10.72,-15.28,-8.73,-13.6,-9.27,-9.52,-9.99,-15.16,-17.51,-19.76,-15.61,-18.35,-17.49,-21.75,-20.97,-18.13,-12.84,-16.98,-17.63,-18.09,-17.6,-15.39,-12.36,-9.63,-14.46,-12.43,-7.83,1.57,2.28,8.27,8.88,5.98,8.64,8.41,5.98,5.98,0.35,-0.27,2.69,-3.05,2.57,2.19,-0.12,-7.88,-0.34,-4.06,-5.24,-1.0,-1.03,2.85,-3.73,-0.51,-5.74,-3.26,1.14,0.72,1.38,-0.88,-1.0,-2.82,-3.26,-8.1,-8.68,-10.14,-8.69,-11.46,-15.16,-16.63,-14.7,-19.31,-18.9,-14.03,-15.21,-21.73,-17.2,-17.72,-19.09,-13.7,-13.66,-9.45],[-1.76,-1.54,-2.04,2.31,1.56,-0.4,-0.47,1.19,1.8,2.28,-0.61,2.51,-0.5,1.14,2.09,-2.4,0.56,2.44,1.45,-1.79,1.46,1.55,1.45,-0.83,-2.26,-4.93,-2.59,-2.71,-0.11,-0.59,-1.94,-1.05,-1.65,-2.29,-2.1,2.24,-0.17,-0.04,-2.55,4.48,3.22,0.28,-0.82,1.06,1.72,0.48,0.29,0.72,2.51,0.98,2.19,-0.99,0.29,-1.27,0.45,0.83,-0.56,0.8,1.89,-0.69,1.17,-0.17,0.64,0.17,-0.19,1.1,-0.71,0.78,2.27,-1.38,0.51,-1.35,1.11,0.11,-2.89,-0.22,-2.76,-1.94,-3.2,-4.67,-3.16,-4.62,-3.91,-2.0,-5.3,-3.63,-2.69,-2.31,-1.81,-3.06,-3.55],[3.59,5.12,6.83,4.0,6.64,3.22,0.74,1.26,0.06,0.28,3.55,-1.14,-1.3,1.95,2.78,1.33,4.14,-0.17,1.9,1.73,0.24,1.18,0.16,-0.74,-2.11,-1.88,-1.1,-1.01,1.85,2.47,1.31,0.87,1.22,3.79,4.07,1.46,3.29,7.79,5.46,6.46,10.12,11.0,7.65,6.24,8.66,9.01,6.05,9.59,4.71,6.73,1.13,3.33,3.88,3.13,-2.59,-0.16,-2.1,-1.51,-0.8,-0.54,0.43,1.62,-0.65,-1.27,-1.71,-0.43,1.62,-1.89,-6.29,-7.52,-5.44,-5.32,-4.32,-6.59,-6.22,-7.25,-8.2,-8.88,-8.56,-11.27,-10.81,-6.85,-11.04,-7.92,-8.44,-12.93,-5.98,-8.27,-9.16,-7.98,-7.65],[2.71,2.52,2.64,5.33,3.57,1.02,3.17,-0.49,1.85,1.03,0.92,2.65,2.05,0.1,1.79,3.13,1.46,-0.37,0.68,3.24,1.24,1.7,-0.03,1.21,1.65,-0.04,-0.18,0.8,1.51,2.98,-1.97,-0.3,1.12,2.77,1.71,-0.2,-0.02,-0.38,1.46,0.5,-0.58,0.58,-1.14,-0.23,1.23,-1.12,0.5,1.07,1.35,-1.95,1.0,0.88,-0.89,-0.18,2.25,-1.34,0.69,-1.53,-0.85,-2.73,-1.64,-4.53,-1.07,-3.87,0.45,-2.99,-3.05,-1.85,-3.67,-4.35,-1.62,-1.09,-3.3,-3.89,-1.86,-3.86,-2.28,-1.53,-1.05,-2.8,-0.84,-3.63,-4.45,-3.18,-2.37,-2.19,0.63,0.19,-1.18,-2.95,-3.45],[-1.01,-2.65,-4.28,-0.88,-1.94,-1.29,-0.47,-1.37,-2.41,0.88,2.19,2.74,3.09,4.36,2.15,2.39,2.07,1.71,-0.07,1.59,-0.35,3.76,-1.59,0.78,-0.57,-2.49,-1.58,-0.84,1.02,0.47,2.23,-0.88,1.67,0.88,2.69,4.09,5.69,5.54,6.47,4.69,2.99,4.61,6.75,4.66,-1.19,3.6,-2.9,-2.42,0.11,-1.12,1.43,-0.28,-0.1,-6.05,-1.53,-2.41,-0.57,-1.61,-2.19,-1.5,-3.65,0.72,-0.6,-1.62,-0.54,-1.64,-3.09,-0.21,-0.3,-1.27,-3.4,-1.58,-1.23,-2.63,-3.17,-5.2,-4.89,-2.14,-6.05,-2.98,-3.08,-3.95,-3.27,-3.89,-2.51,-2.29,3.71,2.18,1.51,2.85,-0.1],[-0.19,2.94,3.58,1.24,4.56,1.08,2.96,7.11,2.64,2.44,4.54,4.32,2.3,2.95,4.46,1.1,-1.06,2.3,3.49,2.92,3.11,4.96,5.98,4.9,2.62,3.53,4.28,3.82,1.68,2.63,1.59,0.53,-1.49,-0.18,0.38,-2.92,-3.17,-3.3,-4.14,-2.79,-6.44,-5.28,-9.15,-6.5,-4.14,-5.81,-3.01,0.29,-1.77,-1.25,-0.08,-3.0,1.32,-3.21,-1.65,2.72,-0.66,1.29,-0.99,1.6,0.81,-3.18,4.34,-0.35,-1.44,-1.52,-1.03,-3.48,-1.19,-0.63,-2.12,0.92,2.57,1.53,-0.81,5.1,0.99,2.52,-2.04,-0.42,2.15,-0.8,-2.1,-3.48,-2.83,-5.85,-2.9,-4.28,-4.77,-3.05,-6.51],[-3.18,-3.37,-3.6,-1.87,-2.16,-4.66,-0.53,3.8,1.58,1.45,-1.47,0.71,1.97,-0.76,-0.37,-3.14,-0.68,1.61,0.34,0.66,0.95,-0.59,-2.74,0.32,3.21,0.49,-3.02,1.43,0.63,-2.85,-0.74,0.66,3.07,-2.69,0.63,0.53,-0.15,-1.44,-1.26,-0.46,-1.22,-6.47,-6.19,-4.56,-4.23,-5.44,-3.01,-1.26,-2.82,-1.22,-0.49,-3.01,-2.27,-4.17,-2.44,0.36,0.17,1.69,0.36,0.47,-0.63,0.47,0.21,4.55,0.3,3.09,0.88,-1.37,2.44,1.63,1.63,1.04,4.0,0.51,-0.24,4.11,2.8,3.69,6.53,-0.3,1.43,3.8,1.54,4.83,3.83,2.87,0.71,6.89,6.12,3.47,1.62],[-0.25,-2.67,1.21,1.19,1.2,2.98,0.57,-3.5,-0.99,4.54,5.26,1.49,1.7,4.82,5.44,6.55,5.6,1.4,2.06,1.04,-1.65,-0.44,-0.14,-3.19,-2.71,-4.46,-4.29,-6.89,-3.19,-6.46,-6.03,-8.49,-4.87,-5.97,-5.14,-8.72,-8.52,-5.92,-2.04,-2.32,1.13,5.75,8.37,4.79,3.64,6.49,8.25,1.78,3.49,7.82,3.48,13.88,10.43,10.78,14.22,7.97,12.95,11.78,14.02,16.59,14.96,15.39,11.89,15.32,15.05,17.07,17.73,18.78,15.46,13.4,14.38,14.15,10.21,8.34,12.6,3.27,2.78,-0.83,0.69,0.03,-6.08,-2.48,-3.92,-4.83,-6.51,-7.08,-5.07,-10.18,-8.33,-7.1,-8.73],[3.9,0.74,3.58,1.45,0.65,3.46,0.77,4.45,2.6,1.27,-0.97,-1.88,0.29,-4.41,0.1,-3.43,-2.28,-2.4,2.17,3.68,6.78,4.52,7.01,5.52,10.69,8.97,7.12,3.05,7.1,6.42,8.38,6.68,4.69,2.02,0.51,4.5,2.29,-1.06,-9.14,-6.9,-10.62,-10.49,-8.06,-10.72,-10.39,-7.88,-8.73,-5.47,-4.3,-5.28,-2.84,-5.74,-5.91,-4.53,0.77,-3.79,-1.78,-1.44,-5.97,-5.96,-9.28,-4.22,-8.67,-4.28,-6.68,-9.1,-8.1,-8.88,-6.5,-7.05,-5.93,-4.67,-0.7,0.05,1.46,-0.99,2.73,6.37,5.7,5.25,9.54,9.9,4.62,5.48,11.09,5.48,6.67,6.62,2.92,2.13,-1.37],[-2.62,-0.29,1.0,-2.01,0.16,4.7,2.63,6.69,4.98,6.63,11.62,9.66,10.36,12.84,10.22,9.64,9.86,10.95,5.79,6.02,3.61,4.77,3.37,0.68,0.25,-0.5,-0.02,-4.16,-5.23,-6.28,-2.2,-3.38,-2.49,-3.27,-4.17,-4.17,-4.43,-3.6,-4.62,-4.01,-4.77,-8.1,-5.1,-5.64,-9.13,-6.71,-6.55,-6.93,-9.68,-6.17,-6.57,-8.12,-7.5,-6.13,-9.23,-4.94,-4.22,-1.48,-0.61,-0.32,-0.56,2.28,2.99,4.92,5.01,3.14,5.78,2.3,1.56,0.95,-0.21,-3.86,-1.34,-1.32,-5.3,-5.63,-7.8,-8.94,-8.48,-8.21,-9.06,-8.74,-7.38,-8.22,-6.04,-10.66,-8.27,-6.28,-6.5,-4.28,-6.82]],"pesos":[{"c":"Puerto Sol","w":0.233},{"c":"San Telmo","w":0.186},{"c":"Encinas","w":0.185},{"c":"Quebradas","w":0.128},{"c":"Isla Clara","w":0.084},{"c":"Floral","w":0.069},{"c":"Brisas","w":0.061},{"c":"Jardines","w":0.04},{"c":"La Loma","w":0.014}],"e0":[1.42,1.93,3.27,6.43,3.63,2.68,2.57,1.7,11.1,1.71,4.54,2.08,2.76,3.26,2.47,8.6,5.67,5.75],"razon":[5.69,0.76,2.45,3.57,1.28,2.63,2.18,1.85,1.49,2.06,2.03,1.24,1.18,1.11,1.62,0.72,1.15,1.35],"puesto":1,"efecto":{"real":6.9,"est":7.7,"ruido":3.3,"unidades":606,"unidades_real":546},"otras":{"antes":5.5,"anio":36.6,"dd":1.8},"falso":2.09};
 /* Gráficos JDC para los proyectos de estadística: SVG dibujado al ancho real del recuadro, así la letra no se encoge en el celular.
@@ -552,7 +510,7 @@ return {h:H,svg:s,ley:[['var(--gold)',t('Efecto real de la simulación: ','True 
 G.elige('ver',function(v){ver=v;G.pinta('doble')});G.listo()})();
 </script>
 <script id="jdc-pagina">
-/* JDC página v1.3 · idioma, tema, menú, progreso, fondo y aparición. Para páginas nuevas (las ya publicadas traen su propia versión) */
+/* JDC página v1.6 · idioma, tema, menú y ampliación de capturas. Para páginas nuevas (las ya publicadas traen su propia versión) */
 (function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
@@ -565,37 +523,24 @@ $('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-da
 var nb=$('navBurger'),nl=$('navLinks');
 if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
 nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
-var pr=$('prog');addEventListener('scroll',function(){pr.style.width=H.scrollTop/(H.scrollHeight-H.clientHeight)*100+'%'},{passive:true});
-var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!red)addEventListener('pointermove',function(e){B.style.setProperty('--mx',e.clientX+'px');B.style.setProperty('--my',e.clientY+'px')},{passive:true});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
-D.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=i%6*70+'ms';io.observe(el)});
 /* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma */
 var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
 zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
 var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
 zs.forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img');zf=b;zi.src=b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
-zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}
-var cv=$('bg'),cx=cv.getContext('2d'),P=[],W,A;
-function rs(){W=cv.width=innerWidth;A=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},function(){return{x:Math.random()*W,y:Math.random()*A,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}})}
-rs();addEventListener('resize',rs);
-(function fr(){cx.clearRect(0,0,W,A);cx.fillStyle=cx.strokeStyle=getComputedStyle(B).getPropertyValue('--grad-a').trim();
-P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>A)p.vy*=-1;cx.globalAlpha=.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill();
-for(var j=i+1;j<P.length;j++){var d=Math.hypot(p.x-P[j].x,p.y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}});
-if(!red)requestAnimationFrame(fr)})()})();
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}})();
 </script>
 <script id="jdc-nav">
-/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+/* JDC navegación v1.6 · textos ES/EN de la estructura, enlaces entre páginas, título de sección fijo y sección activa */
 (function(){var D=document,B=D.body,H=D.documentElement;
 function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
 /* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
 function textos(){var l=lang();
-/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
-D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
-var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
-t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
-a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+/* Enlaces a otros sitios (target=_blank): aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.sr-ext'))return;
+var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(t);a.rel='noopener noreferrer'});
 D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
 var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
@@ -607,9 +552,11 @@ if(c)history.replaceState(history.state,'',u)}catch(e){}}
 function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
 try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
-/* Brillo de la tarjeta: sigue al cursor */
-D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
-p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Título de sección: al quedar fijo bajo la barra toma la clase «fija», que lo achica */
+(function(){var H=[].slice.call(D.querySelectorAll('.sec-head')),q=0;if(!H.length)return;
+function mira(){q=0;H.map(function(e){var r=e.getBoundingClientRect();return r.top<=parseFloat(getComputedStyle(e).top)+1&&r.bottom>0&&e.parentNode.getBoundingClientRect().top<r.top-1}).forEach(function(v,i){H[i].classList.toggle('fija',v)})}
+function pide(){if(!q)q=requestAnimationFrame(mira)}
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira()})();
 /* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
 var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
 addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});

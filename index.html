@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jdc-portafolio.vercel.app/">
 <meta property="og:title" content="Juan David Cano · Inteligencia comercial y planeación de ventas">
-<meta property="og:description" content="Convierto procesos manuales de planeación y reporte comercial en modelos y herramientas confiables, con conocimiento del negocio y métodos cuantitativos.">
+<meta property="og:description" content="Hago presupuestos y pronósticos de ventas que se pueden explicar. Soy economista y trabajo con ventas, precios y planeación.">
 <meta property="og:image" content="https://jdc-portafolio.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Juan David Cano · Inteligencia comercial y planeación de ventas">
-<meta name="twitter:description" content="Convierto procesos manuales de planeación y reporte comercial en modelos y herramientas confiables, con conocimiento del negocio y métodos cuantitativos.">
+<meta name="twitter:description" content="Hago presupuestos y pronósticos de ventas que se pueden explicar. Soy economista y trabajo con ventas, precios y planeación.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,16 +37,9 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </script>
 <a class="skip-link" href="#inicio" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 
-
-<canvas id="particles-bg" class="particles-bg" aria-hidden="true"></canvas>
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <nav class="topnav">
   <div class="topnav-inner">
     <a href="#inicio" class="brand-block" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano's portfolio">
-      <span class="brand-mark" aria-hidden="true">
-        <span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span>
-      </span>
       <span class="brand-name">Juan David Cano</span>
     </a>
     <div class="nav-right">
@@ -76,63 +69,50 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 
   <!-- Presentación -->
   <div class="hero portada" id="heroGrid"></div>
-  <div class="kpis" id="kpis" style="--kpi-cols:3;--kpi-cols-md:3"></div>
-  <p class="kpi-nota" data-t="kpi_nota"></p>
+  <div class="hechos" id="hechos"></div>
 
   <!-- Trabajo destacado (#casos: enlace de las migas de los casos) -->
-  <div class="section-block">
-    <div class="sec-head" id="destacados" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text);">
-      <span class="sec-num" id="casos">01 —</span><h2 class="sec-title" data-t="sec_dest">Trabajo destacado</h2>
-    </div>
+  <div class="section-block" id="destacados"><span id="casos"></span>
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_dest">Trabajo destacado</h2></div>
     <p class="sec-intro" data-t="dest_nota"></p>
     <div class="grid" id="destGrid"></div>
   </div>
 
   <!-- Estadística aplicada (#estadistica: enlace de las migas de los proyectos) -->
-  <div class="section-block">
-    <div class="sec-head" id="estadistica" style="--sec-accent:var(--violet);--sec-text:var(--violet-text);">
-      <span class="sec-num">02 —</span><h2 class="sec-title" data-t="sec_est">Estadística aplicada</h2>
-    </div>
+  <div class="section-block" id="estadistica">
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_est">Estadística aplicada</h2></div>
     <p class="sec-intro" data-t="est_nota"></p>
     <div class="grid" id="estGrid"></div>
   </div>
 
   <!-- Investigación (#investigacion: enlace de las migas de los informes) -->
-  <div class="section-block">
-    <div class="sec-head" id="investigacion" style="--sec-accent:var(--gold);--sec-text:var(--gold-text);">
-      <span class="sec-num">03 —</span><h2 class="sec-title" data-t="sec_inv">Investigación</h2>
-    </div>
+  <div class="section-block" id="investigacion">
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_inv">Investigación</h2></div>
     <p class="sec-intro" data-t="inv_nota"></p>
     <div class="grid" id="invGrid"></div>
   </div>
 
   <!-- Más trabajos, con filtro -->
-  <div class="section-block">
-    <div class="sec-head" id="trabajos" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text);">
-      <span class="sec-num">04 —</span><h2 class="sec-title" data-t="sec_mas">Más trabajos</h2>
-    </div>
+  <div class="section-block" id="trabajos">
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_mas">Más trabajos</h2></div>
     <div class="filtros" id="filtros" role="group"></div>
     <div class="grid" id="masGrid"></div>
   </div>
 
   <!-- Habilidades -->
-  <div class="section-block">
-    <div class="sec-head" id="habilidades" style="--sec-accent:var(--mint);--sec-text:var(--mint-text);">
-      <span class="sec-num">05 —</span><h2 class="sec-title" data-t="sec_hab">Qué sé hacer y dónde verlo</h2>
-    </div>
-    <div class="panel reveal"><div class="tw"><table class="vg" id="habTabla"></table></div></div>
+  <div class="section-block" id="habilidades">
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_hab">Qué sé hacer y dónde verlo</h2></div>
+    <div class="panel"><div class="tw"><table class="vg" id="habTabla"></table></div></div>
   </div>
 
   <!-- Sobre mí -->
-  <div class="section-block">
-    <div class="sec-head" id="sobremi" style="--sec-accent:var(--grad-a);--sec-text:var(--grad-a-text);">
-      <span class="sec-num">06 —</span><h2 class="sec-title" data-t="sec_about">Sobre mí</h2>
-    </div>
+  <div class="section-block" id="sobremi">
+    <div class="sec-head"><h2 class="sec-title" data-t="sec_about">Sobre mí</h2></div>
     <div class="grid" id="aboutGrid"></div>
   </div>
 
   <!-- Contacto -->
-  <div class="panel reveal footer-panel" id="contacto" style="--accent:var(--grad-a);">
+  <div class="panel footer-panel" id="contacto">
     <div id="footerPanel" style="display:contents;"></div>
   </div>
 
@@ -145,18 +125,18 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </div>
 
 <script src="contenido.js"></script>
+<script src="graficos.js"></script>
 <script src="app.js"></script><script id="jdc-nav">
-/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+/* JDC navegación v1.6 · textos ES/EN de la estructura, enlaces entre páginas, título de sección fijo y sección activa */
 (function(){var D=document,B=D.body,H=D.documentElement;
 function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
 /* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
 function textos(){var l=lang();
-/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
-D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
-var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
-t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
-a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+/* Enlaces a otros sitios (target=_blank): aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.sr-ext'))return;
+var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(t);a.rel='noopener noreferrer'});
 D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
 var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
@@ -168,9 +148,11 @@ if(c)history.replaceState(history.state,'',u)}catch(e){}}
 function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
 try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
-/* Brillo de la tarjeta: sigue al cursor */
-D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
-p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Título de sección: al quedar fijo bajo la barra toma la clase «fija», que lo achica */
+(function(){var H=[].slice.call(D.querySelectorAll('.sec-head')),q=0;if(!H.length)return;
+function mira(){q=0;H.map(function(e){var r=e.getBoundingClientRect();return r.top<=parseFloat(getComputedStyle(e).top)+1&&r.bottom>0&&e.parentNode.getBoundingClientRect().top<r.top-1}).forEach(function(v,i){H[i].classList.toggle('fija',v)})}
+function pide(){if(!q)q=requestAnimationFrame(mira)}
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira()})();
 /* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
 var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
 addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});

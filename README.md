@@ -15,7 +15,8 @@ Sitio personal: proyectos, herramientas propias, iniciativas e investigación en
 |---|---|
 | `index.html` | Estructura de la página y metadatos |
 | `contenido.js` | Textos y datos del sitio (ES/EN) |
-| `app.js` | Renderizado, idioma, tema y animaciones |
+| `app.js` | Arma la página y maneja el idioma y el tema |
+| `graficos.js` | Dibujos de las tarjetas, hechos con los datos de cada proyecto |
 | `estilos.css` | Sistema de diseño |
 | `imagenes/` | Capturas de los trabajos, con datos sintéticos |
 | `proyectos/` | Seis proyectos de estadística, con página y código |
