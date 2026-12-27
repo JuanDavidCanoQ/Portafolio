@@ -1,0 +1,121 @@
+producto,nombre,name,linea,estado,plazo_dias,precio,costo,inventario,en_camino
+AND-001,Carpa Risco 2 personas,"Risco tent, 2-person",Dormir,Vigente,57,357900,192800,84,96
+AND-002,Carpa Risco 3 personas,"Risco tent, 3-person",Dormir,En salida,84,608900,322600,26,0
+AND-003,Carpa Risco 4 personas,"Risco tent, 4-person",Dormir,Vigente,73,782900,415100,76,48
+AND-004,Carpa Risco 6 personas,"Risco tent, 6-person",Dormir,Vigente,67,965900,477400,91,36
+AND-005,Carpa Colibrí 2 personas,"Colibrí tent, 2-person",Dormir,Vigente,82,314900,156300,115,324
+AND-006,Carpa Colibrí 3 personas,"Colibrí tent, 3-person",Dormir,Vigente,73,577900,344100,10,360
+AND-007,Saco de dormir Quebrada 10 °C,"Quebrada sleeping bag, 10 °C",Dormir,Vigente,74,158900,88600,64,120
+AND-008,Saco de dormir Quebrada 5 °C,"Quebrada sleeping bag, 5 °C",Dormir,En salida,83,275900,156700,0,0
+AND-009,Saco de dormir Quebrada 0 °C,"Quebrada sleeping bag, 0 °C",Dormir,Vigente,73,402900,220600,31,228
+AND-010,Saco de dormir Páramo 10 °C,"Páramo sleeping bag, 10 °C",Dormir,Vigente,84,174900,87700,132,48
+AND-011,Saco de dormir Páramo 5 °C,"Páramo sleeping bag, 5 °C",Dormir,Vigente,82,287900,150200,277,0
+AND-012,Saco de dormir Páramo 0 °C,"Páramo sleeping bag, 0 °C",Dormir,Vigente,83,397900,212100,376,228
+AND-013,Colchoneta Quebrada plegable,"Quebrada sleeping pad, foldable",Dormir,Vigente,58,97900,54500,95,240
+AND-014,Colchoneta Quebrada inflable,"Quebrada sleeping pad, inflatable",Dormir,Vigente,58,243900,122600,156,264
+AND-015,Colchoneta Risco plegable,"Risco sleeping pad, foldable",Dormir,Vigente,58,136900,67100,70,168
+AND-016,Colchoneta Risco inflable,"Risco sleeping pad, inflatable",Dormir,Nuevo,83,186900,103300,263,0
+AND-017,Colchoneta Laguna plegable,"Laguna sleeping pad, foldable",Dormir,Vigente,58,148900,80000,111,36
+AND-018,Hamaca Bruma sencilla,"Bruma hammock, single",Dormir,Vigente,18,102900,45000,63,0
+AND-019,Hamaca Bruma doble,"Bruma hammock, double",Dormir,Vigente,19,141900,69100,22,42
+AND-020,Hamaca Laguna sencilla,"Laguna hammock, single",Dormir,Vigente,14,115900,52900,16,54
+AND-021,Hamaca Laguna doble,"Laguna hammock, double",Dormir,Vigente,19,146900,66600,41,54
+AND-022,Morral de viaje Bruma 40 L,"Bruma travel backpack, 40 L",Cargar,Vigente,82,326900,172900,416,0
+AND-023,Morral de viaje Bruma 55 L,"Bruma travel backpack, 55 L",Cargar,Vigente,82,416900,248900,264,84
+AND-024,Morral de viaje Bruma 65 L,"Bruma travel backpack, 65 L",Cargar,Vigente,67,552900,299900,124,72
+AND-025,Morral de viaje Roble 40 L,"Roble travel backpack, 40 L",Cargar,Vigente,57,366900,201500,197,48
+AND-026,Morral de viaje Roble 55 L,"Roble travel backpack, 55 L",Cargar,Vigente,82,441900,247600,118,0
+AND-027,Morral de viaje Roble 65 L,"Roble travel backpack, 65 L",Cargar,Vigente,84,613900,329300,413,0
+AND-028,Morral diario Colibrí 18 L,"Colibrí daypack, 18 L",Cargar,Vigente,14,124900,56900,26,54
+AND-029,Morral diario Colibrí 24 L,"Colibrí daypack, 24 L",Cargar,Vigente,14,172900,87500,225,240
+AND-030,Morral diario Colibrí 30 L,"Colibrí daypack, 30 L",Cargar,En salida,14,218900,112700,0,0
+AND-031,Morral diario Laguna 18 L,"Laguna daypack, 18 L",Cargar,Vigente,14,134900,64400,67,30
+AND-032,Morral diario Laguna 24 L,"Laguna daypack, 24 L",Cargar,Vigente,14,171900,87300,78,78
+AND-033,Morral diario Laguna 30 L,"Laguna daypack, 30 L",Cargar,Vigente,13,240900,121600,20,102
+AND-034,Morral diario Guadua 18 L,"Guadua daypack, 18 L",Cargar,Vigente,18,109900,57100,45,12
+AND-035,Morral diario Guadua 24 L,"Guadua daypack, 24 L",Cargar,Vigente,19,198900,100300,44,210
+AND-036,Canguro Guadua pequeño,"Guadua waist pack, small",Cargar,Vigente,15,57900,29100,28,54
+AND-037,Canguro Guadua grande,"Guadua waist pack, large",Cargar,Vigente,14,85900,37500,69,60
+AND-038,Canguro Colibrí pequeño,"Colibrí waist pack, small",Cargar,Vigente,18,67900,33100,54,30
+AND-039,Canguro Colibrí grande,"Colibrí waist pack, large",Cargar,Vigente,18,104900,46000,27,240
+AND-040,Canguro Niebla pequeño,"Niebla waist pack, small",Cargar,Vigente,14,56900,25200,21,108
+AND-041,Maleta de cabina Roble 35 L,"Roble carry-on suitcase, 35 L",Cargar,En salida,73,348900,218800,58,0
+AND-042,Maleta de cabina Roble 40 L,"Roble carry-on suitcase, 40 L",Cargar,Vigente,57,479900,282800,38,132
+AND-043,Maleta de cabina Páramo 35 L,"Páramo carry-on suitcase, 35 L",Cargar,Vigente,74,300900,170800,28,108
+AND-044,Maleta de cabina Páramo 40 L,"Páramo carry-on suitcase, 40 L",Cargar,Vigente,74,507900,278800,110,48
+AND-045,Estufa portátil Páramo un puesto,"Páramo portable stove, one-burner",Cocinar,Vigente,84,174900,94300,18,96
+AND-046,Estufa portátil Páramo dos puestos,"Páramo portable stove, two-burner",Cocinar,Vigente,74,271900,162500,82,84
+AND-047,Estufa portátil Colibrí un puesto,"Colibrí portable stove, one-burner",Cocinar,Vigente,57,175900,90800,88,84
+AND-048,Estufa portátil Colibrí dos puestos,"Colibrí portable stove, two-burner",Cocinar,Vigente,73,235900,131800,264,240
+AND-049,Estufa portátil Quebrada un puesto,"Quebrada portable stove, one-burner",Cocinar,Vigente,57,117900,70000,147,144
+AND-050,Juego de ollas Niebla 2 personas,"Niebla cookware set, 2-person",Cocinar,Vigente,74,149900,81500,45,96
+AND-051,Juego de ollas Niebla 4 personas,"Niebla cookware set, 4-person",Cocinar,Vigente,73,253900,137400,167,36
+AND-052,Juego de ollas Quebrada 2 personas,"Quebrada cookware set, 2-person",Cocinar,Vigente,74,127900,71700,10,192
+AND-053,Juego de ollas Quebrada 4 personas,"Quebrada cookware set, 4-person",Cocinar,Vigente,67,214900,119500,42,144
+AND-054,Termo Risco 500 ml,"Risco thermos, 500 ml",Cocinar,Vigente,82,97900,53500,401,708
+AND-055,Termo Risco 1 L,"Risco thermos, 1 L",Cocinar,Vigente,82,145900,72500,187,132
+AND-056,Termo Niebla 500 ml,"Niebla thermos, 500 ml",Cocinar,Vigente,58,68900,30900,66,672
+AND-057,Termo Niebla 1 L,"Niebla thermos, 1 L",Cocinar,Vigente,58,122900,56900,131,540
+AND-058,Termo Arrayán 500 ml,"Arrayán thermos, 500 ml",Cocinar,Vigente,73,86900,44800,57,384
+AND-059,Termo Arrayán 1 L,"Arrayán thermos, 1 L",Cocinar,Vigente,58,146900,74600,327,636
+AND-060,Botella Páramo 600 ml,"Páramo water bottle, 600 ml",Cocinar,Vigente,15,49900,23200,205,72
+AND-061,Botella Páramo 750 ml,"Páramo water bottle, 750 ml",Cocinar,Vigente,18,53900,27700,88,180
+AND-062,Botella Páramo 1 L,"Páramo water bottle, 1 L",Cocinar,Nuevo,13,81900,37200,70,162
+AND-063,Botella Sendero 600 ml,"Sendero water bottle, 600 ml",Cocinar,Vigente,14,47900,20200,0,126
+AND-064,Botella Sendero 750 ml,"Sendero water bottle, 750 ml",Cocinar,Nuevo,19,58900,27600,70,162
+AND-065,Botella Sendero 1 L,"Sendero water bottle, 1 L",Cocinar,Vigente,14,86900,41200,15,60
+AND-066,Botella Yarumo 600 ml,"Yarumo water bottle, 600 ml",Cocinar,En salida,18,42900,19500,0,0
+AND-067,Botella Yarumo 750 ml,"Yarumo water bottle, 750 ml",Cocinar,Vigente,14,62900,28000,48,222
+AND-068,Nevera portátil Laguna 20 L,"Laguna cooler, 20 L",Cocinar,Vigente,73,168900,109100,83,0
+AND-069,Nevera portátil Laguna 35 L,"Laguna cooler, 35 L",Cocinar,Vigente,84,361900,231800,71,36
+AND-070,Nevera portátil Risco 20 L,"Risco cooler, 20 L",Cocinar,Vigente,73,191900,112900,48,84
+AND-071,Nevera portátil Risco 35 L,"Risco cooler, 35 L",Cocinar,Vigente,73,331900,196600,137,456
+AND-072,Linterna frontal Páramo 200 lúmenes,"Páramo headlamp, 200 lumens",Iluminar,Vigente,73,88900,48900,64,624
+AND-073,Linterna frontal Páramo 350 lúmenes,"Páramo headlamp, 350 lumens",Iluminar,Vigente,84,146900,76400,429,624
+AND-074,Linterna frontal Mirador 200 lúmenes,"Mirador headlamp, 200 lumens",Iluminar,Vigente,82,65900,33500,307,480
+AND-075,Linterna frontal Mirador 350 lúmenes,"Mirador headlamp, 350 lumens",Iluminar,Vigente,83,137900,73500,159,312
+AND-076,Linterna frontal Risco 200 lúmenes,"Risco headlamp, 200 lumens",Iluminar,Vigente,57,85900,48300,5,360
+AND-077,Linterna frontal Risco 350 lúmenes,"Risco headlamp, 350 lumens",Iluminar,Vigente,57,163900,85600,116,312
+AND-078,Lámpara de carpa Mirador de pilas,"Mirador tent lamp, battery",Iluminar,Vigente,57,53900,31900,56,240
+AND-079,Lámpara de carpa Mirador recargable,"Mirador tent lamp, rechargeable",Iluminar,Vigente,84,121900,65700,69,288
+AND-080,Lámpara de carpa Risco de pilas,"Risco tent lamp, battery",Iluminar,Vigente,67,53900,28900,123,288
+AND-081,Lámpara de carpa Risco recargable,"Risco tent lamp, rechargeable",Iluminar,Vigente,57,118900,63100,41,300
+AND-082,Lámpara de carpa Bruma de pilas,"Bruma tent lamp, battery",Iluminar,Vigente,82,58900,28800,104,528
+AND-083,Batería externa Quebrada 10.000 mAh,"Quebrada power bank, 10,000 mAh",Iluminar,Vigente,57,134900,80500,55,696
+AND-084,Batería externa Quebrada 20.000 mAh,"Quebrada power bank, 20,000 mAh",Iluminar,Vigente,57,232900,148400,47,216
+AND-085,Batería externa Yarumo 10.000 mAh,"Yarumo power bank, 10,000 mAh",Iluminar,Vigente,67,138900,84900,121,288
+AND-086,Batería externa Yarumo 20.000 mAh,"Yarumo power bank, 20,000 mAh",Iluminar,Vigente,82,227900,133900,123,228
+AND-087,Batería externa Bruma 10.000 mAh,"Bruma power bank, 10,000 mAh",Iluminar,Vigente,82,94900,60500,230,792
+AND-088,Batería externa Bruma 20.000 mAh,"Bruma power bank, 20,000 mAh",Iluminar,Vigente,82,232900,145700,134,216
+AND-089,Panel solar Yarumo 20 W,"Yarumo solar panel, 20 W",Iluminar,Vigente,74,263900,149900,38,0
+AND-090,Panel solar Yarumo 30 W,"Yarumo solar panel, 30 W",Iluminar,Vigente,58,501900,322900,38,36
+AND-091,Panel solar Risco 20 W,"Risco solar panel, 20 W",Iluminar,Vigente,57,309900,182600,1,156
+AND-092,Chaqueta impermeable Bruma hombre,"Bruma rain jacket, men",Vestir,Vigente,14,218900,117300,111,84
+AND-093,Chaqueta impermeable Bruma mujer,"Bruma rain jacket, women",Vestir,Vigente,14,326900,159100,165,66
+AND-094,Chaqueta impermeable Niebla hombre,"Niebla rain jacket, men",Vestir,Vigente,18,234900,111800,101,66
+AND-095,Chaqueta impermeable Niebla mujer,"Niebla rain jacket, women",Vestir,Vigente,19,396900,207000,32,42
+AND-096,Chaqueta impermeable Laguna hombre,"Laguna rain jacket, men",Vestir,Vigente,14,250900,122000,49,54
+AND-097,Chaqueta impermeable Laguna mujer,"Laguna rain jacket, women",Vestir,Vigente,13,394900,180800,27,42
+AND-098,Chaqueta impermeable Sendero hombre,"Sendero rain jacket, men",Vestir,Vigente,18,298900,135100,8,42
+AND-099,Camiseta técnica Ceiba hombre,"Ceiba technical T-shirt, men",Vestir,Vigente,14,76900,30100,0,300
+AND-100,Camiseta técnica Ceiba mujer,"Ceiba technical T-shirt, women",Vestir,Vigente,13,110900,52800,25,222
+AND-101,Camiseta técnica Laguna hombre,"Laguna technical T-shirt, men",Vestir,Vigente,18,57900,24400,126,174
+AND-102,Camiseta técnica Laguna mujer,"Laguna technical T-shirt, women",Vestir,Vigente,15,107900,46000,120,210
+AND-103,Camiseta técnica Yarumo hombre,"Yarumo technical T-shirt, men",Vestir,Vigente,13,61900,25600,66,84
+AND-104,Camiseta técnica Yarumo mujer,"Yarumo technical T-shirt, women",Vestir,Vigente,13,102900,45200,66,144
+AND-105,Camiseta técnica Arrayán hombre,"Arrayán technical T-shirt, men",Vestir,Vigente,19,80900,34500,13,216
+AND-106,Camiseta técnica Arrayán mujer,"Arrayán technical T-shirt, women",Vestir,Vigente,15,91900,33200,43,42
+AND-107,Pantalón convertible Ceiba hombre,"Ceiba convertible pants, men",Vestir,En salida,18,184900,79700,0,0
+AND-108,Pantalón convertible Ceiba mujer,"Ceiba convertible pants, women",Vestir,Vigente,13,230900,112400,36,30
+AND-109,Pantalón convertible Colibrí hombre,"Colibrí convertible pants, men",Vestir,Vigente,14,137900,59800,11,66
+AND-110,Pantalón convertible Colibrí mujer,"Colibrí convertible pants, women",Vestir,Vigente,15,215900,111000,0,138
+AND-111,Pantalón convertible Mirador hombre,"Mirador convertible pants, men",Vestir,Vigente,14,150900,71300,47,24
+AND-112,Botas Guadua hombre,"Guadua hiking boots, men",Vestir,Vigente,57,347900,184800,65,504
+AND-113,Botas Guadua mujer,"Guadua hiking boots, women",Vestir,Vigente,82,510900,264800,86,132
+AND-114,Botas Sendero hombre,"Sendero hiking boots, men",Vestir,Vigente,83,277900,135000,27,312
+AND-115,Botas Sendero mujer,"Sendero hiking boots, women",Vestir,Vigente,58,508900,330100,34,72
+AND-116,Botas Roble hombre,"Roble hiking boots, men",Vestir,Vigente,67,354900,195500,0,648
+AND-117,Botas Roble mujer,"Roble hiking boots, women",Vestir,Vigente,58,511900,279600,42,228
+AND-118,Medias térmicas Sendero cortas,"Sendero thermal socks, short",Vestir,Vigente,19,31900,12900,71,216
+AND-119,Medias térmicas Sendero largas,"Sendero thermal socks, long",Vestir,Vigente,18,43900,17100,107,144
+AND-120,Medias térmicas Ceiba cortas,"Ceiba thermal socks, short",Vestir,Vigente,15,31900,14000,215,30

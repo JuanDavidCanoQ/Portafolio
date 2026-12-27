@@ -43,6 +43,7 @@ const IMAGENES = {
   matriz:       () => foto("matriz", 800, 500),
   quiebres:     () => foto("quiebres", 800, 500),
   simulador:    () => foto("simulador", 800, 500),
+  demanda:      () => foto("demanda", 800, 500),
   mando:        () => foto("mando", 800, 500),
   app:          () => foto("finanzas", 800, 500, { idioma: "es" }),   /* la app solo está en español */
   ...Object.fromEntries(["precio", "ubicacion", "campana", "permanencia", "obra", "experimento"].map(k => ["est-" + k, () => foto1("est-" + k, 800, 500)])),
@@ -76,7 +77,7 @@ const renderHechos = () => CONTENIDO.hechos.map(x => `<p>${esc(T(x))}</p>`).join
 const origen = clave => clave ? `<span class="origen">${esc(t(clave))}</span>` : "";
 
 /* Piezas del portafolio: misma pestaña, con idioma y tema (data-int). Otros sitios: pestaña nueva; jdc-nav agrega el aviso. */
-const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|quiebres-inventario|jdc-centro-de-mando|simulador-pronostico|investigacion-[a-z-]+)\.vercel\.app|^proyectos\//;
+const DOMINIOS = /^https:\/\/(caso-panel-ejecutivo|modelo-presupuesto|matriz-ponderacion|jdc-finanzas-personales|quiebres-inventario|jdc-centro-de-mando|simulador-pronostico|investigacion-[a-z-]+)\.vercel\.app|^(proyectos|pronostico|demanda)\//;
 const destino = url => DOMINIOS.test(url) ? "data-int" : 'target="_blank" rel="noopener noreferrer"';
 
 /* Dibujo hecho con datos (graficos.js) y la línea que dice cómo leerlo. `corto`: texto para la tarjeta angosta del celular. */
@@ -100,7 +101,7 @@ const tarjetas = grupo => CONTENIDO[grupo].map((p, i) => {
     </div>
   </article>`;
 }).join("");
-const COLUMNAS = { estadistica:"c-4" };
+const COLUMNAS = { estadistica:"c-4", herramientas:"c-4", iniciativas:"c-4" };
 const etiquetaBoton = (grupo, p) => grupo === "estadistica" ? "btn_view_analysis" : grupo === "investigacion" ? "btn_view_report" : grupo === "iniciativas" ? "btn_view_demo" : "btn_view_project";
 
 /* ------------------------------------------------------- TRABAJO DESTACADO */

@@ -20,6 +20,8 @@ Sitio personal: proyectos, herramientas propias, iniciativas e investigación en
 | `estilos.css` | Sistema de diseño |
 | `imagenes/` | Capturas de los trabajos, con datos sintéticos |
 | `proyectos/` | Seis proyectos de estadística, con página y código |
+| `pronostico/` | Pronóstico mensual de las ventas del comercio y su historial en CSV |
+| `demanda/` | Libro de Excel para planear la demanda y la rutina en Python que lo arma |
 
 ## Estadística aplicada
 Seis preguntas de negocio en `proyectos/`. Cada carpeta tiene la página y `modelo.py`, que simula los datos, ajusta el modelo y lo compara con la respuesta real. Solo necesita Python y numpy.
@@ -36,6 +38,18 @@ Seis preguntas de negocio en `proyectos/`. Cada carpeta tiene la página y `mode
 ```
 pip install numpy
 python proyectos/precio/modelo.py
+```
+
+## Pronóstico de cada mes
+[`pronostico/pronosticos.csv`](pronostico/pronosticos.csv) guarda un renglón por mes, escrito antes de que el DANE publique la cifra. Lo publicado no se cambia: la fecha queda en el historial de este repositorio.
+
+## Planeación de la demanda en Excel
+[`demanda/planeacion-demanda.xlsx`](demanda/planeacion-demanda.xlsx) clasifica 120 productos, compara cuatro métodos, mide el error y dice cuánto pedir. Los datos son sintéticos. Para volver a armarlo:
+
+```
+pip install openpyxl
+cd demanda/codigo
+python planear.py
 ```
 
 ## Confidencialidad
@@ -59,6 +73,12 @@ Personal website: projects, tools of my own, initiatives and research in commerc
 
 ### Applied statistics
 Six business questions in `proyectos/`. Each folder has the page and `modelo.py`, which simulates the data, fits the model and compares it with the true answer. It only needs Python and numpy: hierarchical Bayesian price elasticity, Huff gravity model for store location, synthetic control for a campaign, survival analysis for customers, Monte Carlo for a construction project, and sequential analysis for A/B tests.
+
+### Monthly forecast
+[`pronostico/pronosticos.csv`](pronostico/pronosticos.csv) keeps one row per month, written before Colombia's statistics office reports the figure. Published rows do not change: the date stays in this repository's history.
+
+### Demand planning in Excel
+[`demanda/demand-planning.xlsx`](demanda/demand-planning.xlsx) classifies 120 products, compares four methods, measures the error and says how much to order. The data is synthetic. `demanda/codigo/planear.py` rebuilds it (`python planear.py en`).
 
 ### Confidentiality
 Two projects started in my job. Here they are rebuilt from scratch with a fictional company and synthetic data: there is no information from any real company.

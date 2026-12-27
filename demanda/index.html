@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Planeación de la demanda en Excel | Juan David Cano" data-en="Demand planning in Excel | Juan David Cano">Planeación de la demanda en Excel | Juan David Cano</title>
+<meta name="description" content="Una rutina en Python revisa las ventas y arma un libro de Excel con el pronóstico de seis meses y el pedido de cada producto. Cada resultado es una fórmula que se puede seguir." data-en="A Python routine checks the sales data and builds an Excel workbook with a six-month forecast and the order for each product. Every result is a formula you can trace.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jdc-portafolio.vercel.app/demanda/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jdc-portafolio.vercel.app/demanda/"><meta property="og:title" content="¿Cuánto pedir de cada producto? · Juan David Cano"><meta property="og:description" content="Una rutina en Python revisa las ventas y arma un libro de Excel con el pronóstico de seis meses y el pedido de cada producto. Cada resultado es una fórmula que se puede seguir.">
+<meta property="og:image" content="https://jdc-portafolio.vercel.app/demanda/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* v1.6 (2026-12-26, «Más propio»): letra más grande; el título de cada sección se queda fijo y se achica al bajar; una sola letra, Manrope.
+   Regla de color: el azul es para lo que se puede tocar; los demás colores, solo dentro de los gráficos y los estados. Ningún color cambió de valor.
+   Se fueron los degradados en textos y botones, el fondo de puntos, los brillos que siguen al cursor, la numeración, las flechas y las mayúsculas en letra de máquina. */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:13px; --fs-small:14px; --fs-ui:15px; --fs-body:16px;
+  --fs-lead:20px; --fs-h3:18px; --fs-h2:26px; --fs-display:32px;
+  --fs-h1:clamp(32px,3.6vw,44px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
+}
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* --- Fondo: difuminados quietos --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-name{font-size:var(--fs-ui);font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--link);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative;transition:color .15s ease}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--link)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.lang-toggle button.active{background:var(--panel-2);color:var(--text)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y título de sección fijo ---
+   Arranca grande y sin caja. Al quedar arriba, jdc-nav.js le pone la clase «fija»: se achica y toma el mismo fondo de la barra superior.
+   El id de la sección va en su bloque (section o .section-block), nunca en el título: un enlace a un título fijo cae al final de la sección. */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:var(--nav-h);z-index:150;min-height:var(--band-h);margin:0 calc(var(--gutter)*-1) 4px;padding:0 var(--gutter);display:flex;align-items:center}
+.sec-head::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 94%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .18s}
+.sec-head.fija::after{opacity:1}
+.sec-title{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.25;letter-spacing:-.01em;transform-origin:0 50%;transition:transform .18s}
+.sec-head.fija .sec-title{transform:scale(.625)}
+.sec-intro{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim);margin:0 0 24px;max-width:720px;text-wrap:pretty}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--link);color:var(--panel);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, datos y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal}
+.lead{margin:0;max-width:760px;font-size:var(--fs-lead);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+/* Datos de la pieza en un renglón, separados por un punto */
+/* Enlace dentro de un texto */
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;margin-top:20px;font-size:var(--fs-ui);line-height:1.7;color:var(--text-dim)}
+.chip:not(:last-child)::after{content:"·";margin:0 8px;color:var(--text-faint)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:80px 0 6px;scroll-margin-top:-124px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Título corto de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font-size:var(--fs-ui);font-weight:700;line-height:1.5;color:var(--text)}
+.vnote{margin:14px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--text-dim)}
+.nota{background:var(--panel-2)}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:border-color .15s ease}
+.cap:hover{border-color:var(--link)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--link)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): dibujo, tema, nombre, explicación y, al pie, el enlace y el origen de los datos.
+   Toda la tarjeta lleva al enlace. El texto se ve completo: nada se recorta. */
+.case-card{padding:0}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-body{padding:20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.case-type{font-size:var(--fs-label);line-height:1.4;color:var(--text-dim)}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-ui);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.case-actions{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.case-link{padding:8px 0;border:0;background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:var(--link);text-decoration:none;white-space:nowrap;cursor:pointer}
+.case-link::after{content:"";position:absolute;inset:0;z-index:3}
+.case-card:hover{border-color:var(--line-strong)}
+.case-card:hover .case-link:not(.aparte),.case-link.aparte:hover{text-decoration:underline;text-underline-offset:3px}
+/* Segunda acción, cuando la pieza además tiene un enlace */
+.case-link.aparte{position:relative;z-index:4;font-weight:600;color:var(--text-dim)}
+.case-link.aparte::after{content:none}
+.case-card .origen{margin-left:auto;font-size:var(--fs-label);color:var(--text-dim)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--link)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-size:var(--fs-label);color:var(--text-dim)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;min-height:44px;padding:9px 20px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.btn.primary{background:var(--link);border-color:transparent;color:var(--panel)}
+.btn.primary:hover{color:var(--panel);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila --- */
+@media (max-width:1240px){ .nav-home + .brand-block{display:none} }
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+  .nav-home + .brand-block{display:flex}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px;--band-h:52px;--fs-lead:18px;--fs-h2:22px;--fs-display:26px}
+  .nav-right{gap:10px}
+  section,.section-block{padding-top:64px;scroll-margin-top:-108px}
+  .sec-head.fija .sec-title{transform:scale(.77)}
+  .panel{padding:20px}
+  .case-card{padding:0}
+  .btn{padding-inline:16px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .nav-home + .brand-block{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.btn,.ampliar,.modal-back,body::before,.sec-head::after{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .sec-head{position:static!important}
+  .sec-title{transform:none!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== Estilos propios de la página ===== */
+/* Imágenes de la aplicación: se ve la del idioma elegido */
+html[lang^=en] .v-es,html:not([lang^=en]) .v-en,body.theme-dark .t-claro,body:not(.theme-dark) .t-oscuro{display:none!important}
+.app-v{display:block;text-decoration:none;margin-top:34px;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-hover)}
+.app-v img{display:block;width:100%;height:auto}
+.app-t{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.app-t .btn{flex:none;white-space:nowrap}
+.app-t b{line-height:1.35;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
+.app-v:hover{border-color:var(--sec-text,var(--link))}
+/* ===== JDC componentes v1.6 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:500 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 12px var(--sans);fill:var(--text-dim)}
+/* JDC-EXCEPCION FIN */
+
+.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}
+.gr .f{font-weight:700;fill:var(--text)}.gr .t{font-size:var(--fs-small);font-family:var(--sans)}.gr .g{font-size:var(--fs-ui);font-family:var(--sans)}.gr .hl{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.gr .z{cursor:pointer}
+.gr-w{touch-action:pan-y}.gr-tip{z-index:3;line-height:1.5;transition:opacity .12s}.gr-tip i{color:var(--text-faint);font-style:normal}
+.ley{row-gap:4px}.ley span{display:inline-flex;align-items:center}.ley i{margin-right:7px;background:var(--k)}.ley .m-d{width:20px;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}.ley .m-b{width:12px;height:12px}.ley .m-p{width:10px;height:10px;border-radius:50%}.ley .m-c{width:11px;height:11px;border-radius:50%;background:none;border:2px solid var(--k)}.ley .m-r{width:9px;height:9px;transform:rotate(45deg)}.ley .m-a{width:0;height:0;background:none;border-left:7px solid var(--k);border-block:5px solid transparent;border-radius:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fig .ctl + p,.fig .fila + p{margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.fila .ctl{margin:0}
+.ran{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}.ran input{width:210px;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}.ran input::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a);box-shadow:0 0 0 1px var(--line-strong)}.ran input::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a)}.ran output{min-width:52px;color:var(--text);font-weight:700}
+.sel{padding:9px 34px 9px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--panel-2);font-size:var(--fs-ui);font-weight:600}
+.lec{margin-top:14px;padding:12px 16px;border-radius:var(--r-md);background:var(--panel-2);font-size:var(--fs-body)}.lec b{font-size:var(--fs-h2);font-weight:800}.lec span{display:block;color:var(--text-dim)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.lado .fila{margin:0 0 16px}.lado h3{margin:20px 0 6px}.lado dl{margin:0}.lado dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}.lado dd{margin:0;font-weight:700;color:var(--text);white-space:nowrap}.lado .tot dd{font-size:var(--fs-h2);font-weight:800}.lado p{margin-top:12px;font-size:var(--fs-small);line-height:1.5}
+.fml{font:600 var(--fs-body)/1.7 var(--mono)!important;color:var(--text)!important}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}@media(max-width:600px){.fig{padding:18px 14px}.ran input{width:100%}}
+.mon{margin:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r-lg)}.mon img{display:block;width:100%;height:auto}.grid > .gal{grid-column:1/-1}.panel h3.mas{margin-top:22px}.ran{max-width:100%}.ran .sel{min-width:0;max-width:100%;color:var(--text)}.vg tbody th{padding:12px 10px;border-bottom-color:var(--line);vertical-align:top;color:var(--text)}.vg tbody tr:last-child th{border-bottom:0}.panel > p + .tw{margin-top:14px}
+</style>
+</head>
+<body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#libro" data-es="El libro" data-en="Workbook">El libro</a><a href="#productos" data-es="Productos" data-en="Products">Productos</a><a href="#error" data-es="Error" data-en="Error">Error</a><a href="#metodo" data-es="Cómo se hizo" data-en="Method">Cómo se hizo</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme"></button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<main class="wrap" id="contenido" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#soluciones" data-es="Herramientas" data-en="Tools">Herramientas</a></li><li aria-current="page" data-es="Planeación de la demanda en Excel" data-en="Demand planning in Excel">Planeación de la demanda en Excel</li></ol></nav>
+<header class="hero"><span class="eyebrow" data-es="Herramienta · Planeación" data-en="Tool · Planning">Herramienta · Planeación</span><h1><span data-es="¿Cuánto pedir" data-en="How much to order">¿Cuánto pedir</span> <em data-es="de cada producto?" data-en="of each product?">de cada producto?</em></h1><p class="lead" data-es="Una rutina en Python revisa las ventas y arma un libro de Excel con el pronóstico de seis meses y el pedido de cada producto. Cada resultado es una fórmula que se puede seguir." data-en="A Python routine checks the sales data and builds an Excel workbook with a six-month forecast and the order for each product. Every result is a formula you can trace.">Una rutina en Python revisa las ventas y arma un libro de Excel con el pronóstico de seis meses y el pedido de cada producto. Cada resultado es una fórmula que se puede seguir.</p><div class="chips"><span class="chip" data-es="Excel con fórmulas" data-en="Excel with formulas">Excel con fórmulas</span><span class="chip" data-es="120 productos, 47 meses" data-en="120 products, 47 months">120 productos, 47 meses</span><span class="chip" data-es="Datos sintéticos" data-en="Synthetic data">Datos sintéticos</span></div><div class="ctas"><a class="btn primary v-es" href="planeacion-demanda.xlsx" download data-es="Descargar el libro" data-en="Download the workbook">Descargar el libro</a><a class="btn primary v-en" href="demand-planning.xlsx" download data-es="Descargar el libro" data-en="Download the workbook">Descargar el libro</a><a class="btn" href="#productos" data-es="Ver los productos" data-en="See the products">Ver los productos</a></div><div class="kpis clave" style="--kpi-cols:3;--kpi-cols-md:1"><div class="kpi"><b data-es="16,0 %" data-en="16.0%">16,0 %</b><span data-es="de error en los últimos seis meses; repetir el año anterior falla 21,6 %" data-en="error over the last six months; repeating last year misses by 21.6%">de error en los últimos seis meses; repetir el año anterior falla 21,6 %</span></div><div class="kpi"><b data-es="86 de 120" data-en="86 of 120">86 de 120</b><span data-es="productos por pedir hoy, con la cantidad de cada uno" data-en="products to order today, with the quantity for each">productos por pedir hoy, con la cantidad de cada uno</span></div><div class="kpi"><b data-es="0 diferencias" data-en="0 differences">0 diferencias</b><span data-es="en 6.875 comparaciones con un cálculo aparte en Python" data-en="across 6,875 comparisons with a separate Python calculation">en 6.875 comparaciones con un cálculo aparte en Python</span></div></div></header>
+<section id="libro"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><h2 class="sec-title" data-es="El libro" data-en="The workbook">El libro</h2></div>
+<p class="sec-intro" data-es="Capturas del archivo real. Andarela es una empresa ficticia y todos sus datos son sintéticos." data-en="Screenshots of the real file. Andarela is a fictional company and all its data is synthetic.">Capturas del archivo real. Andarela es una empresa ficticia y todos sus datos son sintéticos.</p><div class="grid"><figure class="mon c-12"><img class="t-oscuro v-es" src="imagenes/app/xl-monitor-oscuro-es.webp" width="1600" height="1000" loading="lazy" alt="Hoja Resumen del libro en Excel, con datos sintéticos"><img class="t-claro v-es" src="imagenes/app/xl-monitor-claro-es.webp" width="1600" height="1000" loading="lazy" alt="Hoja Resumen del libro en Excel, con datos sintéticos"><img class="t-oscuro v-en" src="imagenes/app/xl-monitor-oscuro-en.webp" width="1600" height="1000" loading="lazy" alt="Summary sheet of the workbook in Excel, with synthetic data"><img class="t-claro v-en" src="imagenes/app/xl-monitor-claro-en.webp" width="1600" height="1000" loading="lazy" alt="Summary sheet of the workbook in Excel, with synthetic data"></figure><div class="gal"><figure class="cap"><button type="button" class="v-es" data-z aria-label="Ampliar: Qué pedir"><img class="t-oscuro" src="imagenes/app/xl-pedido-oscuro-es.webp" data-g="imagenes/app/xl-pedido-oscuro-es-g.webp" alt="Qué pedir. Cada producto con su reserva, lo que hay, lo que viene en camino y la cantidad sugerida." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-pedido-claro-es.webp" data-g="imagenes/app/xl-pedido-claro-es-g.webp" alt="Qué pedir. Cada producto con su reserva, lo que hay, lo que viene en camino y la cantidad sugerida." loading="lazy" width="1600" height="900"></button><button type="button" class="v-en" data-z aria-label="Enlarge: What to order"><img class="t-oscuro" src="imagenes/app/xl-pedido-oscuro-en.webp" data-g="imagenes/app/xl-pedido-oscuro-en-g.webp" alt="What to order. Each product with its safety stock, stock on hand, stock on order and the suggested quantity." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-pedido-claro-en.webp" data-g="imagenes/app/xl-pedido-claro-en-g.webp" alt="What to order. Each product with its safety stock, stock on hand, stock on order and the suggested quantity." loading="lazy" width="1600" height="900"></button><figcaption><b data-es="Qué pedir" data-en="What to order">Qué pedir</b><span data-es="Cada producto con su reserva, lo que hay, lo que viene en camino y la cantidad sugerida." data-en="Each product with its safety stock, stock on hand, stock on order and the suggested quantity.">Cada producto con su reserva, lo que hay, lo que viene en camino y la cantidad sugerida.</span></figcaption></figure>
+<figure class="cap"><button type="button" class="v-es" data-z aria-label="Ampliar: Un producto a la vez"><img class="t-oscuro" src="imagenes/app/xl-producto-oscuro-es.webp" data-g="imagenes/app/xl-producto-oscuro-es-g.webp" alt="Un producto a la vez. Se elige el código en la celda amarilla y la hoja se arma sola." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-producto-claro-es.webp" data-g="imagenes/app/xl-producto-claro-es-g.webp" alt="Un producto a la vez. Se elige el código en la celda amarilla y la hoja se arma sola." loading="lazy" width="1600" height="900"></button><button type="button" class="v-en" data-z aria-label="Enlarge: One product at a time"><img class="t-oscuro" src="imagenes/app/xl-producto-oscuro-en.webp" data-g="imagenes/app/xl-producto-oscuro-en-g.webp" alt="One product at a time. Pick a code in the yellow cell and the sheet fills itself in." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-producto-claro-en.webp" data-g="imagenes/app/xl-producto-claro-en-g.webp" alt="One product at a time. Pick a code in the yellow cell and the sheet fills itself in." loading="lazy" width="1600" height="900"></button><figcaption><b data-es="Un producto a la vez" data-en="One product at a time">Un producto a la vez</b><span data-es="Se elige el código en la celda amarilla y la hoja se arma sola." data-en="Pick a code in the yellow cell and the sheet fills itself in.">Se elige el código en la celda amarilla y la hoja se arma sola.</span></figcaption></figure>
+<figure class="cap"><button type="button" class="v-es" data-z aria-label="Ampliar: Qué tan bueno es"><img class="t-oscuro" src="imagenes/app/xl-error-oscuro-es.webp" data-g="imagenes/app/xl-error-oscuro-es-g.webp" alt="Qué tan bueno es. Los cuatro métodos se califican con meses que ya pasaron." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-error-claro-es.webp" data-g="imagenes/app/xl-error-claro-es-g.webp" alt="Qué tan bueno es. Los cuatro métodos se califican con meses que ya pasaron." loading="lazy" width="1600" height="900"></button><button type="button" class="v-en" data-z aria-label="Enlarge: How good it is"><img class="t-oscuro" src="imagenes/app/xl-error-oscuro-en.webp" data-g="imagenes/app/xl-error-oscuro-en-g.webp" alt="How good it is. All four methods are graded on months that already happened." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-error-claro-en.webp" data-g="imagenes/app/xl-error-claro-en-g.webp" alt="How good it is. All four methods are graded on months that already happened." loading="lazy" width="1600" height="900"></button><figcaption><b data-es="Qué tan bueno es" data-en="How good it is">Qué tan bueno es</b><span data-es="Los cuatro métodos se califican con meses que ya pasaron." data-en="All four methods are graded on months that already happened.">Los cuatro métodos se califican con meses que ya pasaron.</span></figcaption></figure>
+<figure class="cap"><button type="button" class="v-es" data-z aria-label="Ampliar: Los supuestos"><img class="t-oscuro" src="imagenes/app/xl-supuestos-oscuro-es.webp" data-g="imagenes/app/xl-supuestos-oscuro-es-g.webp" alt="Los supuestos. Las celdas amarillas son lo único que se cambia a mano." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-supuestos-claro-es.webp" data-g="imagenes/app/xl-supuestos-claro-es-g.webp" alt="Los supuestos. Las celdas amarillas son lo único que se cambia a mano." loading="lazy" width="1600" height="900"></button><button type="button" class="v-en" data-z aria-label="Enlarge: The assumptions"><img class="t-oscuro" src="imagenes/app/xl-supuestos-oscuro-en.webp" data-g="imagenes/app/xl-supuestos-oscuro-en-g.webp" alt="The assumptions. The yellow cells are the only thing changed by hand." loading="lazy" width="1600" height="900"><img class="t-claro" src="imagenes/app/xl-supuestos-claro-en.webp" data-g="imagenes/app/xl-supuestos-claro-en-g.webp" alt="The assumptions. The yellow cells are the only thing changed by hand." loading="lazy" width="1600" height="900"></button><figcaption><b data-es="Los supuestos" data-en="The assumptions">Los supuestos</b><span data-es="Las celdas amarillas son lo único que se cambia a mano." data-en="The yellow cells are the only thing changed by hand.">Las celdas amarillas son lo único que se cambia a mano.</span></figcaption></figure>
+</div></div></section>
+<section id="productos"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><h2 class="sec-title" data-es="Producto por producto" data-en="Product by product">Producto por producto</h2></div>
+<div class="grid"><figure class="panel fig c-6"><h3 data-es="Cuánto vende y qué tan difícil es de pronosticar" data-en="How much it sells and how hard it is to forecast">Cuánto vende y qué tan difícil es de pronosticar</h3><p class="sub" data-es="Cada punto es un producto. Toca uno para ver su historia." data-en="Each dot is a product. Tap one to see its history.">Cada punto es un producto. Toca uno para ver su historia.</p><div class="gr-w" data-g="mapa" data-es-aria="Venta anual y error de pronóstico de 120 productos" data-en-aria="Annual sales and forecast error of 120 products"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-6"><h3 data-es="La historia y lo que viene" data-en="Its history and what comes next">La historia y lo que viene</h3><div class="fila"><label class="ran" for="prod"><span data-es="Producto" data-en="Product">Producto</span><select class="sel" id="prod"></select></label></div><div class="lec" id="pide" aria-live="polite"></div><div class="gr-w" data-g="producto" data-es-aria="Demanda de 24 meses y pronóstico de seis meses del producto elegido" data-en-aria="24 months of demand and a six-month forecast for the chosen product"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="error"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><h2 class="sec-title" data-es="Qué tanto falla" data-en="How far off it is">Qué tanto falla</h2></div>
+<div class="grid"><figure class="panel fig c-6"><h3 data-es="La temporada de la línea falla menos" data-en="Product-line seasonality misses the least">La temporada de la línea falla menos</h3><p class="sub" data-es="Un solo producto vende poco y su patrón es ruidoso. Junto con los de su línea se ve mejor." data-en="One product sells little and its pattern is noisy. Together with the rest of its line, it shows more clearly.">Un solo producto vende poco y su patrón es ruidoso. Junto con los de su línea se ve mejor.</p><div class="gr-w" data-g="metodos" data-es-aria="Error de los cuatro métodos en los últimos seis meses" data-en-aria="Error of the four methods over the last six months"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-6"><h3 data-es="Mes a mes, todos los productos" data-en="Month by month, all products">Mes a mes, todos los productos</h3><p class="sub" data-es="Doce meses que ya pasaron y los seis que siguen." data-en="Twelve months that already happened and the six ahead.">Doce meses que ya pasaron y los seis que siguen.</p><div class="gr-w" data-g="meses" data-es-aria="Unidades vendidas y pronosticadas por mes" data-en-aria="Units sold and forecast by month"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="reserva"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><h2 class="sec-title" data-es="Cuánto guardar" data-en="How much to keep">Cuánto guardar</h2></div>
+<div class="grid"><figure class="panel fig c-6"><h3 data-es="Cada punto de servicio cuesta más que el anterior" data-en="Each point of service costs more than the last">Cada punto de servicio cuesta más que el anterior</h3><p class="sub" data-es="Mueve la meta para ver cuánto inventario de seguridad pide." data-en="Move the target to see how much safety stock it takes.">Mueve la meta para ver cuánto inventario de seguridad pide.</p><div class="fila"><label class="ran" for="meta"><span data-es="Meta para todos" data-en="Target for all">Meta para todos</span><input type="range" id="meta" min="50" max="99" value="95" step="1"><output id="meta-v" for="meta"></output></label></div><div class="lec" id="cuesta" aria-live="polite"></div><div class="gr-w" data-g="costo" data-es-aria="Costo del inventario de seguridad según el nivel de servicio" data-en-aria="Cost of safety stock by service level"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-6"><h3 data-es="La primera versión se quedaba corta" data-en="The first version ran short">La primera versión se quedaba corta</h3><p class="sub" data-es="Veces que el inventario habría alcanzado, en 771 casos de ocho meses pasados." data-en="How often stock would have been enough, across 771 cases from eight past months.">Veces que el inventario habría alcanzado, en 771 casos de ocho meses pasados.</p><div class="gr-w" data-g="servicio" data-es-aria="Nivel de servicio logrado por clase, antes y después del ajuste" data-en-aria="Service level achieved by class, before and after the fix"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<article class="panel c-12"><h3 data-es="Lo que la prueba no mostraba" data-en="What the test did not show">Lo que la prueba no mostraba</h3><p data-es="La primera versión del libro pasaba la prueba de error y aun así se quedaba corta. La temporada mezclaba dos cosas: los meses que venden más y el crecimiento del año. Al mirar hacia adelante, el pronóstico salía 8 % por debajo." data-en="The first version of the workbook passed the error test and still ran short. Its seasonality mixed two things: the months that sell more and the growth of the year. Looking ahead, the forecast came out 8% too low.">La primera versión del libro pasaba la prueba de error y aun así se quedaba corta. La temporada mezclaba dos cosas: los meses que venden más y el crecimiento del año. Al mirar hacia adelante, el pronóstico salía 8 % por debajo.</p><p data-es="Apareció al hacer otra pregunta: si se hubiera pedido con este libro, ¿habría alcanzado? Ahora el crecimiento se mide aparte y la reserva tiene en cuenta que un mes flojo suele seguir a otro. La clase A llega a 93,5 % y su meta es 95 %: todavía falta." data-en="It surfaced by asking a different question: had orders followed this workbook, would stock have been enough? Growth is now measured separately, and the safety stock accounts for weak months tending to follow one another. Class A reaches 93.5% against a 95% target, so it is not there yet.">Apareció al hacer otra pregunta: si se hubiera pedido con este libro, ¿habría alcanzado? Ahora el crecimiento se mide aparte y la reserva tiene en cuenta que un mes flojo suele seguir a otro. La clase A llega a 93,5 % y su meta es 95 %: todavía falta.</p></article>
+</div></section>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-7"><h3 data-es="Los datos se revisan primero" data-en="The data is checked first">Los datos se revisan primero</h3><p data-es="La rutina leyó 5.296 filas y encontró los 21 errores que se habían puesto a propósito. Ninguno se corrige en silencio: todos quedan en la hoja Revisión." data-en="The routine read 5,296 rows and found all 21 errors planted on purpose. None is fixed silently: they are all listed in the Data check sheet.">La rutina leyó 5.296 filas y encontró los 21 errores que se habían puesto a propósito. Ninguno se corrige en silencio: todos quedan en la hoja Revisión.</p><div class="tw" tabindex="0" role="group" aria-label="Errores encontrados" data-es-aria="Errores encontrados" data-en-aria="Errors found"><table class="vg"><thead><tr><th scope="col" data-es="Qué encontró" data-en="What it found">Qué encontró</th><th scope="col" class="num" data-es="Veces" data-en="Count">Veces</th><th scope="col" data-es="Qué hizo" data-en="What it did">Qué hizo</th></tr></thead><tbody><tr><th scope="row" data-es="Valor más de 5 veces lo esperado" data-en="Value over 5 times what is expected">Valor más de 5 veces lo esperado</th><td class="num">3</td><td data-es="Se estima con los meses vecinos" data-en="Estimated from nearby months">Se estima con los meses vecinos</td></tr><tr><th scope="row" data-es="Código con espacios o minúsculas" data-en="Code with spaces or lower case">Código con espacios o minúsculas</th><td class="num">4</td><td data-es="Se escribe igual que en la ficha" data-en="Written as in the product list">Se escribe igual que en la ficha</td></tr><tr><th scope="row" data-es="Mes sin dato" data-en="Missing month">Mes sin dato</th><td class="num">2</td><td data-es="Se estima con los meses vecinos" data-en="Estimated from nearby months">Se estima con los meses vecinos</td></tr><tr><th scope="row" data-es="Venta negativa" data-en="Negative sales">Venta negativa</th><td class="num">3</td><td data-es="Se estima con los meses vecinos" data-en="Estimated from nearby months">Se estima con los meses vecinos</td></tr><tr><th scope="row" data-es="Fila repetida" data-en="Duplicate row">Fila repetida</th><td class="num">5</td><td data-es="Se cuenta una sola vez" data-en="Counted once">Se cuenta una sola vez</td></tr><tr><th scope="row" data-es="Producto que no está en la ficha" data-en="Product missing from the list">Producto que no está en la ficha</th><td class="num">1</td><td data-es="Se deja por fuera y se avisa" data-en="Left out and reported">Se deja por fuera y se avisa</td></tr><tr><th scope="row" data-es="Texto en una columna de números" data-en="Text in a number column">Texto en una columna de números</th><td class="num">3</td><td data-es="Se toma el número" data-en="The number is kept">Se toma el número</td></tr></tbody></table></div></article>
+<article class="panel c-5"><h3 data-es="Vender poco no siempre es demanda baja" data-en="Low sales are not always low demand">Vender poco no siempre es demanda baja</h3><p data-es="Si un producto estuvo agotado diez días, la venta de ese mes engaña. El libro la lleva al mes completo. Como los datos son simulados, se puede medir: el error frente a la demanda verdadera baja de 4,9 % a 2,3 %." data-en="If a product was out of stock for ten days, that month&#x27;s sales mislead. The workbook scales them to the full month. Because the data is simulated, this can be measured: the error against true demand drops from 4.9% to 2.3%.">Si un producto estuvo agotado diez días, la venta de ese mes engaña. El libro la lleva al mes completo. Como los datos son simulados, se puede medir: el error frente a la demanda verdadera baja de 4,9 % a 2,3 %.</p><h3 class="mas" data-es="Límites" data-en="Limits">Límites</h3><p data-es="La meta de servicio no es una garantía. El libro no conoce promociones futuras, cantidades mínimas del proveedor ni cambios de precio. El ajuste de la reserva se midió con estos mismos meses, así que en datos nuevos puede ir peor." data-en="The service target is not a guarantee. The workbook does not know about future promotions, supplier minimums or price changes. The safety stock adjustment was measured on these same months, so it may do worse on new data.">La meta de servicio no es una garantía. El libro no conoce promociones futuras, cantidades mínimas del proveedor ni cambios de precio. El ajuste de la reserva se midió con estos mismos meses, así que en datos nuevos puede ir peor.</p></article>
+<article class="panel c-12"><h3 data-es="Para usarlo con otros datos" data-en="To use it with other data">Para usarlo con otros datos</h3><p data-es="El código arma el libro desde dos archivos: las ventas de cada mes y la ficha de productos. Solo necesita Python y openpyxl." data-en="The code builds the workbook from two files: monthly sales and the product list. It only needs Python and openpyxl.">El código arma el libro desde dos archivos: las ventas de cada mes y la ficha de productos. Solo necesita Python y openpyxl.</p><div class="ctas"><a class="btn v-es" href="planeacion-demanda.xlsx" download data-es="Descargar el libro" data-en="Download the workbook">Descargar el libro</a><a class="btn v-en" href="demand-planning.xlsx" download data-es="Descargar el libro" data-en="Download the workbook">Descargar el libro</a><a class="btn" href="codigo/planear.py" download data-es="Código en Python" data-en="Python code">Código en Python</a><a class="btn" href="codigo/entrada/ventas.csv" download data-es="Ventas (CSV)" data-en="Sales (CSV)">Ventas (CSV)</a><a class="btn" href="codigo/entrada/productos.csv" download data-es="Productos (CSV)" data-en="Products (CSV)">Productos (CSV)</a></div></article>
+</div></section>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://simulador-pronostico.vercel.app/"><small data-es="Anterior" data-en="Previous">Anterior</small><b data-es="Simulador de pronóstico y presupuesto" data-en="Forecast and budget simulator">Simulador de pronóstico y presupuesto</b></a><a class="next" data-int href="https://jdc-centro-de-mando.vercel.app/"><small data-es="Siguiente" data-en="Next">Siguiente</small><b data-es="Centro de mando con agentes" data-en="Command center with agents">Centro de mando con agentes</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#soluciones"><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<script>
+var R={"p":[["AND-001","Carpa Risco 2 personas","Risco tent, 2-person","A","Nuevo",357.2,null,84,96,57,151,62.0,1,23.2,[null,null,32,56,129,55,89,97,56,55,85,40,91,68,53,112,103,106,110,89,76,38,72,80],[104.0,93.0,63.0,103.0,109.0,75.0]],["AND-002","Carpa Risco 3 personas","Risco tent, 3-person","A","Z",265.5,0.307,26,0,84,0,20.0,4,14.6,[46,48,14,23,35,14,41,27,34,35,36,27,65,36,36,40,30,22,41,34,25,18,64,25],[46.0,41.0,28.0,46.0,48.0,33.0]],["AND-003","Carpa Risco 4 personas","Risco tent, 4-person","A","Y",317.9,0.205,76,48,73,32,102.0,1,8.3,[44,18,31,33,28,21,34,42,11,24,36,40,32,36,21,61,40,25,38,44,22,34,30,23],[43.0,38.0,26.0,42.0,45.0,31.0]],["AND-004","Carpa Risco 6 personas","Risco tent, 6-person","A","Z",313.9,0.295,91,36,67,8,121.0,1,9.3,[26,43,10,19,25,19,15,25,20,13,27,23,43,28,7,37,28,15,34,42,16,17,38,20],[37.0,33.0,23.0,37.0,39.0,27.0]],["AND-005","Carpa Colibrí 2 personas","Colibrí tent, 2-person","A","Y",341.0,0.193,115,324,82,63,122.0,1,25.3,[80,69,64,54,153,86,73,102,64,48,41,71,108,126,0,113,94,79,105,105,84,72,91,106],[126.0,113.0,77.0,124.0,132.0,90.0]],["AND-006","Carpa Colibrí 3 personas","Colibrí tent, 3-person","A","Y",769.2,0.168,10,360,73,147,89.0,1,24.2,[230,106,67,116,119,81,126,114,82,65,97,79,108,98,74,170,136,90,119,91,126,95,123,101],[147.0,131.0,89.0,145.0,153.0,105.0]],["AND-007","Saco de dormir Quebrada 10 °C","Quebrada sleeping bag, 10 °C","C","Z",85.6,0.268,64,120,74,33,104.0,1,14.0,[74,64,28,34,71,52,63,45,48,25,40,38,75,32,33,51,44,26,58,39,54,21,48,58],[62.0,56.0,38.0,61.0,65.0,45.0]],["AND-008","Saco de dormir Quebrada 5 °C","Quebrada sleeping bag, 5 °C","A","Y",187.3,0.224,0,0,83,0,0,4,18.8,[55,56,44,39,64,47,47,78,66,70,58,46,67,61,42,64,71,50,90,81,51,46,56,0],[73.0,65.0,44.0,72.0,76.0,52.0]],["AND-009","Saco de dormir Quebrada 0 °C","Quebrada sleeping bag, 0 °C","A","Y",253.0,0.22,31,228,73,10,125.0,1,14.9,[75,56,26,54,79,51,78,51,39,24,31,36,46,63,40,65,44,43,60,46,34,73,58,56],[73.0,65.0,44.0,72.0,77.0,52.0]],["AND-010","Saco de dormir Páramo 10 °C","Páramo sleeping bag, 10 °C","B","Y",107.4,0.184,132,48,84,81,94.0,1,14.0,[61,35,30,42,51,25,29,43,30,25,50,22,41,39,38,85,69,44,59,66,46,23,49,55],[67.0,60.0,41.0,66.0,70.0,48.0]],["AND-011","Saco de dormir Páramo 5 °C","Páramo sleeping bag, 5 °C","B","Z",129.6,0.393,277,0,82,0,187.0,2,19.3,[59,40,33,41,89,26,43,37,31,44,48,30,46,36,38,37,35,27,93,19,17,29,48,25],[52.0,46.0,31.0,51.0,54.0,37.0]],["AND-012","Saco de dormir Páramo 0 °C","Páramo sleeping bag, 0 °C","A","Y",606.8,0.187,376,228,83,74,118.0,1,25.3,[154,142,58,117,155,80,130,157,98,91,82,113,124,119,112,168,119,84,160,167,82,125,125,140],[179.0,160.0,109.0,176.0,187.0,128.0]],["AND-013","Colchoneta Quebrada plegable","Quebrada sleeping pad, foldable","B","Y",141.1,0.153,95,240,58,64,89.0,1,26.1,[130,164,95,101,115,109,130,115,125,96,116,98,157,163,104,160,126,131,131,88,86,74,108,113],[135.0,120.0,82.0,132.0,141.0,96.0]],["AND-014","Colchoneta Quebrada inflable","Quebrada sleeping pad, inflatable","A","X",361.2,0.12,156,264,58,36,94.0,1,18.5,[135,160,88,111,187,121,139,113,70,110,107,122,127,128,94,172,148,98,166,140,68,120,126,94],[160.0,143.0,97.0,158.0,167.0,115.0]],["AND-015","Colchoneta Risco plegable","Risco sleeping pad, foldable","B","Y",88.6,0.232,70,168,58,0,115.0,2,14.8,[60,72,38,61,88,53,72,63,38,29,61,36,76,53,47,44,43,54,69,71,34,34,82,40],[74.0,66.0,45.0,73.0,77.0,53.0]],["AND-016","Colchoneta Risco inflable","Risco sleeping pad, inflatable","C","Nuevo",71.4,null,263,0,83,0,144.0,2,20.5,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,28,36,33,88,62,23,36,45,31],[64.0,57.0,39.0,63.0,67.0,46.0]],["AND-017","Colchoneta Laguna plegable","Laguna sleeping pad, foldable","B","Y",86.7,0.216,111,36,58,34,89.0,1,13.3,[52,49,52,55,78,25,55,43,45,26,41,37,54,40,45,83,71,25,57,54,35,40,37,41],[59.0,53.0,36.0,58.0,62.0,42.0]],["AND-018","Hamaca Bruma sencilla","Bruma hammock, single","C","Y",79.0,0.179,63,0,18,86,24.0,1,14.0,[65,41,42,41,66,46,89,105,46,45,95,30,66,73,50,96,61,38,82,83,55,62,60,42],[86.0,77.0,52.0,85.0,90.0,62.0]],["AND-019","Hamaca Bruma doble","Bruma hammock, double","B","Y",162.6,0.25,22,42,19,171,17.0,0,28.4,[73,77,71,119,100,89,121,84,53,59,61,70,138,146,57,121,79,64,92,100,104,58,96,91],[121.0,108.0,74.0,119.0,127.0,87.0]],["AND-020","Hamaca Laguna sencilla","Laguna hammock, single","B","X",95.8,0.123,16,54,14,70,26.0,1,12.1,[94,58,33,74,74,31,71,78,57,56,64,63,59,74,69,87,89,61,90,85,62,50,51,50],[87.0,78.0,53.0,86.0,91.0,62.0]],["AND-021","Hamaca Laguna doble","Laguna hammock, double","B","X",126.2,0.146,41,54,19,70,33.0,1,13.1,[62,44,62,71,58,48,79,98,46,51,60,68,76,75,48,99,68,81,90,60,62,50,85,65],[92.0,82.0,56.0,91.0,97.0,66.0]],["AND-022","Morral de viaje Bruma 40 L","Bruma travel backpack, 40 L","A","X",536.8,0.117,416,0,82,274,78.0,0,24.2,[184,155,128,97,146,117,171,134,113,141,104,107,157,174,122,121,137,112,230,161,105,80,117,126],[173.0,185.0,133.0,146.0,155.0,127.0]],["AND-023","Morral de viaje Bruma 55 L","Bruma travel backpack, 55 L","A","Y",566.6,0.217,264,84,82,218,89.0,1,32.5,[103,85,106,111,94,98,81,92,81,75,83,98,151,215,84,104,106,94,133,130,83,95,71,93],[128.0,137.0,98.0,108.0,114.0,93.0]],["AND-024","Morral de viaje Bruma 65 L","Bruma travel backpack, 65 L","A","X",406.9,0.117,124,72,67,60,86.0,1,9.5,[76,65,40,46,60,54,84,64,70,48,49,62,81,63,76,62,55,53,73,66,53,51,54,49],[73.0,78.0,56.0,62.0,65.0,53.0]],["AND-025","Morral de viaje Roble 40 L","Roble travel backpack, 40 L","A","Y",236.7,0.238,197,48,57,24,101.0,1,17.1,[67,65,34,46,42,14,56,52,27,21,65,57,48,47,51,60,25,51,55,72,81,41,51,63],[77.0,82.0,59.0,65.0,69.0,56.0]],["AND-026","Morral de viaje Roble 55 L","Roble travel backpack, 55 L","A","Z",170.1,0.259,118,0,82,65,94.0,1,10.7,[33,45,23,27,49,21,22,36,36,28,13,24,31,35,39,21,24,42,43,50,32,27,14,27],[41.0,44.0,31.0,34.0,36.0,30.0]],["AND-027","Morral de viaje Roble 65 L","Roble travel backpack, 65 L","A","Z",384.3,0.323,413,0,84,0,194.0,2,25.4,[40,80,53,47,54,48,50,52,56,32,54,59,72,63,30,50,47,36,57,113,0,41,62,55],[69.0,74.0,53.0,59.0,62.0,51.0]],["AND-028","Morral diario Colibrí 18 L","Colibrí daypack, 18 L","A","Y",164.2,0.157,26,54,14,168,17.0,1,20.0,[145,144,106,122,111,92,117,62,89,112,65,109,127,164,77,107,87,87,151,121,116,71,97,110],[141.0,151.0,108.0,119.0,126.0,103.0]],["AND-029","Morral diario Colibrí 24 L","Colibrí daypack, 24 L","A","X",966.5,0.083,225,240,14,495,24.0,1,44.9,[402,423,347,376,434,334,413,373,292,275,496,374,546,511,444,447,436,383,612,497,427,385,409,493],[597.0,639.0,457.0,505.0,534.0,436.0]],["AND-030","Morral diario Colibrí 30 L","Colibrí daypack, 30 L","A","Z",350.2,0.308,0,0,14,0,0,4,61.0,[175,224,152,155,243,156,205,183,118,110,114,118,156,215,112,183,177,126,191,137,136,167,0,0],[133.0,143.0,102.0,113.0,119.0,97.0]],["AND-031","Morral diario Laguna 18 L","Laguna daypack, 18 L","B","Y",117.4,0.174,67,30,14,48,35.0,1,13.5,[80,63,73,43,78,54,112,69,53,57,56,94,79,111,66,92,69,56,81,69,39,63,67,78],[84.0,90.0,64.0,71.0,75.0,61.0]],["AND-032","Morral diario Laguna 24 L","Laguna daypack, 24 L","A","X",347.6,0.12,78,78,14,192,23.0,1,25.0,[219,190,180,141,163,178,231,193,172,145,199,152,204,245,125,193,176,118,195,215,136,110,165,140],[203.0,217.0,156.0,172.0,182.0,148.0]],["AND-033","Morral diario Laguna 30 L","Laguna daypack, 30 L","A","X",358.7,0.121,20,102,13,141,23.0,1,17.7,[86,159,66,80,133,87,160,135,113,104,122,103,133,140,103,139,115,106,147,139,125,85,101,156],[159.0,170.0,122.0,135.0,142.0,116.0]],["AND-034","Morral diario Guadua 18 L","Guadua daypack, 18 L","C","Y",78.7,0.19,45,12,18,75,25.0,1,13.8,[45,64,54,88,64,38,57,66,60,35,44,60,93,78,57,56,66,35,62,66,61,31,66,45],[70.0,75.0,54.0,59.0,63.0,51.0]],["AND-035","Morral diario Guadua 24 L","Guadua daypack, 24 L","A","X",508.6,0.066,44,210,19,212,29.0,1,17.1,[265,309,156,207,282,191,267,274,192,193,195,195,248,285,185,204,194,198,250,217,196,175,202,203],[263.0,281.0,201.0,222.0,235.0,192.0]],["AND-036","Canguro Guadua pequeño","Guadua waist pack, small","C","Z",59.3,0.297,28,54,15,101,27.0,1,33.4,[79,86,62,64,105,88,103,84,65,57,63,63,81,162,72,121,71,82,59,66,48,108,79,76],[92.0,99.0,71.0,78.0,82.0,67.0]],["AND-037","Canguro Guadua grande","Guadua waist pack, large","B","X",120.5,0.117,69,60,14,113,27.0,1,16.1,[126,126,84,86,128,144,118,127,80,58,97,109,144,131,122,95,105,107,163,117,99,99,121,100],[148.0,158.0,113.0,125.0,132.0,108.0]],["AND-038","Canguro Colibrí pequeño","Colibrí waist pack, small","C","Y",61.3,0.203,54,30,18,81,29.0,1,19.3,[90,100,73,79,81,60,89,85,53,59,68,73,121,65,83,85,75,66,86,98,66,44,67,47],[86.0,92.0,66.0,73.0,77.0,63.0]],["AND-039","Canguro Colibrí grande","Colibrí waist pack, large","A","X",342.1,0.101,27,240,18,306,26.0,1,33.4,[267,316,249,270,261,193,311,277,192,201,245,242,352,358,243,322,311,193,335,267,176,223,225,256],[313.0,335.0,240.0,265.0,280.0,229.0]],["AND-040","Canguro Niebla pequeño","Niebla waist pack, small","B","X",114.3,0.118,21,108,14,230,18.0,1,24.3,[250,207,99,146,161,156,212,168,152,126,143,173,160,192,170,170,123,154,210,172,142,148,168,200],[220.0,235.0,169.0,186.0,197.0,161.0]],["AND-041","Maleta de cabina Roble 35 L","Roble carry-on suitcase, 35 L","A","Y",279.5,0.156,58,0,73,0,23.0,4,12.3,[91,77,75,63,85,65,83,88,41,58,45,60,69,101,72,54,63,63,88,50,49,54,63,75],[80.0,86.0,61.0,68.0,72.0,59.0]],["AND-042","Maleta de cabina Roble 40 L","Roble carry-on suitcase, 40 L","A","Z",255.8,0.287,38,132,57,48,88.0,1,14.8,[59,73,63,33,62,38,71,34,32,38,44,39,46,40,23,53,62,19,41,41,43,49,46,70],[61.0,66.0,47.0,52.0,55.0,45.0]],["AND-043","Maleta de cabina Páramo 35 L","Páramo carry-on suitcase, 35 L","B","Y",150.1,0.2,28,108,74,50,92.0,1,10.5,[43,45,54,45,54,31,56,68,39,32,35,44,70,41,48,45,32,36,48,34,43,26,39,37],[48.0,51.0,37.0,41.0,43.0,35.0]],["AND-044","Maleta de cabina Páramo 40 L","Páramo carry-on suitcase, 40 L","A","Y",266.6,0.237,110,48,74,79,88.0,1,13.0,[81,59,36,44,62,35,52,47,37,36,28,54,37,54,43,56,35,25,77,44,45,42,21,46],[58.0,62.0,45.0,49.0,52.0,42.0]],["AND-045","Estufa portátil Páramo un puesto","Páramo portable stove, one-burner","C","Z",41.1,0.279,18,96,84,0,149.0,2,6.3,[26,20,10,35,24,31,34,38,21,27,14,21,21,19,10,30,16,16,25,14,20,17,20,27],[29.0,22.0,17.0,24.0,27.0,24.0]],["AND-046","Estufa portátil Páramo dos puestos","Páramo portable stove, two-burner","B","Z",141.9,0.281,82,84,74,29,114.0,1,14.7,[66,54,49,61,44,53,66,32,40,48,49,41,53,56,65,47,37,30,30,39,57,32,33,43],[55.0,42.0,33.0,45.0,52.0,46.0]],["AND-047","Estufa portátil Colibrí un puesto","Colibrí portable stove, one-burner","B","Z",96.6,0.267,88,84,57,12,103.0,1,15.0,[50,31,27,26,44,21,28,40,47,64,32,34,64,31,16,50,74,48,36,63,41,45,36,45],[63.0,48.0,38.0,51.0,59.0,52.0]],["AND-048","Estufa portátil Colibrí dos puestos","Colibrí portable stove, two-burner","A","X",314.5,0.128,264,240,73,0,123.0,2,18.7,[170,106,65,103,133,151,118,99,96,87,123,85,136,101,73,159,123,84,111,125,117,93,113,98],[156.0,119.0,93.0,126.0,145.0,128.0]],["AND-049","Estufa portátil Quebrada un puesto","Quebrada portable stove, one-burner","B","X",112.5,0.142,147,144,57,1,99.0,1,13.6,[93,111,61,68,110,85,99,78,60,44,55,57,104,83,60,83,86,68,61,102,75,79,76,77],[111.0,85.0,67.0,90.0,104.0,92.0]],["AND-050","Juego de ollas Niebla 2 personas","Niebla cookware set, 2-person","C","Z",49.0,0.272,45,96,74,0,124.0,2,8.3,[24,21,16,20,35,39,19,11,30,43,15,38,22,16,29,33,23,21,38,25,37,18,35,30],[43.0,33.0,26.0,35.0,41.0,36.0]],["AND-051","Juego de ollas Niebla 4 personas","Niebla cookware set, 4-person","B","Y",161.5,0.214,167,36,73,44,102.0,1,14.3,[52,68,49,32,55,60,63,62,24,66,55,63,60,57,36,59,44,59,47,63,80,45,47,39],[76.0,58.0,46.0,62.0,71.0,63.0]],["AND-052","Juego de ollas Quebrada 2 personas","Quebrada cookware set, 2-person","C","Y",71.8,0.224,10,192,74,0,130.0,2,13.7,[84,41,55,52,78,57,67,54,46,27,31,92,78,49,43,49,65,27,44,31,32,36,53,54],[59.0,45.0,36.0,48.0,55.0,49.0]],["AND-053","Juego de ollas Quebrada 4 personas","Quebrada cookware set, 4-person","B","Z",109.0,0.332,42,144,67,31,107.0,1,17.3,[86,34,40,44,53,34,34,32,50,24,25,38,68,12,0,42,45,60,54,46,35,40,45,60],[66.0,51.0,40.0,54.0,62.0,55.0]],["AND-054","Termo Risco 500 ml","Risco thermos, 500 ml","A","X",314.4,0.06,401,708,82,74,112.0,1,19.5,[368,252,176,217,320,230,289,232,255,210,276,261,337,261,221,270,277,256,285,248,254,274,258,270],[377.0,287.0,226.0,306.0,352.0,311.0]],["AND-055","Termo Risco 1 L","Risco thermos, 1 L","A","X",163.6,0.114,187,132,82,116,96.0,1,15.3,[147,110,99,154,158,95,122,113,115,95,84,101,138,81,64,103,106,92,91,74,113,82,80,97],[127.0,97.0,76.0,103.0,119.0,105.0]],["AND-056","Termo Niebla 500 ml","Niebla thermos, 500 ml","A","Y",180.4,0.193,66,672,58,67,103.0,1,52.4,[219,146,121,154,187,149,204,160,175,132,151,172,317,192,176,278,235,274,232,224,129,144,166,251],[272.0,207.0,163.0,221.0,254.0,224.0]],["AND-057","Termo Niebla 1 L","Niebla thermos, 1 L","A","X",326.3,0.14,131,540,58,168,82.0,1,34.6,[254,225,143,208,220,202,245,200,213,147,144,180,255,235,170,271,216,192,284,186,181,171,232,262],[312.0,238.0,187.0,253.0,291.0,257.0]],["AND-058","Termo Arrayán 500 ml","Arrayán thermos, 500 ml","B","X",91.6,0.143,57,384,73,0,138.0,2,17.1,[99,79,96,102,90,95,99,100,93,77,55,91,116,97,80,82,77,88,100,69,77,75,121,72],[122.0,93.0,73.0,99.0,114.0,100.0]],["AND-059","Termo Arrayán 1 L","Arrayán thermos, 1 L","A","X",426.2,0.126,327,636,58,0,105.0,2,37.9,[259,211,185,217,261,224,237,194,209,151,213,205,333,187,149,268,252,242,264,307,205,195,250,249],[348.0,266.0,209.0,283.0,325.0,287.0]],["AND-060","Botella Páramo 600 ml","Páramo water bottle, 600 ml","A","X",169.9,0.089,205,72,15,343,23.0,1,31.8,[305,242,187,251,374,228,272,267,304,249,245,263,330,270,210,278,310,277,278,342,224,221,304,360],[410.0,313.0,246.0,333.0,383.0,338.0]],["AND-061","Botella Páramo 750 ml","Páramo water bottle, 750 ml","B","X",148.1,0.144,88,180,18,277,27.0,1,42.3,[238,201,186,197,280,187,222,187,190,235,237,265,201,201,161,322,241,223,268,261,193,176,248,253],[331.0,253.0,199.0,269.0,310.0,273.0]],["AND-062","Botella Páramo 1 L","Páramo water bottle, 1 L","A","Nuevo",229.2,null,70,162,13,624,14.0,1,76.6,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,213,320,401,448,322,294,392,409],[537.0,410.0,322.0,436.0,502.0,443.0]],["AND-063","Botella Sendero 600 ml","Sendero water bottle, 600 ml","B","X",97.4,0.138,0,126,14,253,17.0,1,30.9,[207,175,96,118,163,140,136,129,116,142,148,112,158,221,98,164,152,194,196,167,179,145,149,210],[248.0,189.0,149.0,201.0,232.0,204.0]],["AND-064","Botella Sendero 750 ml","Sendero water bottle, 750 ml","C","Nuevo",59.8,null,70,162,19,132,36.0,1,31.3,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,83,167,136,134,157,174,164],[221.0,169.0,132.0,179.0,206.0,182.0]],["AND-065","Botella Sendero 1 L","Sendero water bottle, 1 L","C","Y",78.8,0.162,15,60,14,89,23.0,1,15.4,[83,89,41,63,145,102,64,98,44,55,80,62,91,82,76,57,90,54,79,87,61,53,72,105],[108.0,83.0,65.0,88.0,101.0,89.0]],["AND-066","Botella Yarumo 600 ml","Yarumo water bottle, 600 ml","C","Z",28.3,0.672,0,0,18,0,0,4,45.5,[133,95,54,77,85,82,108,117,74,67,107,147,113,105,53,103,67,99,120,0,0,0,0,0],[28.0,22.0,17.0,23.0,27.0,23.0]],["AND-067","Botella Yarumo 750 ml","Yarumo water bottle, 750 ml","A","X",240.5,0.139,48,222,14,394,22.0,1,56.6,[341,251,210,294,303,304,260,287,257,227,258,346,500,311,295,340,337,304,337,346,253,233,307,261],[412.0,314.0,247.0,334.0,384.0,339.0]],["AND-068","Nevera portátil Laguna 20 L","Laguna cooler, 20 L","C","Z",63.2,0.28,83,0,73,70,69.0,0,11.9,[26,30,19,22,32,33,42,19,17,27,27,29,42,23,21,42,37,15,62,31,20,22,25,34],[46.0,35.0,28.0,37.0,43.0,38.0]],["AND-069","Nevera portátil Laguna 35 L","Laguna cooler, 35 L","B","Z",118.7,0.302,71,36,84,32,114.0,1,9.9,[32,17,9,26,27,12,16,23,14,15,20,20,39,18,37,31,21,31,35,30,16,17,32,21],[36.0,27.0,21.0,29.0,33.0,30.0]],["AND-070","Nevera portátil Risco 20 L","Risco cooler, 20 L","C","Z",50.3,0.505,48,84,73,0,186.0,2,12.6,[11,14,6,12,12,27,11,10,5,13,17,16,19,19,30,18,44,18,13,9,10,33,34,15],[27.0,21.0,16.0,22.0,25.0,22.0]],["AND-071","Nevera portátil Risco 35 L","Risco cooler, 35 L","A","Y",408.2,0.151,137,456,73,0,152.0,2,19.7,[131,72,83,68,180,68,99,118,62,96,76,89,119,84,77,103,117,101,101,136,64,74,113,141],[149.0,114.0,89.0,121.0,139.0,123.0]],["AND-072","Linterna frontal Páramo 200 lúmenes","Páramo headlamp, 200 lumens","B","X",154.1,0.14,64,624,73,0,140.0,2,22.6,[218,125,98,128,156,120,149,133,139,128,169,129,147,156,104,135,141,144,148,145,113,144,204,152],[179.0,141.0,118.0,161.0,179.0,153.0]],["AND-073","Linterna frontal Páramo 350 lúmenes","Páramo headlamp, 350 lumens","A","X",396.6,0.136,429,624,84,0,148.0,2,40.1,[244,191,118,169,228,176,243,209,199,159,273,195,263,241,193,251,246,203,215,191,236,208,240,213],[258.0,203.0,170.0,232.0,257.0,220.0]],["AND-074","Linterna frontal Mirador 200 lúmenes","Mirador headlamp, 200 lumens","B","Y",114.4,0.171,307,480,82,0,158.0,2,28.9,[152,100,82,135,132,125,134,176,141,145,171,152,171,126,102,177,130,117,159,181,122,96,163,192],[181.0,142.0,119.0,163.0,180.0,154.0]],["AND-075","Linterna frontal Mirador 350 lúmenes","Mirador headlamp, 350 lumens","A","Y",183.0,0.153,159,312,83,46,121.0,1,19.4,[95,88,113,86,114,103,127,113,95,99,107,111,124,127,53,95,118,96,115,134,98,115,114,138],[141.0,111.0,93.0,127.0,141.0,121.0]],["AND-076","Linterna frontal Risco 200 lúmenes","Risco headlamp, 200 lumens","B","Y",105.1,0.162,5,360,57,0,116.0,2,20.0,[129,108,80,117,123,101,115,97,89,76,107,127,144,94,73,118,118,96,96,86,75,101,115,108],[115.0,91.0,76.0,103.0,115.0,98.0]],["AND-077","Linterna frontal Risco 350 lúmenes","Risco headlamp, 350 lumens","A","X",265.8,0.089,116,312,57,39,90.0,1,16.3,[109,92,71,86,121,88,125,122,140,92,139,97,167,124,99,121,111,123,144,134,159,129,162,149],[174.0,137.0,115.0,156.0,173.0,148.0]],["AND-078","Lámpara de carpa Mirador de pilas","Mirador tent lamp, battery","C","Y",68.9,0.194,56,240,57,88,78.0,1,25.9,[142,81,71,102,107,106,107,90,121,67,87,110,118,64,72,138,106,79,160,127,91,107,122,94],[139.0,109.0,92.0,125.0,138.0,118.0]],["AND-079","Lámpara de carpa Mirador recargable","Mirador tent lamp, rechargeable","B","Y",97.6,0.173,69,288,84,0,141.0,2,13.5,[67,62,59,48,66,56,42,72,44,68,59,66,48,71,30,74,57,56,86,70,71,72,85,81],[92.0,73.0,61.0,83.0,92.0,78.0]],["AND-080","Lámpara de carpa Risco de pilas","Risco tent lamp, battery","C","Nuevo",63.0,null,123,288,67,0,122.0,2,14.8,[null,null,null,null,81,46,91,97,91,68,107,84,112,80,94,80,81,99,118,114,94,80,103,114],[123.0,97.0,81.0,111.0,123.0,105.0]],["AND-081","Lámpara de carpa Risco recargable","Risco tent lamp, rechargeable","B","X",118.1,0.115,41,300,57,0,126.0,2,13.1,[84,78,31,45,55,67,49,70,85,60,80,88,102,71,61,83,88,88,85,67,88,62,94,104],[99.0,78.0,65.0,89.0,99.0,84.0]],["AND-082","Lámpara de carpa Bruma de pilas","Bruma tent lamp, battery","B","Y",96.3,0.199,104,528,82,0,147.0,2,31.0,[163,119,99,112,116,84,106,140,145,80,200,154,142,116,130,160,156,142,126,126,95,129,140,173],[156.0,123.0,103.0,141.0,156.0,133.0]],["AND-083","Batería externa Quebrada 10.000 mAh","Quebrada power bank, 10,000 mAh","A","Nuevo",315.7,null,55,696,57,78,108.0,1,68.5,[null,null,50,103,158,170,121,119,138,130,199,164,171,113,157,240,204,174,178,142,186,150,374,251],[253.0,200.0,167.0,228.0,253.0,216.0]],["AND-084","Batería externa Quebrada 20.000 mAh","Quebrada power bank, 20,000 mAh","B","Y",136.7,0.178,47,216,57,0,162.0,3,11.1,[25,24,39,46,32,13,34,34,49,37,54,13,57,37,56,45,44,47,52,40,38,48,64,59],[60.0,47.0,39.0,54.0,59.0,51.0]],["AND-085","Batería externa Yarumo 10.000 mAh","Yarumo power bank, 10,000 mAh","A","Y",173.8,0.177,121,288,67,32,110.0,1,22.8,[112,76,84,107,150,58,99,102,93,109,123,124,111,102,66,88,110,88,68,130,105,130,134,119],[136.0,107.0,90.0,122.0,136.0,116.0]],["AND-086","Batería externa Yarumo 20.000 mAh","Yarumo power bank, 20,000 mAh","A","Nuevo",176.6,null,123,228,82,0,148.0,2,14.8,[null,null,null,null,27,47,48,45,45,41,47,68,61,65,31,64,64,54,85,74,49,72,80,76],[86.0,68.0,57.0,78.0,86.0,74.0]],["AND-087","Batería externa Bruma 10.000 mAh","Bruma power bank, 10,000 mAh","A","X",309.3,0.139,230,792,82,152,115.0,1,45.2,[284,207,177,221,285,224,211,272,262,229,255,274,252,320,220,286,282,264,312,288,256,226,293,260],[323.0,255.0,214.0,291.0,323.0,276.0]],["AND-088","Batería externa Bruma 20.000 mAh","Bruma power bank, 20,000 mAh","A","Y",199.6,0.166,134,216,82,0,142.0,2,14.1,[140,60,57,93,92,91,87,123,47,52,100,56,68,56,38,78,82,82,70,90,56,57,90,90],[90.0,71.0,59.0,81.0,89.0,76.0]],["AND-089","Panel solar Yarumo 20 W","Yarumo solar panel, 20 W","C","Z",46.4,0.424,38,0,74,26,87.0,1,7.7,[16,14,5,11,23,12,0,1,16,13,16,12,15,16,7,34,11,13,12,15,12,18,8,15],[16.0,12.0,10.0,14.0,16.0,14.0]],["AND-090","Panel solar Yarumo 30 W","Yarumo solar panel, 30 W","B","Nuevo",115.9,null,38,36,58,3,105.0,1,5.8,[null,null,6,12,19,8,13,12,27,37,17,14,14,14,9,21,24,19,27,22,17,19,29,16],[26.0,20.0,17.0,23.0,26.0,22.0]],["AND-091","Panel solar Risco 20 W","Risco solar panel, 20 W","B","Z",157.7,0.277,1,156,57,0,127.0,2,13.2,[53,33,28,43,48,25,62,61,42,27,45,41,69,33,49,27,59,43,42,42,25,37,36,47],[45.0,36.0,30.0,41.0,45.0,39.0]],["AND-092","Chaqueta impermeable Bruma hombre","Bruma rain jacket, men","A","X",297.9,0.11,111,84,14,33,45.0,1,16.1,[80,71,67,75,116,131,90,91,107,79,134,109,117,91,100,105,119,101,136,88,130,87,147,140],[145.0,112.0,94.0,124.0,142.0,135.0]],["AND-093","Chaqueta impermeable Bruma mujer","Bruma rain jacket, women","A","Y",753.2,0.166,165,66,14,142,36.0,1,41.2,[175,168,129,156,194,203,174,181,141,165,171,179,286,201,166,201,205,167,161,152,151,164,221,229],[215.0,166.0,139.0,184.0,210.0,199.0]],["AND-094","Chaqueta impermeable Niebla hombre","Niebla rain jacket, men","A","X",347.7,0.123,101,66,18,96,36.0,1,18.8,[98,103,64,77,89,120,86,115,115,101,128,134,103,123,104,108,102,162,118,125,126,95,163,151],[155.0,120.0,101.0,133.0,152.0,144.0]],["AND-095","Chaqueta impermeable Niebla mujer","Niebla rain jacket, women","A","Y",285.4,0.174,32,42,19,61,35.0,1,13.5,[73,68,47,83,58,62,66,99,52,55,57,113,86,41,64,43,56,70,49,68,50,48,73,71],[72.0,55.0,46.0,61.0,70.0,66.0]],["AND-096","Chaqueta impermeable Laguna hombre","Laguna rain jacket, men","A","Y",210.0,0.205,49,54,14,38,43.0,1,16.6,[80,59,43,47,51,65,70,62,58,74,79,93,101,59,59,61,92,70,64,56,62,39,112,62],[79.0,61.0,51.0,67.0,77.0,73.0]],["AND-097","Chaqueta impermeable Laguna mujer","Laguna rain jacket, women","A","X",312.8,0.102,27,42,13,55,29.0,1,9.5,[63,60,47,69,70,55,69,93,44,65,74,53,58,76,50,62,81,66,53,67,64,62,82,71],[80.0,61.0,52.0,68.0,78.0,74.0]],["AND-098","Chaqueta impermeable Sendero hombre","Sendero rain jacket, men","A","Z",175.8,0.404,8,42,18,85,28.0,1,21.5,[49,50,39,39,37,58,32,41,30,28,41,109,66,28,34,39,71,45,78,82,32,36,37,40],[61.0,47.0,39.0,52.0,59.0,56.0]],["AND-099","Camiseta técnica Ceiba hombre","Ceiba technical T-shirt, men","A","X",283.0,0.11,0,300,14,287,26.0,1,37.1,[271,269,201,252,319,281,320,275,230,230,314,242,352,218,182,305,349,354,330,283,266,283,355,403],[383.0,296.0,248.0,327.0,374.0,355.0]],["AND-100","Camiseta técnica Ceiba mujer","Ceiba technical T-shirt, women","A","X",345.9,0.096,25,222,13,244,25.0,1,30.0,[240,166,142,188,226,221,200,209,185,200,249,244,277,231,169,252,274,267,302,258,217,278,283,311],[329.0,254.0,213.0,281.0,321.0,305.0]],["AND-101","Camiseta técnica Laguna hombre","Laguna technical T-shirt, men","B","X",129.1,0.14,126,174,18,87,44.0,1,34.2,[183,124,101,119,173,145,140,146,115,140,170,165,232,155,130,155,220,188,132,216,161,161,273,207],[229.0,177.0,149.0,196.0,224.0,213.0]],["AND-102","Camiseta técnica Laguna mujer","Laguna technical T-shirt, women","A","X",324.1,0.131,120,210,15,206,33.0,1,40.8,[295,229,184,213,276,244,261,196,249,230,370,317,246,168,158,252,248,270,295,240,227,214,381,305],[332.0,256.0,215.0,283.0,324.0,307.0]],["AND-103","Camiseta técnica Yarumo hombre","Yarumo technical T-shirt, men","C","X",84.4,0.117,66,84,13,66,33.0,1,16.0,[123,123,82,111,151,95,116,131,99,94,144,153,118,98,66,125,115,91,122,125,117,109,140,138],[150.0,116.0,97.0,128.0,146.0,139.0]],["AND-104","Camiseta técnica Yarumo mujer","Yarumo technical T-shirt, women","A","X",261.7,0.127,66,144,13,174,29.0,1,32.6,[228,214,154,189,234,164,211,195,177,177,233,219,269,193,150,260,252,203,169,214,213,190,215,215],[243.0,187.0,157.0,207.0,237.0,225.0]],["AND-105","Camiseta técnica Arrayán hombre","Arrayán technical T-shirt, men","A","X",218.8,0.132,13,216,19,270,27.0,1,39.2,[267,183,153,168,176,188,229,216,162,148,231,223,189,241,142,290,223,204,198,227,192,228,289,282],[283.0,218.0,183.0,241.0,276.0,262.0]],["AND-106","Camiseta técnica Arrayán mujer","Arrayán technical T-shirt, women","C","X",68.8,0.118,43,42,15,22,41.0,1,9.8,[66,50,43,49,77,35,65,53,57,43,58,90,80,48,64,66,73,73,47,52,55,52,70,69],[69.0,53.0,45.0,59.0,67.0,64.0]],["AND-107","Pantalón convertible Ceiba hombre","Ceiba convertible pants, men","C","Z",85.6,0.659,0,0,18,0,0,4,33.0,[93,64,64,56,92,93,77,64,76,44,61,101,70,54,47,83,83,73,53,0,0,0,0,0],[11.0,8.0,7.0,9.0,10.0,10.0]],["AND-108","Pantalón convertible Ceiba mujer","Ceiba convertible pants, women","A","Y",170.6,0.17,36,30,13,53,31.0,1,12.6,[66,56,44,61,71,108,70,63,68,74,72,65,82,55,45,49,70,86,63,70,52,43,56,68],[70.0,54.0,46.0,60.0,69.0,65.0]],["AND-109","Pantalón convertible Colibrí hombre","Colibrí convertible pants, men","B","Y",89.5,0.206,11,66,14,26,41.0,1,12.3,[62,51,22,62,60,65,52,75,38,36,42,69,44,52,50,68,54,71,61,45,42,35,59,68],[62.0,48.0,40.0,53.0,60.0,57.0]],["AND-110","Pantalón convertible Colibrí mujer","Colibrí convertible pants, women","A","Y",346.7,0.156,0,138,15,154,26.0,1,26.2,[110,101,86,104,128,157,77,160,94,134,205,145,147,95,116,111,138,127,143,134,136,106,223,130],[174.0,134.0,113.0,149.0,170.0,161.0]],["AND-111","Pantalón convertible Mirador hombre","Mirador convertible pants, men","B","Y",126.6,0.223,47,24,14,87,25.0,1,19.0,[55,40,41,67,49,54,69,69,54,55,60,76,77,57,39,96,39,55,73,92,78,62,72,99],[95.0,73.0,62.0,81.0,93.0,88.0]],["AND-112","Botas Guadua hombre","Guadua hiking boots, men","A","X",704.8,0.144,65,504,57,3,106.0,1,31.7,[157,168,157,161,192,155,164,150,137,169,146,189,194,125,120,187,202,203,99,165,152,171,172,236],[199.0,153.0,129.0,170.0,194.0,184.0]],["AND-113","Botas Guadua mujer","Guadua hiking boots, women","A","Y",291.2,0.241,86,132,82,10,137.0,1,12.6,[50,28,36,35,65,49,60,49,24,42,54,64,47,45,47,36,39,60,51,41,59,34,73,38],[59.0,46.0,38.0,50.0,58.0,55.0]],["AND-114","Botas Sendero hombre","Sendero hiking boots, men","A","Y",195.1,0.218,27,312,83,0,180.0,2,21.9,[61,47,39,38,52,72,48,46,43,40,48,42,118,43,40,58,45,49,55,49,44,59,79,63],[70.0,54.0,45.0,59.0,68.0,65.0]],["AND-115","Botas Sendero mujer","Sendero hiking boots, women","A","Z",167.9,0.286,34,72,58,0,158.0,2,9.9,[49,14,31,22,29,20,27,26,29,36,35,36,46,32,17,34,35,41,25,10,20,19,36,15],[25.0,19.0,16.0,21.0,24.0,23.0]],["AND-116","Botas Roble hombre","Roble hiking boots, men","A","Y",586.6,0.158,0,648,67,0,142.0,2,34.1,[146,98,72,122,170,97,122,139,95,102,149,148,168,141,83,134,137,141,126,132,76,111,159,245],[169.0,131.0,110.0,145.0,165.0,157.0]],["AND-117","Botas Roble mujer","Roble hiking boots, women","A","Y",362.4,0.22,42,228,58,0,132.0,2,14.6,[73,35,30,44,45,67,61,61,49,48,60,47,70,45,34,63,48,68,75,39,49,65,97,55],[76.0,58.0,49.0,65.0,74.0,70.0]],["AND-118","Medias térmicas Sendero cortas","Sendero thermal socks, short","C","X",71.2,0.109,71,216,19,66,44.0,1,24.4,[207,132,119,204,190,173,187,182,139,155,174,161,226,159,155,220,187,187,167,153,183,164,212,220],[219.0,169.0,142.0,187.0,214.0,203.0]],["AND-119","Medias térmicas Sendero largas","Sendero thermal socks, long","B","Nuevo",90.9,null,107,144,18,90,40.0,1,22.5,[null,null,null,null,149,153,203,137,145,181,196,183,195,162,132,158,187,177,185,172,151,152,186,213],[211.0,163.0,137.0,180.0,206.0,196.0]],["AND-120","Medias térmicas Ceiba cortas","Ceiba thermal socks, short","B","X",107.2,0.14,215,30,15,312,23.0,1,50.7,[334,212,259,274,392,275,220,237,247,236,357,330,334,260,217,268,259,271,254,269,278,318,401,232],[350.0,270.0,227.0,299.0,341.0,324.0]]],"desde":"2024-12","curva":[[50,0.0],[51,17.8],[52,30.4],[53,42.4],[54,54.4],[55,66.6],[56,79.0],[57,91.7],[58,103.2],[59,115.0],[60,128.1],[61,140.6],[62,153.2],[63,164.4],[64,178.2],[65,190.7],[66,204.2],[67,217.1],[68,229.4],[69,242.4],[70,257.3],[71,271.9],[72,284.9],[73,299.8],[74,313.6],[75,328.3],[76,344.9],[77,359.2],[78,375.0],[79,391.5],[80,408.8],[81,426.2],[82,443.5],[83,462.6],[84,481.8],[85,502.5],[86,522.6],[87,544.6],[88,567.6],[89,591.9],[90,618.9],[91,647.0],[92,677.6],[93,711.9],[94,748.9],[95,792.5],[96,842.7],[97,904.6],[98,987.2],[99,1118.0]],"met":[["Mismo mes del año anterior","Same month last year",0.2156,-0.0633],["Promedio de 3 meses","3-month average",0.2037,-0.0069],["Temporada de la línea","Line seasonality",0.1598,0.0207],["El mejor de cada producto","Best for each product",0.1766,0.0055]],"mes":[["2025-12",14629,14009],["2026-01",12615,12452],["2026-02",9653,9788],["2026-03",13516,12803],["2026-04",12753,13822],["2026-05",11616,12354],["2026-06",13601,13734],["2026-07",12700,13089],["2026-08",10709,11391],["2026-09",10488,10655],["2026-10",13073,13222],["2026-11",12921,12922],["2026-12",null,15658],["2027-01",null,13281],["2027-02",null,10300],["2027-03",null,13500],["2027-04",null,15010],["2027-05",null,12925]],"hoy":742,"serv":[["A",0.806,0.935,0.95],["B",0.747,0.921,0.9],["C",0.744,0.868,0.85]]};
+/* Gráficos JDC para los proyectos de estadística: SVG dibujado al ancho real del recuadro, así la letra no se encoge en el celular.
+   G.def('clave', function(W){ return {h, svg, ley:[[color,texto,forma]], tabla:{cab,filas}, cur:function(x,y){…}, clic:function(x,y){…}} }) */
+var G=(function(){
+var D=document,F={},U={},quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+U.en=function(){return D.documentElement.lang.slice(0,2)==='en'};
+U.t=function(es,en){return U.en()?en:es};
+U.n=function(v,d,s){d=d||0;var x=Math.abs(v).toFixed(d),z=+x===0,a=x.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+$)/g,U.en()?',':'.');return (v<0&&!z?'−':s&&!z?'+':'')+a.join(U.en()?'.':',')};
+U.pc=function(v,d,s){return U.n(v,d,s)+(U.en()?'%':'\u00a0%')};
+U.lin=function(a,b,c,d){var f=function(x){return c+(x-a)/(b-a)*(d-c)};f.inv=function(y){return a+(y-c)/(d-c)*(b-a)};return f};
+U.c=function(k,op){return op==null?'var(--'+k+')':'color-mix(in srgb,var(--'+k+') '+Math.round(op*100)+'%,transparent)'};
+U.d=function(p){for(var s='',i=0;i<p.length;i++)s+=(i?'L':'M')+p[i][0].toFixed(1)+' '+p[i][1].toFixed(1);return s};
+U.via=function(p,c,w,x){return '<path d="'+U.d(p)+'" fill="none" stroke="'+c+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round" '+(x||'')+'/>'};
+U.area=function(a,b,c,x){return '<path d="'+U.d(a.concat(b.slice().reverse()))+'Z" fill="'+c+'" '+(x||'')+'/>'};
+U.l=function(a,b,c,d,k,w,x){return '<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+k+'" stroke-width="'+(w||1)+'" '+(x||'')+'/>'};
+U.o=function(x,y,r,c,e){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" '+(e||'')+'/>'};
+U.r=function(x,y,w,h,c,e){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(w,0).toFixed(1)+'" height="'+Math.max(h,0).toFixed(1)+'" fill="'+c+'" '+(e||'')+'/>'};
+U.rombo=function(x,y,r,e){return '<path d="M'+x.toFixed(1)+' '+(y-r).toFixed(1)+'l'+r+' '+r+'l-'+r+' '+r+'l-'+r+' -'+r+'Z" fill="var(--gold)" stroke="var(--panel)" stroke-width="1.5" '+(e||'')+'/>'};
+/* o: a = ancla, k = color, n = fuerte, h = halo del color del panel, s = tamaño */
+U.x=function(x,y,s,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(o.n?'f ':'')+(o.h||/↑$/.test(s)?'hl ':'')+(o.s||'')+'" text-anchor="'+(o.a||'start')+'"'+(o.k?' style="fill:var(--'+o.k+')"':'')+(o.g?' transform="'+o.g+'"':'')+'>'+s+'</text>'};
+U.ejeX=function(f,v,y,t,y0){return v.map(function(k){return (y0!=null?U.l(f(k),y0,f(k),y,'var(--line)',1):'')+U.x(f(k),y+18,t(k),{a:'middle'})}).join('')};
+U.ejeY=function(f,v,x0,x1,t){return v.map(function(k){return U.l(x0,f(k),x1,f(k),'var(--line)',1)+U.x(x0-8,f(k)+4,t(k),{a:'end'})}).join('')};
+/* Dato señalado: la firma visual del sistema (anillo, punto y satélite) */
+U.senal=function(x,y,s,o){o=o||{};var i=o.a==='end'?-1:1;return U.o(x,y,11,'none','stroke="var(--line-strong)" stroke-width="2"')+U.o(x,y,5,'var(--grad-a)')+U.o(x+8.4,y-8.4,2.6,'var(--grad-b)')+(s?U.x(x+(o.dx==null?18*i:o.dx),y+(o.dy==null?4:o.dy),s,{a:o.a,n:1,h:1,s:'g'}):'')};
+U.anima=function(ms,f){if(quieto){f(1);return}var a=performance.now();(function p(b){var k=Math.min(1,(b-a)/ms);f(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k<1)requestAnimationFrame(p)})(a)};
+function pinta(w){var W=Math.round(w.clientWidth);if(!W)return;var r=F[w.dataset.g](W),en=U.en();w._r=r;w._w=W;
+w.innerHTML='<svg class="gr" role="img" width="'+W+'" height="'+r.h+'" viewBox="0 0 '+W+' '+r.h+'" aria-label="'+(en?w.dataset.enAria:w.dataset.esAria)+'">'+r.svg+'<g class="cur"></g></svg><div class="gr-tip" role="status"></div>';
+cabe(w,W,r.h);var f=w.closest('.fig'),l=f.querySelector('.ley'),t=f.querySelector('.gr-tabla .tw');
+if(l)l.innerHTML=(r.ley||[]).map(function(x){return '<span><i class="m-'+(x[2]||'l')+'" style="--k:'+x[0]+'"></i>'+x[1]+'</span>'}).join('');
+if(t&&r.tabla)t.innerHTML='<table class="vg"><thead><tr>'+r.tabla.cab.map(function(c,i){return '<th scope="col"'+(i?' class="num"':'')+'>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+r.tabla.filas.map(function(q){return '<tr>'+q.map(function(c,i){return i?'<td class="num">'+c+'</td>':'<th scope="row">'+c+'</th>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+/* Ningún texto se sale del recuadro: se corre hacia adentro y, si es más largo que el recuadro, se parte en dos renglones. */
+function cabe(w,W,h){var s=w.firstChild,H=h;s.querySelectorAll('text:not([transform])').forEach(function(e){var b=e.getBBox();if(b.width>W-4||/↑$/.test(e.textContent)&&b.x+b.width>W){var p=e.textContent.split(' '),i=0,a='';while(i<p.length&&a.length<e.textContent.length/2)a+=(i?' ':'')+p[i++];var x=e.getAttribute('x');e.innerHTML='<tspan x="'+x+'">'+a+'</tspan><tspan x="'+x+'" dy="14">'+p.slice(i).join(' ')+'</tspan>';b=e.getBBox()}
+var d=b.x<0?-b.x:b.x+b.width>W?W-b.x-b.width:0;if(d){e.setAttribute('x',+e.getAttribute('x')+d);e.querySelectorAll('tspan').forEach(function(q){q.setAttribute('x',+q.getAttribute('x')+d)})}H=Math.max(H,Math.ceil(b.y+b.height))});if(H>h){s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H)}}
+function mueve(e){var w=e.currentTarget,r=w._r;if(!r)return;var s=w.firstChild,b=s.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,tip=w.lastChild,m=e.target.closest&&e.target.closest('[data-t]'),q=r.cur&&r.cur(x,y),h=m?m.dataset.t:q&&q.t;
+s.querySelector('.cur').innerHTML=q&&q.svg||'';if(!h){tip.style.opacity=0;return}
+tip.innerHTML=h;var tw=tip.offsetWidth,th=tip.offsetHeight,X=q&&q.x!=null&&!m?q.x:x,Y=q&&q.y!=null&&!m?q.y:y;X=X+14+tw>w._w?X-tw-14:X+14;tip.style.transform='translate('+Math.max(0,Math.min(X,w._w-tw))+'px,'+Math.max(0,Y-th-10)+'px)';tip.style.opacity=1}
+function sale(e){var w=e.currentTarget;w.lastChild.style.opacity=0;w.querySelector('.cur').innerHTML=''}
+U.def=function(k,f){F[k]=f};
+U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('.gr-w[data-g="'+arguments[i]+'"]').forEach(pinta)};
+U.todo=function(){D.querySelectorAll('.gr-w[data-g]').forEach(pinta)};
+U.pon=function(id,h){var e=D.getElementById(id);if(e)e.innerHTML=h};
+/* Botones de elegir uno: <div class="ctl" data-ctl="nombre"><button data-v="…"> */
+U.elige=function(n,f){var c=D.querySelector('[data-ctl="'+n+'"]');c.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;c.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)})};
+U.rango=function(id,f){var e=D.getElementById(id);var v=function(){e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};v();e.addEventListener('input',function(){v();f(+e.value)});return e};
+U.listo=function(antes){
+D.querySelectorAll('.gr-w[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
+new ResizeObserver(function(){if(Math.round(w.clientWidth)!==w._w)pinta(w)}).observe(w)});
+var idioma;function va(){var l=D.documentElement.lang;if(l===idioma)return;idioma=l;if(antes)antes();U.todo()}va();D.addEventListener('jdc:cambio',va)};
+return U})();
+(function(){var t=G.t,n=G.n,pc=G.pc,ME=[['ene','Jan'],['feb','Feb'],['mar','Mar'],['abr','Apr'],['may','May'],['jun','Jun'],['jul','Jul'],['ago','Aug'],['sep','Sep'],['oct','Oct'],['nov','Nov'],['dic','Dec']],P=R.p,ele=0,meta=95;
+var ACC=[['Pedir primero','Order first'],['Pedir','Order'],['Al día','On track'],['Sobra inventario','Overstock'],['No reponer','Do not reorder']],COL=['var(--gold)','var(--grad-a)','var(--text-faint)','var(--text-faint)','var(--text-faint)'];
+function mk(i){var a=+R.desde.slice(0,4),m=+R.desde.slice(5)-1+i;return [a+Math.floor(m/12),m%12]}
+function mes(k){return t(ME[k[1]][0],ME[k[1]][1])+' '+k[0]}
+function par(s){return [+s.slice(0,4),+s.slice(5)-1]}
+function nom(q){return t(q[1],q[2])}
+function mill(v){return '$'+n(v)+' M'}
+/* Escala con números redondos */
+function tope(v,k){var p=Math.pow(10,Math.floor(Math.log(v/k)/Math.LN10)),c=[1,2,5,10].map(function(x){return x*p}).filter(function(x){return v/x<=k})[0],L=[];for(var i=0;i<=Math.ceil(v/c);i++)L.push(+(i*c).toFixed(6));return L}
+/* 1. Los 120 productos: venta y error. Los nuevos no tienen error medido y van aparte */
+G.def('mapa',function(W){var m=W<460,H=m?400:500,x0=46,xn=W-(m?52:66),y0=26,y1=H-46,lg=function(v){return Math.log(v)/Math.LN10},X=G.lin(0,.6,x0+6,xn-14),mx=lg(Math.max.apply(0,P.map(function(q){return q[5]}))*1.12),Yl=G.lin(1,mx,y1,y0),Y=function(v){return Yl(Math.max(1,Math.min(mx,lg(v))))},s='';
+[10,30,100,300,1000].filter(function(v){return lg(v)<=mx}).forEach(function(v){s+=G.l(x0,Y(v),W-4,Y(v),'var(--line)',1)+G.x(x0-8,Y(v)+4,n(v),{a:'end'})});
+s+=G.r(X(.15),y0-4,X(.25)-X(.15),y1-y0+4,G.c('grad-a',.07))+G.x((X(0)+X(.15))/2,y0-10,t('Fácil','Easy'),{a:'middle'})+G.x((X(.15)+X(.25))/2,y0-10,t('Media','Medium'),{a:'middle'})+G.x((X(.25)+X(.6))/2,y0-10,t('Difícil','Hard'),{a:'middle'})+G.x((xn+W)/2,y0-10,t('Nuevos','New'),{a:'middle'})+G.l(xn,y0-4,xn,y1,'var(--line-strong)',1);
+s+=G.ejeX(X,m?[0,.15,.25,.5]:[0,.15,.25,.4,.5],y1,function(v){return pc(v*100)})+G.x((x0+xn)/2,y1+38,t('Error del pronóstico','Forecast error'),{a:'middle'});
+var L=[],k=0;P.forEach(function(q,i){var x=q[6]==null?xn+14+(k++%3)*((W-xn-26)/2):X(Math.min(.6,q[6]));L.push([x,Y(q[5]),i])});
+L.slice().sort(function(a,b){return P[b[2]][12]-P[a[2]][12]}).forEach(function(z){var q=P[z[2]],c=q[12];s+=G.o(z[0],z[1],c?4.6:6,c===1?G.c('grad-a',.62):c?G.c('text-faint',.55):COL[0],'stroke="var(--panel)" stroke-width="1"')});
+var e=L[ele];s+=G.o(e[0],e[1],10,'none','stroke="var(--text)" stroke-width="2"');
+function cerca(x,y){var b=null,d=400;L.forEach(function(z){var r=(z[0]-x)*(z[0]-x)+(z[1]-y)*(z[1]-y);if(r<d){d=r;b=z}});return b}
+return {h:H,svg:s,ley:[[COL[0],t(ACC[0][0],ACC[0][1]),'p'],[G.c('grad-a',.62),t(ACC[1][0],ACC[1][1]),'p'],[G.c('text-faint',.55),t('No hay que pedir','No order needed'),'p']],
+cur:function(x,y){var z=cerca(x,y);if(!z)return;var q=P[z[2]];return {x:z[0],y:z[1],t:'<b>'+nom(q)+'</b><br>'+t('Vendió','Sold')+' '+mill(q[5])+' '+t('en 12 meses','in 12 months')+'<br>'+(q[6]==null?t('Nuevo, sin error medido','New, no error measured yet'):t('Error','Error')+': '+pc(q[6]*100))+'<br>'+t(ACC[q[12]][0],ACC[q[12]][1]),svg:G.o(z[0],z[1],8,'none','stroke="var(--text-dim)" stroke-width="1.5"')}},
+clic:function(x,y){var z=cerca(x,y);if(z)elegir(z[2])},
+tabla:{cab:[t('Producto','Product'),t('Venta anual, millones','Annual sales, millions'),t('Error','Error'),t('Clase','Class'),t('Qué hacer','What to do')],filas:P.map(function(q){return [nom(q),n(q[5],1),q[6]==null?'—':pc(q[6]*100,1),q[3]+(q[4].length>1?' · '+t('Nuevo','New'):q[4]),t(ACC[q[12]][0],ACC[q[12]][1])]})}}});
+/* 2. El producto elegido */
+G.def('producto',function(W){var q=P[ele],m=W<460,H=m?280:306,h=q[14],f=q[15],N=30,x0=42,x1=W-10,y0=14,y1=H-30,fa=q[13],T=tope(Math.max.apply(0,h.filter(function(v){return v!=null}).concat(f.map(function(v){return v+fa}))),5),X=G.lin(0,N-1,x0+8,x1-8),Y=G.lin(0,T[T.length-1],y1,y0),s=G.ejeY(Y,T,x0,x1,function(v){return n(v)});
+for(var i=0;i<N;i++){var k=mk(i);if(k[1]===0)s+=G.x(X(i),y1+20,''+k[0],{a:'middle'})+G.l(X(i),y0,X(i),y1,'var(--line)',1)}
+s+=G.r(X(23.5),y0,x1-X(23.5),y1-y0,G.c('gold',.07));
+s+=G.area(f.map(function(v,i){return [X(24+i),Y(v+fa)]}),f.map(function(v,i){return [X(24+i),Y(Math.max(0,v-fa))]}),G.c('gold',.22));
+var pts=[];h.forEach(function(v,i){if(v!=null)pts.push([X(i),Y(v)])});var u=pts[pts.length-1];
+s+=G.via(pts,'var(--grad-a)',2.2)+G.via((u?[u]:[]).concat(f.map(function(v,i){return [X(24+i),Y(v)]})),'var(--gold)',2.2,'stroke-dasharray="5 4"')+pts.map(function(p){return G.o(p[0],p[1],2.6,'var(--grad-a)')}).join('')+f.map(function(v,i){return G.o(X(24+i),Y(v),3,'var(--gold)')}).join('');
+return {h:H,svg:s,ley:[['var(--grad-a)',t('Demanda, unidades','Demand, units')],['var(--gold)',t('Pronóstico','Forecast'),'d'],[G.c('gold',.35),t('Lo que suele fallar un mes','The usual miss in a month'),'b']],
+cur:function(cx,cy){var i=Math.round(X.inv(cx));if(i<0||i>=N||cy>y1+20)return;var v=i<24?h[i]:f[i-24];if(v==null)return;return {x:X(i),y:Y(v),t:'<b>'+mes(mk(i))+'</b><br>'+(i<24?t('Demanda','Demand'):t('Pronóstico','Forecast'))+': '+n(v)+' '+t('unidades','units'),svg:G.o(X(i),Y(v),6,'none','stroke="var(--text)" stroke-width="1.5"')}},
+tabla:{cab:[t('Mes','Month'),t('Demanda','Demand'),t('Pronóstico','Forecast')],filas:h.map(function(v,i){return [mes(mk(i)),v==null?'—':n(v),'']}).concat(f.map(function(v,i){return [mes(mk(24+i)),'',n(v)]})).reverse()}}});
+function dice(){var q=P[ele],d=n(q[11]),c=q[12],hay=t('Hay '+n(q[7])+' en inventario y '+n(q[8])+' en camino. Alcanzan para '+d+' días y el proveedor tarda '+n(q[9])+'.',n(q[7])+' in stock and '+n(q[8])+' on order. That covers '+d+' days, and the supplier takes '+n(q[9])+'.');
+G.pon('pide','<b>'+(q[10]?t('Pedir ','Order ')+n(q[10])+t(' unidades',' units'):t(ACC[c][0],ACC[c][1]))+'</b><span>'+hay+(c===0?t(' Se agota antes de que llegue el pedido.',' It runs out before the order arrives.'):'')+'</span>')}
+function lista(){var e=document.getElementById('prod');e.innerHTML=P.map(function(q,i){return '<option value="'+i+'">'+nom(q)+'</option>'}).join('');e.value=ele}
+function elegir(i){ele=+i;document.getElementById('prod').value=ele;dice();G.pinta('mapa','producto')}
+/* 3. Los cuatro métodos */
+G.def('metodos',function(W){var L=R.met,f=58,H=L.length*f+12,X=G.lin(0,.25,8,W-70),s='';L.forEach(function(q,i){var y=i*f+34,g=i===2;s+=G.x(8,y-10,t(q[0],q[1]),{n:g,k:g?'text':'text-dim',s:'t'})+G.r(8,y,X(q[2])-8,16,g?'var(--grad-a)':G.c('text-faint',.4),'rx="4"')+G.x(X(q[2])+10,y+13,pc(q[2]*100,1),{n:1,s:'t'})});
+return {h:H,svg:s,ley:[],tabla:{cab:[t('Método','Method'),t('Error','Error'),t('Sesgo','Bias')],filas:L.map(function(q){return [t(q[0],q[1]),pc(q[2]*100,1),pc(q[3]*100,1,1)]})}}});
+/* 4. Mes a mes */
+G.def('meses',function(W){var V=R.mes,N=V.length,m=W<460,H=m?270:244,x0=46,x1=W-10,y0=12,y1=H-30,X=G.lin(0,N-1,x0+8,x1-8),Y=G.lin(8000,18000,y1,y0),s=G.ejeY(Y,[8000,10000,12000,14000,16000,18000],x0,x1,function(v){return n(v)}),k=11;
+s+=G.r(X(11.5),y0,x1-X(11.5),y1-y0,G.c('gold',.07));V.forEach(function(q,i){if(i%(m?4:3)===0){var z=par(q[0]);s+=G.x(X(i),y1+20,t(ME[z[1]][0],ME[z[1]][1])+' '+String(z[0]).slice(2),{a:'middle'})}});
+s+=G.via(V.map(function(q,i){return [X(i),Y(q[2])]}),'var(--gold)',2.2,'stroke-dasharray="5 4"')+G.via(V.slice(0,12).map(function(q,i){return [X(i),Y(q[1])]}),'var(--grad-a)',2.4)+V.slice(0,12).map(function(q,i){return G.o(X(i),Y(q[1]),3,'var(--grad-a)')}).join('');
+return {h:H,svg:s,ley:[['var(--grad-a)',t('Vendido','Sold')],['var(--gold)',t('Pronóstico','Forecast'),'d']],
+cur:function(cx,cy){var i=Math.round(X.inv(cx));if(i<0||i>=N||cy>y1+20)return;var q=V[i];return {x:X(i),y:Y(q[2]),t:'<b>'+mes(par(q[0]))+'</b><br>'+t('Pronóstico','Forecast')+': '+n(q[2])+(q[1]?'<br>'+t('Vendido','Sold')+': '+n(q[1])+'<br>'+t('Diferencia','Difference')+': '+pc((q[2]/q[1]-1)*100,1,1):''),svg:G.o(X(i),Y(q[2]),6,'none','stroke="var(--text)" stroke-width="1.5"')}},
+tabla:{cab:[t('Mes','Month'),t('Vendido','Sold'),t('Pronóstico','Forecast'),t('Diferencia','Difference')],filas:V.slice().reverse().map(function(q){return [mes(par(q[0])),q[1]?n(q[1]):'—',n(q[2]),q[1]?pc((q[2]/q[1]-1)*100,1,1):'—']})}}});
+/* 5. Lo que cuesta la reserva */
+function cuesta(q){return R.curva[q-50][1]}
+G.def('costo',function(W){var H=270,x0=52,x1=W-14,y0=14,y1=H-30,T=tope(cuesta(99),5),X=G.lin(50,99,x0+4,x1),Y=G.lin(0,T[T.length-1],y1,y0),s=G.ejeY(Y,T,x0,x1,function(v){return n(v)})+G.ejeX(X,[50,60,70,80,90,99],y1,function(v){return pc(v)}),L=R.curva.map(function(q){return [X(q[0]),Y(q[1])]}),k=meta-50;
+s+=G.area(L.slice(0,k+1),[[X(50),y1],[X(meta),y1]],G.c('grad-a',.16))+G.via(L,'var(--grad-a)',2.6)+G.l(x0,Y(R.hoy),x1,Y(R.hoy),'var(--gold)',1.8,'stroke-dasharray="5 4"')+G.senal(X(meta),Y(cuesta(meta)),mill(cuesta(meta)),{a:'end',dy:-10,dx:-14});
+return {h:H,svg:s,ley:[['var(--grad-a)',t('Reserva a costo, millones de pesos','Safety stock at cost, millions of pesos')],['var(--gold)',t('El libro hoy: 95 % en A, 90 % en B y 85 % en C','The workbook today: 95% for A, 90% for B and 85% for C').replace(/ %/g,'\u00a0%'),'d']],
+cur:function(cx,cy){var q=Math.round(X.inv(cx));if(q<50||q>99||cy>y1+20)return;return {x:X(q),y:Y(cuesta(q)),t:'<b>'+pc(q)+'</b><br>'+mill(cuesta(q)),svg:G.o(X(q),Y(cuesta(q)),5,'var(--grad-a)')}},
+tabla:{cab:[t('Meta de servicio','Service target'),t('Reserva, millones','Safety stock, millions')],filas:R.curva.filter(function(q){return q[0]%5===0||q[0]===99}).map(function(q){return [pc(q[0]),n(q[1])]})}}});
+function valor(){var a=cuesta(meta),d=a-R.hoy;G.pon('meta-v',pc(meta));G.pon('cuesta','<b>'+mill(a)+'</b><span>'+(Math.round(d)?n(Math.abs(d))+t(' millones '+(d>0?'más':'menos')+' que la mezcla de metas que usa el libro',' million '+(d>0?'more':'less')+' than the mix of targets in the workbook'):t('lo mismo que la mezcla de metas que usa el libro','the same as the mix of targets in the workbook'))+'</span>')}
+/* 6. Si se hubiera pedido con este libro */
+G.def('servicio',function(W){var V=R.serv,f=W<420?82:108,x0=8,x1=W-14,H=V.length*f+44,X=G.lin(.7,1,x0,x1),y1=H-28,s=G.ejeX(X,[.7,.75,.8,.85,.9,.95,1].filter(function(v,i){return W>420||i%2===0}),y1,function(v){return pc(v*100)},4),N=[['Clase A, mucha venta','Class A, high sales'],['Clase B','Class B'],['Clase C, poca venta','Class C, low sales']];
+V.forEach(function(q,i){var y=i*f+(W<420?54:66);s+=G.x(x0,y-24,t(N[i][0],N[i][1]),{n:1,h:1,s:'t'})+G.l(x0,y,x1,y,'var(--line)',1)+G.l(X(q[1]),y,X(q[2]),y,G.c('grad-a',.45),4,'stroke-linecap="round"')+G.o(X(q[1]),y,6,'var(--panel)','stroke="var(--text-faint)" stroke-width="2.5"')+G.l(X(q[3]),y-13,X(q[3]),y+13,'var(--gold)',3,'stroke-linecap="round"')+G.o(X(q[2]),y,7,'var(--grad-a)','stroke="var(--panel)" stroke-width="2"')+G.x(X(q[1]),y+24,pc(q[1]*100,1),{a:'middle',h:1})+G.x(X(q[2]),y+24,pc(q[2]*100,1),{a:'middle',n:1,h:1})});
+return {h:H,svg:s,ley:[['var(--text-faint)',t('Primera versión','First version'),'c'],['var(--grad-a)',t('Ahora','Now'),'p'],['var(--gold)',t('Meta','Target')]],tabla:{cab:[t('Clase','Class'),t('Primera versión','First version'),t('Ahora','Now'),t('Meta','Target')],filas:V.map(function(q){return [q[0],pc(q[1]*100,1),pc(q[2]*100,1),pc(q[3]*100)]})}}});
+P.some(function(q,i){if(q[12]===0&&q[6]!=null){ele=i;return true}});
+document.getElementById('prod').addEventListener('change',function(e){elegir(e.target.value)});G.rango('meta',function(v){meta=v;valor();G.pinta('costo')});G.listo(function(){lista();dice();valor()})})();
+</script>
+<script id="jdc-pagina">
+/* JDC página v1.6 · idioma, tema, menú y ampliación de capturas. Para páginas nuevas (las ya publicadas traen su propia versión) */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+var m=D.querySelector('meta[name="description"]');if(m&&m.dataset.en){m.dataset.es2=m.dataset.es2||m.content;m.content=l==='en'?m.dataset.en:m.dataset.es2}
+D.dispatchEvent(new Event('jdc:cambio'))}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es');
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-dark');store.set('jdc-theme',o?'dark':'light');D.dispatchEvent(new Event('jdc:cambio'))});
+var nb=$('navBurger'),nl=$('navLinks');
+if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
+nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma. Con una imagen por tema, cada <img> lleva la suya en data-g */
+var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
+zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
+var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
+zs.forEach(function(b){b.addEventListener('click',function(){var m=[].filter.call(b.querySelectorAll('img'),function(x){return x.offsetParent})[0]||b.querySelector('img');zf=b;zi.src=m.dataset.g||b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}})();
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.6 · textos ES/EN de la estructura, enlaces entre páginas, título de sección fijo y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.sr-ext'))return;
+var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+/* El ícono del tema lo dibuja la hoja de estilos; aquí, el color de la barra del navegador en el celular */
+var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+/* Cambio de tema sin saltos */
+var ct;D.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.theme-toggle'))return;B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320)},true);
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Título de sección: al quedar fijo bajo la barra toma la clase «fija», que lo achica */
+(function(){var H=[].slice.call(D.querySelectorAll('.sec-head')),q=0;if(!H.length)return;
+function mira(){q=0;H.map(function(e){var r=e.getBoundingClientRect();return r.top<=parseFloat(getComputedStyle(e).top)+1&&r.bottom>0&&e.parentNode.getBoundingClientRect().top<r.top-1}).forEach(function(v,i){H[i].classList.toggle('fija',v)})}
+function pide(){if(!q)q=requestAnimationFrame(mira)}
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira()})();
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
+/* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
+</body>
+</html>

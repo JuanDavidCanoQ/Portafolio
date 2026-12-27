@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Pronóstico de cada mes | Juan David Cano" data-en="Monthly forecast | Juan David Cano">Pronóstico de cada mes | Juan David Cano</title>
+<meta name="description" content="El DANE todavía no publica ese dato. El pronóstico queda escrito antes, con su margen de error. Cuando salga la cifra oficial, aquí se anota cuánto falló." data-en="DANE, Colombia&#x27;s statistics office, has not released that figure yet. The forecast is written down first, with its margin of error. When the official number comes out, the miss is recorded here.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jdc-portafolio.vercel.app/pronostico/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jdc-portafolio.vercel.app/pronostico/"><meta property="og:title" content="¿Cuánto crecieron las ventas del comercio en noviembre de 2026? · Juan David Cano"><meta property="og:description" content="El DANE todavía no publica ese dato. El pronóstico queda escrito antes, con su margen de error. Cuando salga la cifra oficial, aquí se anota cuánto falló.">
+<meta property="og:image" content="https://jdc-portafolio.vercel.app/pronostico/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* v1.6 (2026-12-26, «Más propio»): letra más grande; el título de cada sección se queda fijo y se achica al bajar; una sola letra, Manrope.
+   Regla de color: el azul es para lo que se puede tocar; los demás colores, solo dentro de los gráficos y los estados. Ningún color cambió de valor.
+   Se fueron los degradados en textos y botones, el fondo de puntos, los brillos que siguen al cursor, la numeración, las flechas y las mayúsculas en letra de máquina. */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:13px; --fs-small:14px; --fs-ui:15px; --fs-body:16px;
+  --fs-lead:20px; --fs-h3:18px; --fs-h2:26px; --fs-display:32px;
+  --fs-h1:clamp(32px,3.6vw,44px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
+}
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* --- Fondo: difuminados quietos --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-name{font-size:var(--fs-ui);font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--link);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative;transition:color .15s ease}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--link)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.lang-toggle button.active{background:var(--panel-2);color:var(--text)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y título de sección fijo ---
+   Arranca grande y sin caja. Al quedar arriba, jdc-nav.js le pone la clase «fija»: se achica y toma el mismo fondo de la barra superior.
+   El id de la sección va en su bloque (section o .section-block), nunca en el título: un enlace a un título fijo cae al final de la sección. */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:var(--nav-h);z-index:150;min-height:var(--band-h);margin:0 calc(var(--gutter)*-1) 4px;padding:0 var(--gutter);display:flex;align-items:center}
+.sec-head::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 94%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .18s}
+.sec-head.fija::after{opacity:1}
+.sec-title{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.25;letter-spacing:-.01em;transform-origin:0 50%;transition:transform .18s}
+.sec-head.fija .sec-title{transform:scale(.625)}
+.sec-intro{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim);margin:0 0 24px;max-width:720px;text-wrap:pretty}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--link);color:var(--panel);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, datos y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal}
+.lead{margin:0;max-width:760px;font-size:var(--fs-lead);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+/* Datos de la pieza en un renglón, separados por un punto */
+/* Enlace dentro de un texto */
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;margin-top:20px;font-size:var(--fs-ui);line-height:1.7;color:var(--text-dim)}
+.chip:not(:last-child)::after{content:"·";margin:0 8px;color:var(--text-faint)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:80px 0 6px;scroll-margin-top:-124px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Título corto de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font-size:var(--fs-ui);font-weight:700;line-height:1.5;color:var(--text)}
+.vnote{margin:14px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--text-dim)}
+.nota{background:var(--panel-2)}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:border-color .15s ease}
+.cap:hover{border-color:var(--link)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--link)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): dibujo, tema, nombre, explicación y, al pie, el enlace y el origen de los datos.
+   Toda la tarjeta lleva al enlace. El texto se ve completo: nada se recorta. */
+.case-card{padding:0}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-body{padding:20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.case-type{font-size:var(--fs-label);line-height:1.4;color:var(--text-dim)}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-ui);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.case-actions{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.case-link{padding:8px 0;border:0;background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:var(--link);text-decoration:none;white-space:nowrap;cursor:pointer}
+.case-link::after{content:"";position:absolute;inset:0;z-index:3}
+.case-card:hover{border-color:var(--line-strong)}
+.case-card:hover .case-link:not(.aparte),.case-link.aparte:hover{text-decoration:underline;text-underline-offset:3px}
+/* Segunda acción, cuando la pieza además tiene un enlace */
+.case-link.aparte{position:relative;z-index:4;font-weight:600;color:var(--text-dim)}
+.case-link.aparte::after{content:none}
+.case-card .origen{margin-left:auto;font-size:var(--fs-label);color:var(--text-dim)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--link)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-size:var(--fs-label);color:var(--text-dim)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;min-height:44px;padding:9px 20px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.btn.primary{background:var(--link);border-color:transparent;color:var(--panel)}
+.btn.primary:hover{color:var(--panel);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila --- */
+@media (max-width:1240px){ .nav-home + .brand-block{display:none} }
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+  .nav-home + .brand-block{display:flex}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px;--band-h:52px;--fs-lead:18px;--fs-h2:22px;--fs-display:26px}
+  .nav-right{gap:10px}
+  section,.section-block{padding-top:64px;scroll-margin-top:-108px}
+  .sec-head.fija .sec-title{transform:scale(.77)}
+  .panel{padding:20px}
+  .case-card{padding:0}
+  .btn{padding-inline:16px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .nav-home + .brand-block{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.btn,.ampliar,.modal-back,body::before,.sec-head::after{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .sec-head{position:static!important}
+  .sec-title{transform:none!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== Estilos propios de la página ===== */
+/* Imágenes de la aplicación: se ve la del idioma elegido */
+html[lang^=en] .v-es,html:not([lang^=en]) .v-en,body.theme-dark .t-claro,body:not(.theme-dark) .t-oscuro{display:none!important}
+.app-v{display:block;text-decoration:none;margin-top:34px;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-hover)}
+.app-v img{display:block;width:100%;height:auto}
+.app-t{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.app-t .btn{flex:none;white-space:nowrap}
+.app-t b{line-height:1.35;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
+.app-v:hover{border-color:var(--sec-text,var(--link))}
+/* ===== JDC componentes v1.6 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:500 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 12px var(--sans);fill:var(--text-dim)}
+/* JDC-EXCEPCION FIN */
+
+.clave{margin-top:26px}.fig{margin:0}.fig .sub{margin:0;max-width:76ch;color:var(--text-dim)}
+.gr .f{font-weight:700;fill:var(--text)}.gr .t{font-size:var(--fs-small);font-family:var(--sans)}.gr .g{font-size:var(--fs-ui);font-family:var(--sans)}.gr .hl{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.gr .z{cursor:pointer}
+.gr-w{touch-action:pan-y}.gr-tip{z-index:3;line-height:1.5;transition:opacity .12s}.gr-tip i{color:var(--text-faint);font-style:normal}
+.ley{row-gap:4px}.ley span{display:inline-flex;align-items:center}.ley i{margin-right:7px;background:var(--k)}.ley .m-d{width:20px;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}.ley .m-b{width:12px;height:12px}.ley .m-p{width:10px;height:10px;border-radius:50%}.ley .m-c{width:11px;height:11px;border-radius:50%;background:none;border:2px solid var(--k)}.ley .m-r{width:9px;height:9px;transform:rotate(45deg)}.ley .m-a{width:0;height:0;background:none;border-left:7px solid var(--k);border-block:5px solid transparent;border-radius:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fig .ctl + p,.fig .fila + p{margin-top:14px}.ctl .btn{padding:8px 14px}.btn[aria-pressed=true]{border-color:var(--grad-a);background:color-mix(in srgb,var(--grad-a) 18%,var(--panel-2));color:var(--text)}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.fila .ctl{margin:0}
+.ran{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}.ran input{width:210px;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}.ran input::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--grad-a) var(--v,0%),var(--line-strong) var(--v,0%))}.ran input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a);box-shadow:0 0 0 1px var(--line-strong)}.ran input::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--grad-a)}.ran output{min-width:52px;color:var(--text);font-weight:700}
+.sel{padding:9px 34px 9px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--panel-2);font-size:var(--fs-ui);font-weight:600}
+.lec{margin-top:14px;padding:12px 16px;border-radius:var(--r-md);background:var(--panel-2);font-size:var(--fs-body)}.lec b{font-size:var(--fs-h2);font-weight:800}.lec span{display:block;color:var(--text-dim)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.lado .fila{margin:0 0 16px}.lado h3{margin:20px 0 6px}.lado dl{margin:0}.lado dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}.lado dd{margin:0;font-weight:700;color:var(--text);white-space:nowrap}.lado .tot dd{font-size:var(--fs-h2);font-weight:800}.lado p{margin-top:12px;font-size:var(--fs-small);line-height:1.5}
+.fml{font:600 var(--fs-body)/1.7 var(--mono)!important;color:var(--text)!important}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}@media(max-width:600px){.fig{padding:18px 14px}.ran input{width:100%}}
+.hist td,.hist th{white-space:nowrap}.hist .der{text-align:right}.hist tbody th{padding:12px 10px;color:var(--text)}.hist tbody tr:last-child th{border-bottom:0}
+</style>
+</head>
+<body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#pronostico" data-es="Pronóstico" data-en="Forecast">Pronóstico</a><a href="#historial" data-es="Historial" data-en="Record">Historial</a><a href="#metodo" data-es="Método" data-en="Method">Método</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme"></button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<main class="wrap" id="contenido" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#destacados" data-es="Trabajo destacado" data-en="Featured work">Trabajo destacado</a></li><li aria-current="page" data-es="Pronóstico de cada mes" data-en="Monthly forecast">Pronóstico de cada mes</li></ol></nav>
+<header class="hero"><span class="eyebrow" data-es="Investigación · Pronóstico en vivo" data-en="Research · Live forecast">Investigación · Pronóstico en vivo</span><h1><span data-es="¿Cuánto crecieron las ventas del comercio" data-en="How much did retail sales grow">¿Cuánto crecieron las ventas del comercio</span> <em data-es="en noviembre de 2026?" data-en="in November 2026?">en noviembre de 2026?</em></h1><p class="lead" data-es="El DANE todavía no publica ese dato. El pronóstico queda escrito antes, con su margen de error. Cuando salga la cifra oficial, aquí se anota cuánto falló." data-en="DANE, Colombia&#x27;s statistics office, has not released that figure yet. The forecast is written down first, with its margin of error. When the official number comes out, the miss is recorded here.">El DANE todavía no publica ese dato. El pronóstico queda escrito antes, con su margen de error. Cuando salga la cifra oficial, aquí se anota cuánto falló.</p><div class="chips"><span class="chip" data-es="Datos reales del DANE" data-en="Real DANE data">Datos reales del DANE</span><span class="chip" data-es="Un mes adelante" data-en="One month ahead">Un mes adelante</span><span class="chip" data-es="Una cifra cada mes" data-en="One figure every month">Una cifra cada mes</span></div><div class="ctas"><a class="btn primary" href="#pronostico" data-es="Ver el pronóstico" data-en="See the forecast">Ver el pronóstico</a><a class="btn" href="#historial" data-es="Ver el historial" data-en="See the record">Ver el historial</a></div><div class="kpis clave" style="--kpi-cols:3;--kpi-cols-md:1"><div class="kpi"><b data-es="+1,0 %" data-en="+1.0%">+1,0 %</b><span data-es="espera el modelo frente a noviembre de 2025, descontada la inflación" data-en="expected by the model versus November 2025, adjusted for inflation">espera el modelo frente a noviembre de 2025, descontada la inflación</span></div><div class="kpi"><b data-es="−2,3 a +5,3 %" data-en="−2.3 to +5.3%">−2,3 a +5,3 %</b><span data-es="es el rango: el dato debería caer ahí 8 de cada 10 veces" data-en="is the range: the figure should land there 8 times out of 10">es el rango: el dato debería caer ahí 8 de cada 10 veces</span></div><div class="kpi"><b data-es="2,6 puntos" data-en="2.6 points">2,6 puntos</b><span data-es="de error promedio en 59 meses de prueba; repetir el año anterior falla 7,7" data-en="average miss across 59 test months; repeating last year misses by 7.7">de error promedio en 59 meses de prueba; repetir el año anterior falla 7,7</span></div></div></header>
+<section id="pronostico"><div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)"><h2 class="sec-title" data-es="Noviembre de 2026" data-en="November 2026">Noviembre de 2026</h2></div>
+<div class="grid"><figure class="panel fig c-12"><h3 data-es="Se espera poco crecimiento frente a un noviembre muy alto" data-en="Little growth is expected against a very strong November">Se espera poco crecimiento frente a un noviembre muy alto</h3><p class="sub" data-es="Noviembre de 2025 creció 11,9 %: la comparación parte de un nivel alto." data-en="November 2025 grew 11.9%, so the comparison starts from a high level.">Noviembre de 2025 creció 11,9 %: la comparación parte de un nivel alto.</p><div class="ctl" data-ctl="vista" role="group" aria-label="Qué muestra el gráfico" data-es-aria="Qué muestra el gráfico" data-en-aria="What the chart shows"><button type="button" class="btn" data-v="var" aria-pressed="true" data-es="Crecimiento anual" data-en="Annual growth">Crecimiento anual</button><button type="button" class="btn" data-v="nivel" aria-pressed="false" data-es="Nivel de ventas" data-en="Sales level">Nivel de ventas</button></div><div class="gr-w" data-g="abanico" data-es-aria="Ventas del comercio por mes y pronóstico del mes siguiente" data-en-aria="Monthly retail sales and forecast for the next month"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<figure class="panel fig c-6"><h3 data-es="Tres métodos y su promedio" data-en="Three methods and their average">Tres métodos y su promedio</h3><p class="sub" data-es="Cuanto más se separan, más duda hay." data-en="The further apart they are, the more doubt there is.">Cuanto más se separan, más duda hay.</p><div class="gr-w" data-g="metodos" data-es-aria="Crecimiento que espera cada método" data-en-aria="Growth expected by each method"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+<article class="panel c-6"><h3 data-es="Qué se mide" data-en="What is measured">Qué se mide</h3><p data-es="Las ventas del comercio minorista en Colombia sin combustibles ni vehículos, descontada la inflación. El boletín del DANE trae esa línea todos los meses." data-en="Retail sales in Colombia excluding fuel and vehicles, adjusted for inflation. DANE&#x27;s bulletin reports that line every month.">Las ventas del comercio minorista en Colombia sin combustibles ni vehículos, descontada la inflación. El boletín del DANE trae esa línea todos los meses.</p><p data-es="No es la cifra de los titulares. En octubre de 2026 el total, con vehículos y combustibles, creció 10,2 %. Esta línea creció 4,5 %." data-en="It is not the headline figure. In October 2026 the total, with vehicles and fuel, grew 10.2%. This line grew 4.5%.">No es la cifra de los titulares. En octubre de 2026 el total, con vehículos y combustibles, creció 10,2 %. Esta línea creció 4,5 %.</p><p><a class="enl" href="https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-interno/encuesta-mensual-de-comercio-emc" target="_blank" rel="noopener noreferrer"><span data-es="Encuesta Mensual de Comercio (DANE)" data-en="Monthly Trade Survey (DANE)">Encuesta Mensual de Comercio (DANE)</span></a></p></article>
+</div></section>
+<section id="historial"><div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)"><h2 class="sec-title" data-es="Historial en vivo" data-en="Live record">Historial en vivo</h2></div>
+<p class="sec-intro" data-es="Empieza con este mes. Cada mes se agrega un renglón." data-en="It starts with this month. One row is added every month.">Empieza con este mes. Cada mes se agrega un renglón.</p><div class="grid"><article class="panel c-12"><div class="tw" tabindex="0" role="group" aria-label="Historial de pronósticos" data-es-aria="Historial de pronósticos" data-en-aria="Forecast record"><table class="vg hist"><thead><tr><th scope="col" data-es="Mes" data-en="Month">Mes</th><th scope="col" data-es="Publicado" data-en="Published">Publicado</th><th scope="col" class="num" data-es="Modelo" data-en="Model">Modelo</th><th scope="col" class="num" data-es="Rango" data-en="Range">Rango</th><th scope="col" class="num" data-es="DANE" data-en="DANE">DANE</th><th scope="col" class="num" data-es="Falla del modelo" data-en="Model miss">Falla del modelo</th></tr></thead><tbody><tr><th scope="row" data-es="Noviembre de 2026" data-en="November 2026">Noviembre de 2026</th><td data-es="27 de diciembre de 2026" data-en="December 27, 2026">27 de diciembre de 2026</td><td class="num" data-es="+1,0 %" data-en="+1.0%">+1,0 %</td><td class="num" data-es="−2,3 a +5,3 %" data-en="−2.3 to +5.3%">−2,3 a +5,3 %</td><td class="der" data-es="Por publicar" data-en="Not out yet">Por publicar</td><td class="der" data-es="Por publicar" data-en="Not out yet">Por publicar</td></tr></tbody></table></div><div class="ctas"><a class="btn" href="https://github.com/JuanDavidCanoQ/Portafolio/commits/main/pronostico/pronosticos.csv" data-es="Ver las fechas en GitHub" data-en="See the dates on GitHub" target="_blank" rel="noopener noreferrer">Ver las fechas en GitHub</a><a class="btn" href="pronosticos.csv" download data-es="Descargar el historial (CSV)" data-en="Download the record (CSV)">Descargar el historial (CSV)</a></div></article>
+<article class="panel c-4"><h3 data-es="Se escribe antes" data-en="Written first">Se escribe antes</h3><p data-es="El pronóstico sale antes que el dato oficial. La fecha queda en el historial de GitHub y cualquiera la puede revisar." data-en="The forecast comes out before the official figure. The date stays in the GitHub history, where anyone can check it.">El pronóstico sale antes que el dato oficial. La fecha queda en el historial de GitHub y cualquiera la puede revisar.</p></article>
+<article class="panel c-4"><h3 data-es="Los errores se quedan" data-en="Misses stay">Los errores se quedan</h3><p data-es="Ningún mes se borra ni se cambia. Una corrección se agrega debajo, con su fecha." data-en="No month is deleted or changed. A correction is added below, with its date.">Ningún mes se borra ni se cambia. Una corrección se agrega debajo, con su fecha.</p></article>
+<article class="panel c-4"><h3 data-es="Cuenta la primera cifra" data-en="The first figure counts">Cuenta la primera cifra</h3><p data-es="El DANE ajusta sus datos con el tiempo. Se califica con la primera cifra que publica." data-en="DANE revises its data over time. The grade uses the first figure it reports.">El DANE ajusta sus datos con el tiempo. Se califica con la primera cifra que publica.</p></article>
+</div></section>
+<section id="prueba"><div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)"><h2 class="sec-title" data-es="Cómo le habría ido antes" data-en="How it would have done in the past">Cómo le habría ido antes</h2></div>
+<p class="sec-intro" data-es="Es un ejercicio hacia atrás: se calculó en diciembre de 2026, con datos que el DANE ya había corregido. No cuenta como pronóstico en vivo, donde puede ir peor." data-en="This is a backtest: it was calculated in December 2026, with data DANE had already revised. It does not count as a live forecast, which may do worse.">Es un ejercicio hacia atrás: se calculó en diciembre de 2026, con datos que el DANE ya había corregido. No cuenta como pronóstico en vivo, donde puede ir peor.</p><div class="grid"><figure class="panel fig c-12"><h3 data-es="En 52 de 59 meses el modelo quedó más cerca que repetir el año anterior" data-en="In 52 of 59 months the model got closer than repeating the year before">En 52 de 59 meses el modelo quedó más cerca que repetir el año anterior</h3><p class="sub" data-es="Cada línea vertical es lo que faltó o sobró ese mes." data-en="Each vertical line is how far off that month was.">Cada línea vertical es lo que faltó o sobró ese mes.</p><div class="fila"><div class="ctl" data-ctl="cual" role="group" aria-label="Con qué se pronostica" data-es-aria="Con qué se pronostica" data-en-aria="What makes the forecast"><button type="button" class="btn" data-v="modelo" aria-pressed="true" data-es="El modelo" data-en="The model">El modelo</button><button type="button" class="btn" data-v="repetir" aria-pressed="false" data-es="Repetir el año anterior" data-en="Repeating last year">Repetir el año anterior</button></div></div><div class="lec" id="falla" aria-live="polite"></div><div class="gr-w" data-g="atras" data-es-aria="Lo esperado y lo que creció cada mes" data-en-aria="Expected versus actual growth by month"></div><div class="ley" aria-hidden="true"></div><details class="gr-tabla"><summary><span data-es="Ver los datos" data-en="View the data">Ver los datos</span></summary><div class="tw" tabindex="0" role="group" aria-label="Datos del gráfico" data-es-aria="Datos del gráfico" data-en-aria="Chart data"></div></details></figure>
+</div></section>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)"><h2 class="sec-title" data-es="Cómo se hizo" data-en="How it was done">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-4"><h3 data-es="El modelo" data-en="The model">El modelo</h3><p data-es="Promedia tres métodos: suavizamiento exponencial, SARIMA y una regresión que tiene en cuenta los días de comercio, la Semana Santa y los días sin IVA." data-en="It averages three methods: exponential smoothing, SARIMA and a regression that accounts for trading days, Easter week and VAT-free days.">Promedia tres métodos: suavizamiento exponencial, SARIMA y una regresión que tiene en cuenta los días de comercio, la Semana Santa y los días sin IVA.</p><p><a class="enl" href="https://investigacion-pronostico-comercio.vercel.app/" data-int><span data-es="Leer el informe con los métodos" data-en="Read the report on the methods">Leer el informe con los métodos</span></a></p></article>
+<article class="panel c-4"><h3 data-es="El rango" data-en="The range">El rango</h3><p data-es="Sale de los 59 meses de prueba: deja por fuera el 10 % de los errores de cada lado." data-en="It comes from the 59 test months: it leaves out 10% of the misses on each side.">Sale de los 59 meses de prueba: deja por fuera el 10 % de los errores de cada lado.</p></article>
+<article class="panel c-4"><h3 data-es="Límites" data-en="Limits">Límites</h3><p data-es="No anticipa lo que no está en la historia, como un paro largo o un cambio de impuestos. El rango supone que los errores se parecerán a los de antes." data-en="It does not anticipate what is not in the history, such as a long strike or a tax change. The range assumes misses will look like past ones.">No anticipa lo que no está en la historia, como un paro largo o un cambio de impuestos. El rango supone que los errores se parecerán a los de antes.</p></article>
+</div></section>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://modelo-presupuesto.vercel.app/"><small data-es="Anterior" data-en="Previous">Anterior</small><b data-es="Presupuesto de ventas" data-en="Sales budget">Presupuesto de ventas</b></a><a class="next" data-int href="https://quiebres-inventario.vercel.app/"><small data-es="Siguiente" data-en="Next">Siguiente</small><b data-es="Quiebres de inventario" data-en="Inventory stockouts">Quiebres de inventario</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#destacados"><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<script>
+var R={"mes":"2026-11","antes":"2025-11","modelo":1.0,"rango":[-2.3,5.3],"met":{"ETS":-0.6,"SARIMA":1.3,"REGCAL":2.3,"COMB":1.0},"nivel":146.7,"nivel_r":[141.9,153.0],"serie":[["2022-11",1.0,123.5],["2022-12",-1.2,159.8],["2023-01",2.7,114.0],["2023-02",0.5,106.0],["2023-03",-7.6,113.5],["2023-04",-2.1,107.9],["2023-05",-2.6,112.4],["2023-06",-10.8,111.2],["2023-07",-3.6,116.7],["2023-08",-5.4,112.4],["2023-09",-3.3,110.8],["2023-10",-7.3,111.1],["2023-11",-3.1,119.7],["2023-12",-2.9,155.1],["2024-01",-3.9,109.6],["2024-02",-0.9,105.0],["2024-03",-2.5,110.7],["2024-04",-3.2,104.4],["2024-05",-1.6,110.7],["2024-06",1.1,112.5],["2024-07",-1.1,115.4],["2024-08",5.0,118.0],["2024-09",1.2,112.2],["2024-10",5.8,117.6],["2024-11",8.5,129.8],["2024-12",7.4,166.5],["2025-01",10.9,121.5],["2025-02",8.0,113.4],["2025-03",11.9,123.9],["2025-04",12.2,117.1],["2025-05",14.7,127.0],["2025-06",11.7,125.6],["2025-07",13.6,131.1],["2025-08",14.0,134.5],["2025-09",11.6,125.1],["2025-10",10.5,129.9],["2025-11",11.9,145.3],["2025-12",8.9,181.4],["2026-01",8.8,132.3],["2026-02",10.8,125.6],["2026-03",10.3,136.7],["2026-04",10.2,129.0],["2026-05",10.8,140.6],["2026-06",8.6,136.4],["2026-07",4.1,136.5],["2026-08",2.7,138.1],["2026-09",4.1,130.3],["2026-10",4.5,135.7]],"atras":[["2021-12",13.7,18.0],["2022-01",14.5,16.9],["2022-02",9.6,6.5],["2022-03",8.3,13.8],["2022-04",12.8,22.3],["2022-05",21.6,24.3],["2022-06",17.7,21.6],["2022-07",14.2,8.0],["2022-08",10.0,6.4],["2022-09",9.3,6.1],["2022-10",2.3,-0.1],["2022-11",4.7,1.0],["2022-12",1.3,-1.2],["2023-01",1.8,2.7],["2023-02",3.4,0.5],["2023-03",-4.0,-7.6],["2023-04",-6.4,-2.1],["2023-05",-2.8,-2.6],["2023-06",-6.3,-10.8],["2023-07",-2.8,-3.6],["2023-08",-2.5,-5.4],["2023-09",-3.1,-3.3],["2023-10",-2.8,-7.3],["2023-11",-3.3,-3.1],["2023-12",-2.1,-2.9],["2024-01",-4.1,-3.9],["2024-02",-2.0,-0.9],["2024-03",-0.2,-2.5],["2024-04",-5.3,-3.2],["2024-05",-2.9,-1.6],["2024-06",1.3,1.1],["2024-07",-0.1,-1.1],["2024-08",1.5,5.0],["2024-09",2.2,1.2],["2024-10",5.3,5.8],["2024-11",3.5,8.5],["2024-12",6.8,7.4],["2025-01",6.5,10.9],["2025-02",7.8,8.0],["2025-03",10.8,11.9],["2025-04",7.6,12.2],["2025-05",10.0,14.7],["2025-06",13.2,11.7],["2025-07",13.1,13.6],["2025-08",9.9,14.0],["2025-09",14.3,11.6],["2025-10",12.1,10.5],["2025-11",7.3,11.9],["2025-12",11.5,8.9],["2026-01",6.7,8.8],["2026-02",9.3,10.8],["2026-03",9.2,10.3],["2026-04",6.4,10.2],["2026-05",6.6,10.8],["2026-06",11.7,8.6],["2026-07",9.1,4.1],["2026-08",3.6,2.7],["2026-09",6.6,4.1],["2026-10",5.5,4.5]],"juan":null,"dane":null};
+/* Gráficos JDC para los proyectos de estadística: SVG dibujado al ancho real del recuadro, así la letra no se encoge en el celular.
+   G.def('clave', function(W){ return {h, svg, ley:[[color,texto,forma]], tabla:{cab,filas}, cur:function(x,y){…}, clic:function(x,y){…}} }) */
+var G=(function(){
+var D=document,F={},U={},quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+U.en=function(){return D.documentElement.lang.slice(0,2)==='en'};
+U.t=function(es,en){return U.en()?en:es};
+U.n=function(v,d,s){d=d||0;var x=Math.abs(v).toFixed(d),z=+x===0,a=x.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+$)/g,U.en()?',':'.');return (v<0&&!z?'−':s&&!z?'+':'')+a.join(U.en()?'.':',')};
+U.pc=function(v,d,s){return U.n(v,d,s)+(U.en()?'%':'\u00a0%')};
+U.lin=function(a,b,c,d){var f=function(x){return c+(x-a)/(b-a)*(d-c)};f.inv=function(y){return a+(y-c)/(d-c)*(b-a)};return f};
+U.c=function(k,op){return op==null?'var(--'+k+')':'color-mix(in srgb,var(--'+k+') '+Math.round(op*100)+'%,transparent)'};
+U.d=function(p){for(var s='',i=0;i<p.length;i++)s+=(i?'L':'M')+p[i][0].toFixed(1)+' '+p[i][1].toFixed(1);return s};
+U.via=function(p,c,w,x){return '<path d="'+U.d(p)+'" fill="none" stroke="'+c+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round" '+(x||'')+'/>'};
+U.area=function(a,b,c,x){return '<path d="'+U.d(a.concat(b.slice().reverse()))+'Z" fill="'+c+'" '+(x||'')+'/>'};
+U.l=function(a,b,c,d,k,w,x){return '<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+k+'" stroke-width="'+(w||1)+'" '+(x||'')+'/>'};
+U.o=function(x,y,r,c,e){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" '+(e||'')+'/>'};
+U.r=function(x,y,w,h,c,e){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(w,0).toFixed(1)+'" height="'+Math.max(h,0).toFixed(1)+'" fill="'+c+'" '+(e||'')+'/>'};
+U.rombo=function(x,y,r,e){return '<path d="M'+x.toFixed(1)+' '+(y-r).toFixed(1)+'l'+r+' '+r+'l-'+r+' '+r+'l-'+r+' -'+r+'Z" fill="var(--gold)" stroke="var(--panel)" stroke-width="1.5" '+(e||'')+'/>'};
+/* o: a = ancla, k = color, n = fuerte, h = halo del color del panel, s = tamaño */
+U.x=function(x,y,s,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(o.n?'f ':'')+(o.h||/↑$/.test(s)?'hl ':'')+(o.s||'')+'" text-anchor="'+(o.a||'start')+'"'+(o.k?' style="fill:var(--'+o.k+')"':'')+(o.g?' transform="'+o.g+'"':'')+'>'+s+'</text>'};
+U.ejeX=function(f,v,y,t,y0){return v.map(function(k){return (y0!=null?U.l(f(k),y0,f(k),y,'var(--line)',1):'')+U.x(f(k),y+18,t(k),{a:'middle'})}).join('')};
+U.ejeY=function(f,v,x0,x1,t){return v.map(function(k){return U.l(x0,f(k),x1,f(k),'var(--line)',1)+U.x(x0-8,f(k)+4,t(k),{a:'end'})}).join('')};
+/* Dato señalado: la firma visual del sistema (anillo, punto y satélite) */
+U.senal=function(x,y,s,o){o=o||{};var i=o.a==='end'?-1:1;return U.o(x,y,11,'none','stroke="var(--line-strong)" stroke-width="2"')+U.o(x,y,5,'var(--grad-a)')+U.o(x+8.4,y-8.4,2.6,'var(--grad-b)')+(s?U.x(x+(o.dx==null?18*i:o.dx),y+(o.dy==null?4:o.dy),s,{a:o.a,n:1,h:1,s:'g'}):'')};
+U.anima=function(ms,f){if(quieto){f(1);return}var a=performance.now();(function p(b){var k=Math.min(1,(b-a)/ms);f(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k<1)requestAnimationFrame(p)})(a)};
+function pinta(w){var W=Math.round(w.clientWidth);if(!W)return;var r=F[w.dataset.g](W),en=U.en();w._r=r;w._w=W;
+w.innerHTML='<svg class="gr" role="img" width="'+W+'" height="'+r.h+'" viewBox="0 0 '+W+' '+r.h+'" aria-label="'+(en?w.dataset.enAria:w.dataset.esAria)+'">'+r.svg+'<g class="cur"></g></svg><div class="gr-tip" role="status"></div>';
+cabe(w,W,r.h);var f=w.closest('.fig'),l=f.querySelector('.ley'),t=f.querySelector('.gr-tabla .tw');
+if(l)l.innerHTML=(r.ley||[]).map(function(x){return '<span><i class="m-'+(x[2]||'l')+'" style="--k:'+x[0]+'"></i>'+x[1]+'</span>'}).join('');
+if(t&&r.tabla)t.innerHTML='<table class="vg"><thead><tr>'+r.tabla.cab.map(function(c,i){return '<th scope="col"'+(i?' class="num"':'')+'>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+r.tabla.filas.map(function(q){return '<tr>'+q.map(function(c,i){return i?'<td class="num">'+c+'</td>':'<th scope="row">'+c+'</th>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+/* Ningún texto se sale del recuadro: se corre hacia adentro y, si es más largo que el recuadro, se parte en dos renglones. */
+function cabe(w,W,h){var s=w.firstChild,H=h;s.querySelectorAll('text:not([transform])').forEach(function(e){var b=e.getBBox();if(b.width>W-4||/↑$/.test(e.textContent)&&b.x+b.width>W){var p=e.textContent.split(' '),i=0,a='';while(i<p.length&&a.length<e.textContent.length/2)a+=(i?' ':'')+p[i++];var x=e.getAttribute('x');e.innerHTML='<tspan x="'+x+'">'+a+'</tspan><tspan x="'+x+'" dy="14">'+p.slice(i).join(' ')+'</tspan>';b=e.getBBox()}
+var d=b.x<0?-b.x:b.x+b.width>W?W-b.x-b.width:0;if(d){e.setAttribute('x',+e.getAttribute('x')+d);e.querySelectorAll('tspan').forEach(function(q){q.setAttribute('x',+q.getAttribute('x')+d)})}H=Math.max(H,Math.ceil(b.y+b.height))});if(H>h){s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H)}}
+function mueve(e){var w=e.currentTarget,r=w._r;if(!r)return;var s=w.firstChild,b=s.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,tip=w.lastChild,m=e.target.closest&&e.target.closest('[data-t]'),q=r.cur&&r.cur(x,y),h=m?m.dataset.t:q&&q.t;
+s.querySelector('.cur').innerHTML=q&&q.svg||'';if(!h){tip.style.opacity=0;return}
+tip.innerHTML=h;var tw=tip.offsetWidth,th=tip.offsetHeight,X=q&&q.x!=null&&!m?q.x:x,Y=q&&q.y!=null&&!m?q.y:y;X=X+14+tw>w._w?X-tw-14:X+14;tip.style.transform='translate('+Math.max(0,Math.min(X,w._w-tw))+'px,'+Math.max(0,Y-th-10)+'px)';tip.style.opacity=1}
+function sale(e){var w=e.currentTarget;w.lastChild.style.opacity=0;w.querySelector('.cur').innerHTML=''}
+U.def=function(k,f){F[k]=f};
+U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('.gr-w[data-g="'+arguments[i]+'"]').forEach(pinta)};
+U.todo=function(){D.querySelectorAll('.gr-w[data-g]').forEach(pinta)};
+U.pon=function(id,h){var e=D.getElementById(id);if(e)e.innerHTML=h};
+/* Botones de elegir uno: <div class="ctl" data-ctl="nombre"><button data-v="…"> */
+U.elige=function(n,f){var c=D.querySelector('[data-ctl="'+n+'"]');c.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;c.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)})};
+U.rango=function(id,f){var e=D.getElementById(id);var v=function(){e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};v();e.addEventListener('input',function(){v();f(+e.value)});return e};
+U.listo=function(antes){
+D.querySelectorAll('.gr-w[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
+new ResizeObserver(function(){if(Math.round(w.clientWidth)!==w._w)pinta(w)}).observe(w)});
+var idioma;function va(){var l=D.documentElement.lang;if(l===idioma)return;idioma=l;if(antes)antes();U.todo()}va();D.addEventListener('jdc:cambio',va)};
+return U})();
+(function(){var t=G.t,n=G.n,pc=G.pc,M=[['ene','Jan'],['feb','Feb'],['mar','Mar'],['abr','Apr'],['may','May'],['jun','Jun'],['jul','Jul'],['ago','Aug'],['sep','Sep'],['oct','Oct'],['nov','Nov'],['dic','Dec']],vista='var',cual='modelo';
+function mes(k){var p=k.split('-'),m=M[+p[1]-1];return t(m[0],m[1])+' '+p[0]}
+function pts(v){return n(v,1)+' '+t('puntos','points')}
+/* 1. Lo que ha pasado y lo que se espera */
+G.def('abanico',function(W){var m=W<620,H=m?320:390,x0=m?44:52,x1=W-(m?16:92),y0=16,y1=H-30,V=R.serie.slice(m?-23:-47),N=V.length,va=vista==='var',f=function(q){return va?q[1]:q[2]},X=G.lin(0,N,x0+8,x1),K=va?[R.modelo,R.rango[0],R.rango[1]]:[R.nivel,R.nivel_r[0],R.nivel_r[1]];
+var L=V.map(f).concat(K),mn=va?Math.min(0,Math.min.apply(0,L)):Math.min.apply(0,L),mx=Math.max.apply(0,L),p=va?5:20,a=Math.floor(mn/p)*p,b=Math.ceil(mx/p)*p,Y=G.lin(a,b,y1,y0),tk=[];for(var v=a;v<=b;v+=p)tk.push(v);
+var s=G.ejeY(Y,tk,x0,x1+8,function(v){return va?pc(v,0,1):n(v)}),an=(x1-x0)/N,w=Math.min(12,an*.62);
+V.forEach(function(q,i){if(q[0].slice(5)==='01')s+=G.x(X(i),y1+20,q[0].slice(0,4),{a:'middle'})});
+if(va){V.forEach(function(q,i){var u=Y(Math.max(0,q[1])),d=Y(Math.min(0,q[1])),z=q[0]===R.antes;s+=G.r(X(i)-w/2,u,w,d-u,z?'var(--gold)':G.c('grad-a',.5),'rx="'+Math.min(3,w/2)+'"')});s+=G.l(x0,Y(0),x1+8,Y(0),'var(--line-strong)',1.5);
+var j=V.map(function(q){return q[0]}).indexOf(R.antes);if(j>=0)s+=G.x(X(j)-w/2,Y(V[j][1])-9,(m?'':mes(R.antes)+': ')+pc(V[j][1],1,1),{n:1,h:1,s:'t'})}
+else s+=G.via(V.map(function(q,i){return [X(i),Y(q[2])]}),'var(--grad-a)',2.2)+V.map(function(q,i){return q[0].slice(5)===R.mes.slice(5)?G.o(X(i),Y(q[2]),4,'var(--gold)','stroke="var(--panel)" stroke-width="1.5"'):''}).join('');
+var x=X(N);s+=G.r(x-7,Y(K[2]),14,Y(K[1])-Y(K[2]),G.c('gold',.28),'rx="7"')+(va?'':G.l(X(N-1),Y(V[N-1][2]),x,Y(K[0]),'var(--grad-a)',2,'stroke-dasharray="4 4"'))+G.senal(x,Y(K[0]),m?'':va?pc(R.modelo,1,1):n(R.nivel,1),{dx:20});
+if(va){if(R.juan!=null)s+=G.rombo(x,Y(R.juan),6);if(R.dane!=null)s+=G.o(x,Y(R.dane),6,'var(--mint)','stroke="var(--panel)" stroke-width="2"')}
+var ex=[];if(va&&R.juan!=null)ex.push(['var(--gold)',t('Mi cifra','My figure')+': '+pc(R.juan,1,1),'r']);if(va&&R.dane!=null)ex.push(['var(--mint)',t('Lo que publicó el DANE','What DANE reported')+': '+pc(R.dane,1,1),'p']);
+return {h:H,svg:s,ley:(va?[[G.c('grad-a',.5),t('Crecimiento frente al mismo mes del año anterior','Growth versus the same month a year earlier'),'b'],['var(--gold)',t('El mes con el que se compara','The month it is compared with'),'b'],[G.c('gold',.35),t('Rango del pronóstico','Forecast range'),'b']]:[['var(--grad-a)',t('Ventas reales, 2019 = 100','Real sales, 2019 = 100')],['var(--gold)',t('Noviembres anteriores','Previous Novembers'),'p'],[G.c('gold',.35),t('Rango del pronóstico','Forecast range'),'b']]).concat(ex),
+cur:function(cx,cy){var i=Math.round(X.inv(cx));if(i<0||i>N||cy>y1+20)return;if(i===N)return {x:x,y:Y(K[0]),t:'<b>'+mes(R.mes)+'</b><br>'+t('El modelo espera','The model expects')+' '+pc(R.modelo,1,1)+'<br>'+t('Rango','Range')+': '+pc(R.rango[0],1,1)+' '+t('a','to')+' '+pc(R.rango[1],1,1)};var q=V[i];return {x:X(i),y:Y(va?Math.max(0,q[1]):q[2]),t:'<b>'+mes(q[0])+'</b><br>'+t('Creció','Growth')+': '+pc(q[1],1,1)+'<br>'+t('Índice','Index')+': '+n(q[2],1),svg:va?G.r(X(i)-w/2-2,Y(Math.max(0,q[1]))-2,w+4,Math.abs(Y(q[1])-Y(0))+4,'none','stroke="var(--text-dim)" rx="4"'):G.o(X(i),Y(q[2]),4.5,'var(--grad-a)')}},
+tabla:{cab:[t('Mes','Month'),t('Crecimiento anual','Annual growth'),t('Índice, 2019 = 100','Index, 2019 = 100')],filas:[[mes(R.mes)+' ('+t('pronóstico','forecast')+')',pc(R.modelo,1,1),n(R.nivel,1)]].concat(R.serie.slice(-24).reverse().map(function(q){return [mes(q[0]),pc(q[1],1,1),n(q[2],1)]}))}}});
+/* 2. Los tres métodos y su promedio */
+G.def('metodos',function(W){var L=[[t('Suavizamiento exponencial','Exponential smoothing'),R.met.ETS],['SARIMA',R.met.SARIMA],[t('Regresión con calendario','Regression with calendar'),R.met.REGCAL],[t('Promedio: el pronóstico','Average: the forecast'),R.modelo,1]],f=54,x0=8,x1=W-14,H=L.length*f+34,a=Math.floor(R.rango[0])-1,b=Math.ceil(R.rango[1])+1,X=G.lin(a,b,x0,x1),y1=H-28,tk=[];for(var v=Math.ceil(a/2)*2;v<=b;v+=2)tk.push(v);
+var s=G.ejeX(X,tk,y1,function(v){return pc(v,0,1)},4)+G.l(X(0),4,X(0),y1,'var(--line-strong)',1.5);
+L.forEach(function(q,i){var y=i*f+38;s+=G.x(x0,y-17,q[0],{n:q[2],h:1,k:q[2]?'text':'text-dim',s:'t'})+G.l(x0,y,x1,y,'var(--line)',1);if(q[2])s+=G.r(X(R.rango[0]),y-6,X(R.rango[1])-X(R.rango[0]),12,G.c('gold',.28),'rx="6"')+G.senal(X(q[1]),y,'');else s+=G.o(X(q[1]),y,6,'var(--text-faint)','stroke="var(--panel)" stroke-width="2"');s+=G.x(x1,y-17,pc(q[1],1,1),{a:'end',n:1,h:1,s:'t'})});
+return {h:H,svg:s,ley:[[G.c('gold',.35),t('Rango del pronóstico','Forecast range'),'b']],tabla:{cab:[t('Método','Method'),t('Crecimiento esperado','Expected growth')],filas:L.map(function(q){return [q[0],pc(q[1],1,1)]})}}});
+/* 3. Lo que habría dicho cada mes */
+G.def('atras',function(W){var m=W<620,H=m?320:390,x0=m?44:52,x1=W-12,y0=12,y1=H-30,V=R.atras,N=V.length,es=function(q){return cual==='modelo'?q[1]:0},X=G.lin(0,N-1,x0+8,x1-6),Y=G.lin(-15,25,y1,y0),s=G.ejeY(Y,[-15,-10,-5,0,5,10,15,20,25],x0,x1,function(v){return pc(v,0,1)});
+V.forEach(function(q,i){if(q[0].slice(5)==='01')s+=G.x(X(i),y1+20,q[0].slice(0,4),{a:'middle'})});
+V.forEach(function(q,i){s+=G.l(X(i),Y(es(q)),X(i),Y(q[2]),G.c('gold',.75),m?2:3,'stroke-linecap="round"')});
+s+=cual==='modelo'?G.via(V.map(function(q,i){return [X(i),Y(q[1])]}),'var(--text-faint)',1.6):G.l(X(0),Y(0),X(N-1),Y(0),'var(--text-faint)',1.8);
+V.forEach(function(q,i){s+=G.o(X(i),Y(q[2]),m?2.6:3.6,'var(--grad-a)','stroke="var(--panel)" stroke-width="1"')});
+return {h:H,svg:s,ley:[['var(--grad-a)',t('Lo que creció','Actual growth'),'p'],['var(--text-faint)',cual==='modelo'?t('Lo que esperaba el modelo','What the model expected'):t('Las mismas ventas del año anterior','Same sales as the year before')],['var(--gold)',t('Cuánto falló','The miss')]],
+cur:function(cx,cy){var i=Math.round(X.inv(cx));if(i<0||i>=N||cy>y1+20)return;var q=V[i];return {x:X(i),y:Y(q[2]),t:'<b>'+mes(q[0])+'</b><br>'+t('Esperaba','Expected')+': '+pc(es(q),1,1)+'<br>'+t('Creció','Actual')+': '+pc(q[2],1,1)+'<br>'+t('Falló por','Missed by')+' '+pts(Math.abs(q[2]-es(q))),svg:G.o(X(i),Y(q[2]),6,'none','stroke="var(--text)" stroke-width="1.5"')}},
+tabla:{cab:[t('Mes','Month'),t('Esperaba','Expected'),t('Creció','Actual'),t('Falló, puntos','Miss, points')],filas:V.slice().reverse().map(function(q){return [mes(q[0]),pc(es(q),1,1),pc(q[2],1,1),n(Math.abs(q[2]-es(q)),1)]})}}});
+function dice(){var k=cual==='modelo',e=R.atras.reduce(function(a,q){return a+Math.abs(q[2]-(k?q[1]:0))},0)/R.atras.length;G.pon('falla','<b>'+pts(e)+'</b><span>'+(k?t('de error promedio del modelo','average miss of the model'):t('de error promedio si se repiten las ventas del año anterior','average miss when repeating last year’s sales'))+'</span>')}
+G.elige('vista',function(v){vista=v;G.pinta('abanico')});G.elige('cual',function(v){cual=v;dice();G.pinta('atras')});G.listo(dice)})();
+</script>
+<script id="jdc-pagina">
+/* JDC página v1.6 · idioma, tema, menú y ampliación de capturas. Para páginas nuevas (las ya publicadas traen su propia versión) */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+var m=D.querySelector('meta[name="description"]');if(m&&m.dataset.en){m.dataset.es2=m.dataset.es2||m.content;m.content=l==='en'?m.dataset.en:m.dataset.es2}
+D.dispatchEvent(new Event('jdc:cambio'))}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es');
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-dark');store.set('jdc-theme',o?'dark':'light');D.dispatchEvent(new Event('jdc:cambio'))});
+var nb=$('navBurger'),nl=$('navLinks');
+if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
+nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma. Con una imagen por tema, cada <img> lleva la suya en data-g */
+var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
+zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
+var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
+zs.forEach(function(b){b.addEventListener('click',function(){var m=[].filter.call(b.querySelectorAll('img'),function(x){return x.offsetParent})[0]||b.querySelector('img');zf=b;zi.src=m.dataset.g||b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}})();
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.6 · textos ES/EN de la estructura, enlaces entre páginas, título de sección fijo y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.sr-ext'))return;
+var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+/* El ícono del tema lo dibuja la hoja de estilos; aquí, el color de la barra del navegador en el celular */
+var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+/* Cambio de tema sin saltos */
+var ct;D.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.theme-toggle'))return;B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320)},true);
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Título de sección: al quedar fijo bajo la barra toma la clase «fija», que lo achica */
+(function(){var H=[].slice.call(D.querySelectorAll('.sec-head')),q=0;if(!H.length)return;
+function mira(){q=0;H.map(function(e){var r=e.getBoundingClientRect();return r.top<=parseFloat(getComputedStyle(e).top)+1&&r.bottom>0&&e.parentNode.getBoundingClientRect().top<r.top-1}).forEach(function(v,i){H[i].classList.toggle('fija',v)})}
+function pide(){if(!q)q=requestAnimationFrame(mira)}
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira()})();
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
+/* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
+</body>
+</html>

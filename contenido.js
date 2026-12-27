@@ -49,14 +49,15 @@ const CONTENIDO = {
     btn_close:            { es:"Cerrar", en:"Close" },
     btn_view_project: { es:"Ver herramienta", en:"View tool" },
     btn_view_case:    { es:"Ver caso", en:"View case" },
+    btn_view_forecast: { es:"Ver pronóstico", en:"View forecast" },
     cv_btn:       { es:"Solicitar hoja de vida", en:"Request resume" },
     cv_mail_subject: { es:"Solicitud de hoja de vida — portafolio", en:"Resume request — portfolio" },
     cv_mail_body:    { es:"Hola Juan David:\n\nVi tu portafolio y me gustaría recibir tu hoja de vida.\n\nNombre:\nEmpresa:\nCargo:\nMotivo de la solicitud:\nCorreo o teléfono de contacto:\n\nGracias.",
                        en:"Hi Juan David,\n\nI saw your portfolio and would like to receive your resume.\n\nName:\nCompany:\nRole:\nReason for the request:\nContact email or phone:\n\nThank you." },
 
     sec_dest:     { es:"Trabajo destacado", en:"Featured work" },
-    dest_nota:    { es:"Los dos primeros nacieron de proyectos que hice en mi trabajo. Aquí están rehechos desde cero, con una empresa ficticia y datos sintéticos. El tercero es un estudio propio con datos públicos.",
-                    en:"The first two started as projects I did at work. Here they are rebuilt from scratch, with a fictional company and synthetic data. The third is my own study, based on public data." },
+    dest_nota:    { es:"Los dos primeros nacieron de proyectos que hice en mi trabajo. Aquí están rehechos desde cero, con una empresa ficticia y datos sintéticos. El tercero es un pronóstico propio con datos públicos.",
+                    en:"The first two started as projects I did at work. Here they are rebuilt from scratch, with a fictional company and synthetic data. The third is my own forecast, based on public data." },
     sec_est:      { es:"Estadística aplicada", en:"Applied statistics" },
     est_nota:     { es:"Seis preguntas de negocio respondidas con estadística, con gráficos que se pueden mover y el código en Python. Los datos son simulados: así se conoce la respuesta correcta y se puede comprobar si el método acierta.",
                     en:"Six business questions answered with statistics, with interactive charts and the Python code. The data is simulated, so the right answer is known and each method can be checked against it." },
@@ -132,15 +133,16 @@ const CONTENIDO = {
           en:"Totals always add up and every figure can be explained. It downloads to Excel with formulas." },
       chips:["JavaScript", "Python", "Excel"],
       url:"https://modelo-presupuesto.vercel.app/", boton:"btn_view_case" },
-    { sello:"sello_pub",
-      grafico:{ dibujo:"hilos", es:"En azul, las ventas del comercio. En dorado, lo que el modelo esperaba para los doce meses siguientes.",
-                en:"In blue, retail sales. In gold, what the model expected for the following twelve months." },
-      titulo:{ es:"Pronóstico de ventas minoristas con datos del DANE", en:"Retail sales forecasting with DANE data" },
-      a:{ es:"¿Los modelos superan a repetir el año anterior?", en:"Do models beat repeating last year?" },
-      c:{ es:"Sí a uno y tres meses. A doce meses ninguno gana de forma significativa: conviene presupuestar con rangos.",
-          en:"Yes at one and three months. At twelve months none wins significantly: it is better to budget with ranges." },
-      chips:["SARIMA", { es:"Validación fuera de muestra", en:"Out-of-sample testing" }],
-      url:"https://investigacion-pronostico-comercio.vercel.app/", boton:"btn_view_report" }
+    { sello:"sello_pub",   /* cada mes: cambiar la cifra y volver a correr dibujos.py */
+      grafico:{ dibujo:"antes", es:"En azul, cuánto creció el comercio cada mes. En dorado, lo que el modelo habría dicho un mes antes y su rango para noviembre.",
+                en:"In blue, how much retail sales grew each month. In gold, what the model would have said a month earlier and its range for November." },
+      titulo:{ es:"Un pronóstico escrito antes que el dato oficial", en:"A forecast written before the official figure" },
+      a:{ es:"Cada mes queda escrito cuánto deberían crecer las ventas del comercio en Colombia, antes de que lo publique el DANE.",
+          en:"Every month, expected retail sales growth in Colombia is written down before the statistics office reports it." },
+      c:{ es:"Para noviembre el modelo espera +1,0 %. Cuando salga el dato oficial, la página dirá cuánto falló.",
+          en:"For November the model expects +1.0%. When the official figure comes out, the page will show how far off it was." },
+      chips:["Python", "SARIMA", { es:"Datos del DANE", en:"DANE data" }],
+      url:"pronostico/", boton:"btn_view_forecast" }
   ],
 
   /* ---------------------------------------------------------- HABILIDADES
@@ -148,7 +150,11 @@ const CONTENIDO = {
   habilidades: [
     { nombre:"Power BI, DAX, Power Query", pruebas:[
       { url:"https://caso-panel-ejecutivo.vercel.app/#powerbi", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo semántico, tres informes y código abierto a revisión", en:"semantic model, three reports and code open for review" } } ] },
+    { nombre:"Excel", pruebas:[
+      { url:"demanda/", texto:{ es:"Planeación de la demanda", en:"Demand planning" }, nota:{ es:"pronóstico, inventario de seguridad y pedido, con fórmulas a la vista", en:"forecast, safety stock and orders, with visible formulas" } },
+      { url:"https://modelo-presupuesto.vercel.app/", texto:{ es:"Presupuesto de ventas", en:"Sales budget" }, nota:{ es:"se descarga con fórmulas", en:"downloads with formulas" } } ] },
     { nombre:"Python", pruebas:[
+      { url:"demanda/#metodo", texto:{ es:"Planeación de la demanda", en:"Demand planning" }, nota:{ es:"revisa los datos y arma el libro de Excel", en:"checks the data and builds the Excel workbook" } },
       { url:"https://caso-panel-ejecutivo.vercel.app/#modelo", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"comprobación de 76 medidas", en:"check of 76 measures" } },
       { url:"https://quiebres-inventario.vercel.app/#metodo", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"datos sintéticos y revisión de los cálculos", en:"synthetic data and calculation checks" } } ] },
     { nombre:"SQL", pruebas:[
@@ -156,6 +162,7 @@ const CONTENIDO = {
       { texto:{ es:"Reportes recurrentes", en:"Recurring reports" }, nota:{ es:"datos unificados en una sola base", en:"data unified in a single database" } },
       { url:"https://jdc-finanzas-personales.vercel.app/#arquitectura", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
     { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
+      { url:"pronostico/", texto:{ es:"Ventas del comercio, cada mes", en:"Retail sales, every month" }, nota:{ es:"escrito antes del dato oficial", en:"written before the official figure" } },
       { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } },
       { url:"https://simulador-pronostico.vercel.app/#metodo", texto:{ es:"Simulador", en:"Simulator" }, nota:{ es:"mide el error antes de presupuestar", en:"measures the error before budgeting" } } ] },
     { nombre:{ es:"Estadística", en:"Statistics" }, pruebas:[
@@ -190,6 +197,11 @@ const CONTENIDO = {
       titulo:{ es:"Simulador de pronóstico y presupuesto", en:"Forecast and budget simulator" },
       desc:{ es:"Prueba cuatro métodos con ventas mensuales, muestra cuánto falla cada uno y arma el presupuesto del año.", en:"Tests four methods on monthly sales, shows how far off each one is and builds the annual budget." },
       url:"https://simulador-pronostico.vercel.app/" },
+    { imagen:"demanda", sello:"sello_sint",
+      etiqueta:{ es:"Inventario y compras", en:"Inventory and purchasing" },
+      titulo:{ es:"Planeación de la demanda en Excel", en:"Demand planning in Excel" },
+      desc:{ es:"Un libro con fórmulas que mide el error del pronóstico y dice cuánto pedir de cada producto. Lo arma Python.", en:"A workbook with live formulas that measures forecast error and says how much to order. Built with Python." },
+      url:"demanda/" },
     { imagen:"mando", sello:"sello_sint",
       etiqueta:{ es:"Agentes y control", en:"Agents and control" },
       titulo:{ es:"Centro de mando con agentes", en:"Command center with agents" },
