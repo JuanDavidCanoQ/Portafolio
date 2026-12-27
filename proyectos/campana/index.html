@@ -475,14 +475,14 @@ s.querySelector('.cur').innerHTML=q&&q.svg||'';if(!h){tip.style.opacity=0;return
 tip.innerHTML=h;var tw=tip.offsetWidth,th=tip.offsetHeight,X=q&&q.x!=null&&!m?q.x:x,Y=q&&q.y!=null&&!m?q.y:y;X=X+14+tw>w._w?X-tw-14:X+14;tip.style.transform='translate('+Math.max(0,Math.min(X,w._w-tw))+'px,'+Math.max(0,Y-th-10)+'px)';tip.style.opacity=1}
 function sale(e){var w=e.currentTarget;w.lastChild.style.opacity=0;w.querySelector('.cur').innerHTML=''}
 U.def=function(k,f){F[k]=f};
-U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('[data-g="'+arguments[i]+'"]').forEach(pinta)};
-U.todo=function(){D.querySelectorAll('[data-g]').forEach(pinta)};
+U.pinta=function(){for(var i=0;i<arguments.length;i++)D.querySelectorAll('.gr-w[data-g="'+arguments[i]+'"]').forEach(pinta)};
+U.todo=function(){D.querySelectorAll('.gr-w[data-g]').forEach(pinta)};
 U.pon=function(id,h){var e=D.getElementById(id);if(e)e.innerHTML=h};
 /* Botones de elegir uno: <div class="ctl" data-ctl="nombre"><button data-v="…"> */
 U.elige=function(n,f){var c=D.querySelector('[data-ctl="'+n+'"]');c.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;c.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)})};
 U.rango=function(id,f){var e=D.getElementById(id);var v=function(){e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};v();e.addEventListener('input',function(){v();f(+e.value)});return e};
 U.listo=function(antes){
-D.querySelectorAll('[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
+D.querySelectorAll('.gr-w[data-g]').forEach(function(w){w.addEventListener('pointermove',mueve);w.addEventListener('pointerdown',mueve);w.addEventListener('pointerleave',sale);w.addEventListener('click',function(e){if(w._r&&w._r.clic){var b=w.firstChild.getBoundingClientRect();w._r.clic(e.clientX-b.left,e.clientY-b.top)}});
 new ResizeObserver(function(){if(Math.round(w.clientWidth)!==w._w)pinta(w)}).observe(w)});
 var idioma;function va(){var l=D.documentElement.lang;if(l===idioma)return;idioma=l;if(antes)antes();U.todo()}va();D.addEventListener('jdc:cambio',va)};
 return U})();
