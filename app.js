@@ -57,7 +57,7 @@ const correoContacto = () => `mailto:${S.email}?subject=${encodeURIComponent(t("
 function renderHero(){
   return `
   <div class="portada-txt">
-    <div class="portada-id"><img src="${S.foto}" alt="" width="88" height="88"><div><b>${esc(S.nombre)}</b><span>${esc(t("hero_position"))}</span></div></div>
+    <div class="portada-id"><img src="${S.foto}" alt="${esc(S.nombre)}" width="88" height="88"><div><b>${esc(S.nombre)}</b><span>${esc(t("hero_position"))}</span></div></div>
     <h1>${esc(t("hero_h1"))}</h1>
     <p class="lead">${esc(t("hero_texto"))}</p>
     <div class="ctas">

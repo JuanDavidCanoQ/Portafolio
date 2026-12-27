@@ -19,7 +19,7 @@ const CONTENIDO = {
     email: "Juandavidzquiceno@gmail.com",
     linkedin: "https://www.linkedin.com/in/juan-david-cano-quiceno/",
     github: "https://github.com/JuanDavidCanoQ",
-    nombre: "Juan David Cano",
+    nombre: "Juan David Cano Quiceno",
     foto: "foto-juan-david.jpg"
   },
 
@@ -98,10 +98,10 @@ const CONTENIDO = {
     mail_body:    { es:"Hola Juan David,\n\nVi tu portafolio y me gustaría hablar contigo sobre...",
                     en:"Hi Juan David,\n\nI saw your portfolio and I'd like to talk to you about..." },
 
-    seo_title: { es:"Juan David Cano · Inteligencia comercial y planeación de ventas",
-                 en:"Juan David Cano · Commercial intelligence & sales planning" },
-    seo_desc:  { es:"Portafolio de Juan David Cano, analista de inteligencia comercial y planeación de ventas: Business Intelligence, pronóstico y econometría, y automatización con SQL, Python e IA.",
-                 en:"Portfolio of Juan David Cano, commercial intelligence and sales planning analyst: Business Intelligence, forecasting and econometrics, and automation with SQL, Python and AI." }
+    seo_title: { es:"Juan David Cano Quiceno | Analista de Inteligencia Comercial y Planeación de Ventas",
+                 en:"Juan David Cano Quiceno | Commercial Intelligence & Sales Planning Analyst" },
+    seo_desc:  { es:"Economista en Cali, Colombia. Trabajo con ventas, precios y planeación en Power BI, Excel, SQL y Python: tableros, presupuestos, pronósticos e investigación.",
+                 en:"Economist in Cali, Colombia. I work on sales, pricing and planning with Power BI, Excel, SQL and Python: dashboards, budgets, forecasts and research." }
   },
 
   /* -------------------------------------------------------------- TIEMPOS
