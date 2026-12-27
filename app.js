@@ -204,6 +204,40 @@ function render(){
   document.body.classList.add("listo");   /* estilos.css reserva el alto hasta aquí: la página no salta */
 }
 
+/* ------------------------------------------------ FONDO DE LA PORTADA
+   Ventas reales del comercio minorista en Colombia, sin combustibles ni vehículos (DANE, EMC, serie empalmada, promedio 2019 = 100).
+   Una línea por año, de 2013 a 2026. Un punto recorre los meses de cada una. */
+const COMERCIO = [
+  [70,65,72,68,72,73,75,74,71,73,77,107],
+  [74,70,78,75,79,78,79,80,76,82,84,117],
+  [82,76,83,77,84,82,85,88,83,86,88,121],
+  [86,81,82,81,84,83,87,86,82,87,90,125],
+  [85,76,84,81,83,83,89,85,84,86,91,123],
+  [88,80,89,85,89,89,91,90,90,91,98,130],
+  [92,86,96,89,96,97,99,101,97,99,107,141],
+  [98,98,98,66,82,91,96,91,99,106,119,137],
+  [95,99,108,90,93,103,112,112,108,120,122,162],
+  [111,105,123,110,115,125,121,119,115,120,123,160],
+  [114,106,114,108,112,111,117,112,111,111,120,155],
+  [110,105,111,104,111,112,115,118,112,118,130,167],
+  [122,113,124,117,127,126,131,135,125,130,145,181],
+  [132,126,137,129,141,136,137,138,130,136]];
+function pintarFondo(){
+  const c = document.getElementById("fondo"), W = c.clientWidth, H = c.clientHeight, todo = COMERCIO.flat();
+  const a = Math.log(Math.min(...todo)), b = Math.log(Math.max(...todo));
+  const x = m => Math.round(-16 + (W + 32) * m / 11), y = v => Math.round(H - 30 - (H - 70) * (Math.log(v) - a) / (b - a));
+  const linea = L => L.map((v, m) => { if(!m) return `M${x(0)} ${y(v)}`; const k = (x(m - 1) + x(m)) / 2; return `C${k} ${y(L[m - 1])} ${k} ${y(v)} ${x(m)} ${y(v)}`; }).join("");
+  const L = COMERCIO.map(linea), n = L.length - 1;
+  c.innerHTML = `<svg width="${W}" height="${H}">` + L.map((d, i) => `<path d="${d}"${i === n ? ' class="hoy"' : ""}/>`).join("")
+    + L.map((d, i) => `<circle r="${i === n ? 4 : 2.5}"${i === n ? ' class="hoy"' : ""} style="offset-path:path('${d}');animation-duration:${54 + i * 7 % 30}s;animation-delay:-${i * 17 % 54}s"/>`).join("") + "</svg>";
+}
+(function(){
+  const c = document.getElementById("fondo"); let ancho = 0, q = 0;
+  const mide = () => { q = 0; if(c.clientWidth !== ancho){ ancho = c.clientWidth; pintarFondo(); } };
+  mide(); addEventListener("resize", () => { if(!q) q = requestAnimationFrame(mide); });
+  if("IntersectionObserver" in window) new IntersectionObserver(e => c.classList.toggle("quieto", !e[0].isIntersecting)).observe(c);
+})();
+
 /* ------------------------------------------------ RECUADRO «DETALLES»
    Para lo que no tiene página propia. Sale del campo `detalle` de la pieza en contenido.js. */
 let detalleOrigen = null;

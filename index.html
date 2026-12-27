@@ -56,13 +56,16 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
         <button data-lang="es" class="active">ES</button>
         <button data-lang="en">EN</button>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" data-es-aria="Cambiar tema" data-en-aria="Switch theme">☀</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" data-es-aria="Cambiar tema" data-en-aria="Switch theme"></button>
       <button class="nav-burger" id="navBurger" aria-expanded="false" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu"><span></span></button>
     </div>
   </div>
 </nav>
 
 <noscript><style>body:not(.listo) main{visibility:visible;min-height:0}</style></noscript>
+
+<!-- Fondo de la portada: lo dibuja app.js con las ventas del comercio en Colombia -->
+<div id="fondo" aria-hidden="true"></div>
 
 <main class="wrap" id="inicio">
   <noscript><p>Este sitio necesita JavaScript para mostrar el contenido. · This site needs JavaScript to show its content.</p></noscript>
@@ -139,7 +142,10 @@ var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-
 a.appendChild(t);a.rel='noopener noreferrer'});
 D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
-var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* El ícono del tema lo dibuja la hoja de estilos; aquí, el color de la barra del navegador en el celular */
+var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+/* Cambio de tema sin saltos */
+var ct;D.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.theme-toggle'))return;B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320)},true);
 /* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
 function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
 [['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});

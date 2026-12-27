@@ -41,7 +41,9 @@
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
   --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
 }
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
   --line:#25324A; --line-strong:#374863;
@@ -65,7 +67,10 @@ html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
-  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
 /* --- Fondo: difuminados quietos --- */
@@ -91,7 +96,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
-.nav-links a{position:relative}
+.nav-links a{position:relative;transition:color .15s ease}
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
@@ -99,11 +104,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
 .lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
-  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
 .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
-  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--link)}
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -322,7 +330,7 @@ body.modal-open{overflow:hidden}
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
@@ -347,6 +355,21 @@ body.modal-open{overflow:hidden}
 body:not(.listo) main{min-height:100vh;visibility:hidden}
 /* Láminas con versión oscura y clara */
 body.theme-dark .solo-claro,body:not(.theme-dark) .solo-oscuro{display:none}
+
+/* Fondo de la portada: un dibujo hecho con datos, tenue y lento. Va detrás de todo y se apaga hacia los textos y hacia abajo */
+#fondo{position:absolute;z-index:-1;top:var(--nav-h);left:0;right:0;height:660px;overflow:hidden;pointer-events:none;
+  -webkit-mask:linear-gradient(to bottom,transparent,currentColor 24%,currentColor 66%,transparent),linear-gradient(to right,color-mix(in srgb,currentColor 30%,transparent),currentColor 64%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to bottom,transparent,currentColor 24%,currentColor 66%,transparent),linear-gradient(to right,color-mix(in srgb,currentColor 30%,transparent),currentColor 64%);mask-composite:intersect}
+#fondo svg{display:block}
+#fondo path{fill:none;stroke:var(--grad-a);stroke-width:1;stroke-opacity:.2}
+#fondo path.hoy{stroke-width:1.5;stroke-opacity:.5}
+#fondo circle{fill:var(--grad-a);fill-opacity:.55;offset-rotate:0deg;animation:recorre 60s linear infinite}
+#fondo circle.hoy{fill-opacity:.9}
+#fondo.quieto circle{animation-play-state:paused}
+@keyframes recorre{from{offset-distance:0%;opacity:0}6%,94%{opacity:1}to{offset-distance:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){#fondo circle{animation:none;offset-distance:70%}}
+@media (max-width:860px){#fondo{height:560px;opacity:.6}}
+@media print{#fondo{display:none}}
 
 /* Portada */
 .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding:48px 0 0}

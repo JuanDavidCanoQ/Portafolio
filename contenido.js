@@ -66,7 +66,8 @@ const CONTENIDO = {
     sec_mas:      { es:"Más trabajos", en:"More work" },
     sec_hab:      { es:"Qué sé hacer y dónde verlo", en:"What I can do and where to see it" },
     sec_about:    { es:"Sobre mí", en:"About me" },
-    hechos_nota:  { es:"Tiempos de mi trabajo, redondeados.", en:"Times from my job, rounded." },
+    hechos_nota:  { es:"Tiempos de mi trabajo, redondeados. Al fondo, las ventas del comercio en Colombia: una línea por año, de 2013 a 2026 (DANE).",
+                    en:"Times from my job, rounded. In the background, retail sales in Colombia: one line per year, from 2013 to 2026 (DANE)." },
 
     /* Origen de los datos: va al pie de cada tarjeta */
     sello_sint:   { es:"Datos sintéticos", en:"Synthetic data" },
