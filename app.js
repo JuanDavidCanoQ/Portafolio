@@ -65,7 +65,7 @@ function renderHero(){
       <a class="btn" href="${S.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
-  <a class="cap portada-cap" href="#soluciones">
+  <a class="cap portada-cap" href="#destacados">
     ${foto("familia", 1200, 750, { alt: t("hero_alt"), extra: 'fetchpriority="high"' })}
     <span class="pie"><b>${esc(t("hero_pie"))}</b>${esc(t("hero_pie2"))}</span>
   </a>`;
@@ -101,7 +101,7 @@ const tarjetas = grupo => CONTENIDO[grupo].map((p, i) => {
   </article>`;
 }).join("");
 const COLUMNAS = { estadistica:"c-4" };
-const etiquetaBoton = (grupo, p) => grupo === "estadistica" ? "btn_view_analysis" : grupo === "investigacion" ? "btn_view_report" : grupo === "iniciativas" ? "btn_view_demo" : p.interactiva ? "btn_view_project" : "btn_view_solution";
+const etiquetaBoton = (grupo, p) => grupo === "estadistica" ? "btn_view_analysis" : grupo === "investigacion" ? "btn_view_report" : grupo === "iniciativas" ? "btn_view_demo" : "btn_view_project";
 
 /* ------------------------------------------------------- TRABAJO DESTACADO */
 const renderDestacados = () => CONTENIDO.destacados.map(d => `

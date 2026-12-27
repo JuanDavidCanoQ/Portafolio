@@ -47,8 +47,7 @@ const CONTENIDO = {
 
     btn_more:             { es:"Detalles", en:"Details" },
     btn_close:            { es:"Cerrar", en:"Close" },
-    btn_view_project: { es:"Ver herramienta", en:"View tool" },        /* página con la aplicación para usar (interactiva:true) */
-    btn_view_solution:{ es:"Ver solución", en:"View solution" },        /* página de presentación */
+    btn_view_project: { es:"Ver herramienta", en:"View tool" },
     btn_view_case:    { es:"Ver caso", en:"View case" },
     cv_btn:       { es:"Solicitar hoja de vida", en:"Request resume" },
     cv_mail_subject: { es:"Solicitud de hoja de vida — portafolio", en:"Resume request — portfolio" },
@@ -147,17 +146,17 @@ const CONTENIDO = {
      Cada una con la pieza donde se comprueba. url es opcional.             */
   habilidades: [
     { nombre:"Power BI, DAX, Power Query", pruebas:[
-      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo semántico, tres informes y código abierto a revisión", en:"semantic model, three reports and code open for review" } } ] },
+      { url:"https://caso-panel-ejecutivo.vercel.app/#powerbi", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"modelo semántico, tres informes y código abierto a revisión", en:"semantic model, three reports and code open for review" } } ] },
     { nombre:"Python", pruebas:[
-      { url:"https://caso-panel-ejecutivo.vercel.app/", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"comprobación de 76 medidas", en:"check of 76 measures" } },
-      { url:"https://quiebres-inventario.vercel.app/", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"datos sintéticos y revisión de los cálculos", en:"synthetic data and calculation checks" } } ] },
+      { url:"https://caso-panel-ejecutivo.vercel.app/#modelo", texto:{ es:"Panel ejecutivo", en:"Executive dashboard" }, nota:{ es:"comprobación de 76 medidas", en:"check of 76 measures" } },
+      { url:"https://quiebres-inventario.vercel.app/#metodo", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"datos sintéticos y revisión de los cálculos", en:"synthetic data and calculation checks" } } ] },
     { nombre:"SQL", pruebas:[
       { url:"https://quiebres-inventario.vercel.app/#codigo", texto:{ es:"Quiebres de inventario", en:"Inventory stockouts" }, nota:{ es:"cálculo completo con el código a la vista", en:"full calculation with the code in view" } },
       { texto:{ es:"Reportes recurrentes", en:"Recurring reports" }, nota:{ es:"datos unificados en una sola base", en:"data unified in a single database" } },
-      { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
+      { url:"https://jdc-finanzas-personales.vercel.app/#arquitectura", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"modelo de datos en Postgres", en:"data model in Postgres" } } ] },
     { nombre:{ es:"Pronóstico", en:"Forecasting" }, pruebas:[
       { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"cinco métodos, probados fuera de muestra", en:"five methods, tested out of sample" } },
-      { url:"https://simulador-pronostico.vercel.app/", texto:{ es:"Simulador", en:"Simulator" }, nota:{ es:"mide el error antes de presupuestar", en:"measures the error before budgeting" } } ] },
+      { url:"https://simulador-pronostico.vercel.app/#metodo", texto:{ es:"Simulador", en:"Simulator" }, nota:{ es:"mide el error antes de presupuestar", en:"measures the error before budgeting" } } ] },
     { nombre:{ es:"Estadística", en:"Statistics" }, pruebas:[
       { url:"proyectos/precio/", texto:{ es:"Elasticidad de precio", en:"Price elasticity" }, nota:{ es:"modelo bayesiano jerárquico", en:"hierarchical Bayesian model" } },
       { url:"proyectos/permanencia/", texto:{ es:"Cuánto dura un cliente", en:"How long customers stay" }, nota:{ es:"supervivencia", en:"survival analysis" } },
@@ -167,7 +166,7 @@ const CONTENIDO = {
       { url:"proyectos/ubicacion/", texto:{ es:"Dónde abrir una tienda", en:"Where to open a store" }, nota:{ es:"modelo de gravedad en un mapa interactivo", en:"gravity model on an interactive map" } } ] },
     { nombre:{ es:"Econometría", en:"Econometrics" }, pruebas:[
       { url:"proyectos/campana/", texto:{ es:"Efecto de una campaña", en:"Campaign impact" }, nota:{ es:"control sintético con placebos", en:"synthetic control with placebos" } },
-      { url:"https://investigacion-pronostico-comercio.vercel.app/", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"pruebas estadísticas entre modelos", en:"statistical tests between models" } } ] },
+      { url:"https://investigacion-pronostico-comercio.vercel.app/#metodo", texto:{ es:"Ventas minoristas", en:"Retail sales" }, nota:{ es:"pruebas estadísticas entre modelos", en:"statistical tests between models" } } ] },
     { nombre:{ es:"Inteligencia de mercado", en:"Market intelligence" }, pruebas:[
       { url:"https://investigacion-descuento-duro.vercel.app/", texto:{ es:"Descuento duro", en:"Hard discount" } },
       { url:"https://investigacion-asuntos-regulatorios.vercel.app/", texto:{ es:"Asuntos regulatorios", en:"Regulatory affairs" } },
@@ -175,23 +174,22 @@ const CONTENIDO = {
     { nombre:{ es:"IA y agentes", en:"AI and agents" }, pruebas:[
       { url:"https://vobo-jev.vercel.app/", texto:"VoBo", nota:{ es:"control para agentes", en:"control layer for agents" } },
       { url:"https://jdc-centro-de-mando.vercel.app/", texto:{ es:"Centro de mando", en:"Command center" }, nota:{ es:"agentes simulados con reglas; decide una persona", en:"agents simulated with rules; a person decides" } },
-      { url:"https://jdc-finanzas-personales.vercel.app/", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"construida con Claude Code", en:"built with Claude Code" } } ] }
+      { url:"https://jdc-finanzas-personales.vercel.app/#proceso", texto:{ es:"App de finanzas", en:"Finance app" }, nota:{ es:"construida con Claude Code", en:"built with Claude Code" } } ] }
   ],
 
-  /* --------------------------------------------------------- HERRAMIENTAS
-     interactiva: la página trae la aplicación para usarla.                 */
+  /* --------------------------------------------------------- HERRAMIENTAS   */
   herramientas: [
-    { imagen:"quiebres", sello:"sello_sint", interactiva:true,
+    { imagen:"quiebres", sello:"sello_sint",
       etiqueta:{ es:"Inventario", en:"Inventory" },
       titulo:{ es:"Quiebres de inventario", en:"Inventory stockouts" },
       desc:{ es:"Estima cuánto se dejó de vender cuando un producto se agotó y sugiere cuál reponer primero.", en:"Estimates how much went unsold when a product ran out and suggests what to reorder first." },
       url:"https://quiebres-inventario.vercel.app/" },
-    { imagen:"simulador", sello:"sello_sint", interactiva:true,
+    { imagen:"simulador", sello:"sello_sint",
       etiqueta:{ es:"Planeación de ventas", en:"Sales planning" },
       titulo:{ es:"Simulador de pronóstico y presupuesto", en:"Forecast and budget simulator" },
       desc:{ es:"Prueba cuatro métodos con ventas mensuales, muestra cuánto falla cada uno y arma el presupuesto del año.", en:"Tests four methods on monthly sales, shows how far off each one is and builds the annual budget." },
       url:"https://simulador-pronostico.vercel.app/" },
-    { imagen:"mando", sello:"sello_sint", interactiva:true,
+    { imagen:"mando", sello:"sello_sint",
       etiqueta:{ es:"Agentes y control", en:"Agents and control" },
       titulo:{ es:"Centro de mando con agentes", en:"Command center with agents" },
       desc:{ es:"Cinco agentes revisan las ventas del día y se detienen si una cifra no cuadra. Una persona decide.", en:"Five agents check the day’s sales and stop if a figure does not add up. A person decides." },
@@ -204,7 +202,7 @@ const CONTENIDO = {
       desc:{ es:"App Android que planea cada periodo de ingreso y ubica las compras de tarjeta cuando se pagan.",
              en:"Android app that plans each pay period and counts card purchases when they are paid." },
       url:"https://jdc-finanzas-personales.vercel.app/" },
-    { imagen:"matriz", sello:"sello_sint", interactiva:true,
+    { imagen:"matriz", sello:"sello_sint",
       etiqueta:{ es:"Toma de decisiones",
                  en:"Decision making" },
       titulo:{ es:"Matriz de ponderación",
